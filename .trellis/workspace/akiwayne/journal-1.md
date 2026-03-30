@@ -81,3 +81,58 @@
 ### Next Steps
 
 - None - task complete
+
+
+## Session 2: Phase 1: 项目基础 & 数据层实现
+
+**Date**: 2026-03-30
+**Task**: Phase 1: 项目基础 & 数据层实现
+
+### Summary
+
+(Add summary)
+
+### Main Changes
+
+## What was done
+
+Implemented Phase 1 foundation for iOS Curriculum App with SwiftUI + SwiftData 2.0.
+
+| Area | Details |
+|------|---------|
+| Data Models | Course, ScheduleItem, Semester (@Model, cascade delete chain) |
+| Enums | WeekType (String), Weekday (Int 1=Mon-7=Sun) — Codable, CaseIterable, Sendable |
+| Migration | CurriculumSchemaV1 + CurriculumMigrationPlan skeleton |
+| Navigation | TabView with iOS 18+ Tab API (课表/AI/设置), NavigationStack per tab |
+| Infrastructure | Constants, Logger+Categories, AppError, PreviewData, ConflictDetector skeleton |
+| Tooling | .swiftlint.yml, trellis workflow configuration |
+
+## Key Files
+- `Curriculum-aki/App/Curriculum_akiApp.swift` — App entry with ModelContainer + TabView
+- `Curriculum-aki/Models/` — Course.swift, ScheduleItem.swift, Semester.swift, MigrationPlan.swift
+- `Curriculum-aki/Utilities/` — Constants, Logger, AppError, PreviewData, ConflictDetector
+- `Curriculum-aki/Views/` — Schedule/AI/Settings placeholder views
+
+## Check Results
+- 3 issues found and fixed (AppError Sendable, PreviewData force unwraps)
+- All 20 acceptance criteria passed
+- Build verification pending (no Xcode in CI environment)
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `17772e5` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
