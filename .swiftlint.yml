@@ -1,0 +1,26 @@
+disabled_rules:
+  - trailing_whitespace
+  - line_length
+
+opt_in_rules:
+  - force_unwrapping
+  - empty_count
+  - closure_spacing
+  - first_where
+  - sorted_imports
+
+excluded:
+  - .trellis
+  - .build
+  - DerivedData
+
+identifier_name:
+  min_length:
+    error: 2
+  excluded:
+    - id
+    - url
+    - api
+
+type_name:
+  min_length: 3
