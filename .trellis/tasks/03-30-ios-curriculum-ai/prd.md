@@ -58,7 +58,7 @@
 
 ### 架构：MVVM + @Observable + SwiftData
 - **View (SwiftUI)** → 观察 → **ViewModel (@Observable)** → 协调 → **Service/Repository** → **SwiftData / API**
-- @Observable（iOS 17+）提供细粒度 UI 更新
+- @Observable（iOS 26+）提供细粒度 UI 更新
 - SwiftData @Model 定义数据模型，@Query 自动绑定 SwiftUI
 - Protocol-based DI via @Environment
 
@@ -88,10 +88,10 @@ Curriculum-aki/
 │   ├── Settings/            # AI 配置、通知设置
 │   └── Shared/              # 可复用组件
 ├── Services/
-│   ├── ZhipuAIService.swift    # API 客户端
+│   ├── AIService.swift             # API 客户端（Protocol + 实现）
 │   ├── SSEParser.swift          # SSE 解析
 │   └── NotificationService.swift
-├── Utilities/               # Extensions, Constants, KeychainHelper
+├── Utilities/               # Extensions, Constants, KeychainService
 ├── Widget/                  # WidgetKit extension
 └── Resources/               # Assets, Localizable
 ```
@@ -102,7 +102,7 @@ Curriculum-aki/
 **Decision**:
 1. MVVM + @Observable + SwiftData（而非 TCA 或 Clean Architecture）——社区主流，学习曲线适中
 2. URLSession 直接调用（而非第三方 SDK）——无官方 Swift SDK，自定义 base_url 更灵活
-3. SwiftData（而非 CoreData）——iOS 17+ 目标允许使用现代 API
+3. SwiftData 2.0（而非 CoreData）——iOS 26+ 目标允许使用现代 API
 4. 纯本地存储（无 iCloud 同步）——简化 MVP
 5. 全功能一次性交付——用户要求
 

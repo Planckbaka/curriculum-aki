@@ -1,0 +1,6 @@
+{"file": ".claude/commands/trellis/finish-work.md", "reason": "Finish work checklist"}
+{"file": ".claude/commands/trellis/check-backend.md", "reason": "Backend check spec"}
+{"file": ".claude/commands/trellis/check-frontend.md", "reason": "Frontend check spec"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Verify @Model, @Relationship, ModelContainer patterns"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Verify enum conformance, Sendable compliance"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Verify SwiftLint rules, forbidden patterns"}

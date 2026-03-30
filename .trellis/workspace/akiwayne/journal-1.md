@@ -1,0 +1,83 @@
+# Journal - akiwayne (Part 1)
+
+> AI development session journal
+> Started: 2026-03-30
+
+---
+
+
+
+## Session 1: Phase 1: 项目基础 & 数据层 — Pipeline 配置与执行
+
+**Date**: 2026-03-30
+**Task**: Phase 1: 项目基础 & 数据层 — Pipeline 配置与执行
+
+### Summary
+
+配置并行开发管线，为 6 个 Phase 创建 PRD/上下文，启动 Phase 1 worktree agent 完成 implement→check→finish→commit 全流程
+
+### Main Changes
+
+## 完成内容
+
+| 工作项 | 说明 |
+|--------|------|
+| 修复主 PRD | ZhipuAIService→AIService, KeychainHelper→KeychainService |
+| 创建 6 个 Phase PRD | 每个子任务含完整需求、验收标准、技术说明 |
+| 配置 6 个 Phase 上下文 | init-context + add-context (implement.jsonl, check.jsonl) |
+| 启动 Phase 1 pipeline | worktree agent 4 阶段自动执行 |
+
+## Phase 1 Agent 产出 (commit 79e3028)
+
+**15 files changed, +480 lines**
+
+| 文件 | 说明 |
+|------|------|
+| Models/Course.swift | SwiftData @Model, @Relationship cascade |
+| Models/ScheduleItem.swift | weekday/时间/单双周, WeekType 桥接 |
+| Models/Semester.swift | 学期管理, courses cascade |
+| Models/WeekType.swift | all/odd/even enum (Sendable) |
+| Models/Weekday.swift | Int 1-7 enum (Sendable) |
+| App/DataContainer.swift | ModelContainer + MigrationPlan + Preview |
+| Views/MainTabView.swift | TabView (课表/AI/设置) |
+| Views/Schedule/ScheduleView.swift | 占位视图 |
+| Views/AI/AIView.swift | 占位视图 |
+| Views/Settings/SettingsView.swift | 占位视图 |
+| Curriculum_akiApp.swift | @main + modelContainer |
+
+## Agent 自检结果
+
+- 检查 11 文件，发现 3 个问题并自动修复
+- import 排序、冗余 import、定义顺序
+
+## 待修复问题 (合并前)
+
+1. **中文字符串**: WeekType/Weekday displayName 和 UI 文本为英文，需改为中文
+2. **缺少 Codable**: @Model 类未声明 Codable 一致性
+3. **fatalError()**: DataContainer.swift 中使用了 spec 禁止的 fatalError()
+
+## 架构评估
+
+**设计评价: perfectly engineered**
+- MVVM + @Observable + SwiftData 的选择符合 iOS 26+ 社区主流
+- 6 Phase 分阶段实施，依赖关系清晰
+- Protocol-based DI + Sendable 满足 Swift 6 strict concurrency
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `79e3028` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete

@@ -1,0 +1,8 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend development guide"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "SwiftData @Model definitions, CRUD patterns, ModelContainer setup"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Enum definitions (WeekType, Weekday), Sendable conformance"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Project directory layout and file organization"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition rules, property wrapper patterns"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "State management patterns, @Observable, @Bindable"}

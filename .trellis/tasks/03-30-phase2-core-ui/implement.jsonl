@@ -1,0 +1,6 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition, modifier patterns"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "ViewModel @Observable patterns"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "State management patterns"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "SwiftData CRUD, ConflictDetector"}
