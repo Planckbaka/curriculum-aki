@@ -136,3 +136,44 @@ Implemented Phase 1 foundation for iOS Curriculum App with SwiftUI + SwiftData 2
 ### Next Steps
 
 - None - task complete
+
+
+## Session 3: Phase 1: Build fixes and verification
+
+**Date**: 2026-03-30
+**Task**: Phase 1: Build fixes and verification
+
+### Summary
+
+(Add summary)
+
+### Main Changes
+
+## Fixes applied after Xcode build verification
+
+| Issue | Fix |
+|-------|-----|
+| ModelContainer init | Moved to init() with manual ModelContainer(for:migrationPlan:) |
+| .gitkeep build conflict | Removed all .gitkeep files (Xcode copies them into app bundle) |
+| CoreData first-run warnings | Normal behavior — SwiftData auto-creates Application Support dir |
+
+**App verified**: 3 tabs (课表/AI/设置) render correctly in simulator.
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8d3211a` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
