@@ -1,0 +1,169 @@
+import SwiftUI
+import SwiftData
+
+/// List of all courses with swipe-to-delete.
+struct CourseListView: View {
+    @Environment(\.modelContext) private var modelContext
+    @State private var editingCourse: Course?
+    @State private var courseToDelete: Course?
+    @State private var showDeleteConfirmation = false
+    @State private var showAddCourse = false
+
+    @Query(filter: #Predicate<Semester> { $0.isCurrent == true })
+    private var currentSemesters: [Semester]
+
+    @Query(sort: \Course.name)
+    private var courses: [Course]
+
+    var body: some View {
+        courseList
+            .navigationTitle("课程列表")
+            .toolbar { toolbarContent }
+            .sheet(item: $editingCourse) { course in
+                NavigationStack {
+                    CourseEditView(course: course)
+                }
+            }
+            .sheet(isPresented: $showAddCourse) {
+                NavigationStack {
+                    CourseEditView(course: nil)
+                }
+            }
+            .alert("删除课程", isPresented: $showDeleteConfirmation) {
+                Button("取消", role: .cancel) {}
+                Button("删除", role: .destructive) {
+                    if let course = courseToDelete {
+                        withAnimation {
+                            modelContext.delete(course)
+                        }
+                        courseToDelete = nil
+                    }
+                }
+            } message: {
+                if let course = courseToDelete {
+                    Text("确定要删除「\(course.name)」吗？此操作不可撤销。")
+                }
+            }
+    }
+
+    private var currentSemester: Semester? {
+        currentSemesters.first
+    }
+
+    private var filteredCourses: [Course] {
+        guard let semester = currentSemester else { return courses }
+        return courses.filter { $0.semester?.id == semester.id }
+    }
+}
+
+// MARK: - Content
+
+extension CourseListView {
+    private var courseList: some View {
+        Group {
+            if filteredCourses.isEmpty {
+                emptyState
+            } else {
+                courseRows
+            }
+        }
+    }
+
+    private var emptyState: some View {
+        ContentUnavailableView(
+            "暂无课程",
+            systemImage: "book.closed",
+            description: Text("点击右上角 + 添加课程")
+        )
+    }
+
+    private var courseRows: some View {
+        List {
+            ForEach(filteredCourses) { course in
+                courseRow(course)
+            }
+            .onDelete(perform: deleteCourses)
+        }
+    }
+
+    private func courseRow(_ course: Course) -> some View {
+        Button {
+            editingCourse = course
+        } label: {
+            HStack(spacing: 12) {
+                Circle()
+                    .fill(Color(hex: course.colorHex))
+                    .frame(width: 12, height: 12)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(course.name)
+                        .font(.headline)
+                    courseSubtitle(course)
+                }
+
+                Spacer()
+
+                Text("\(course.scheduleItems.count) 个时段")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .swipeActions(edge: .trailing) {
+            Button(role: .destructive) {
+                courseToDelete = course
+                showDeleteConfirmation = true
+            } label: {
+                Label("删除", systemImage: "trash")
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(course.name), \(course.scheduleItems.count) 个时段")
+    }
+
+    private func courseSubtitle(_ course: Course) -> some View {
+        HStack(spacing: 8) {
+            if !course.instructor.isEmpty {
+                Label(course.instructor, systemImage: "person")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            if !course.location.isEmpty {
+                Label(course.location, systemImage: "location")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
+// MARK: - Toolbar
+
+extension CourseListView {
+    private var toolbarContent: some ToolbarContent {
+        ToolbarItem(placement: .topBarTrailing) {
+            Button {
+                showAddCourse = true
+            } label: {
+                Image(systemName: "plus")
+            }
+            .accessibilityLabel("添加课程")
+        }
+    }
+}
+
+// MARK: - Delete
+
+extension CourseListView {
+    private func deleteCourses(at offsets: IndexSet) {
+        for index in offsets {
+            modelContext.delete(filteredCourses[index])
+        }
+    }
+}
+
+#Preview("Course List") {
+    NavigationStack {
+        CourseListView()
+            .modelContainer(PreviewData.container)
+    }
+}

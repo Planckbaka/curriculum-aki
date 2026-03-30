@@ -4,3 +4,12 @@
 {"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "ViewModel @Observable patterns"}
 {"file": ".trellis/spec/frontend/state-management.md", "reason": "State management patterns"}
 {"file": ".trellis/spec/backend/database-guidelines.md", "reason": "SwiftData CRUD, ConflictDetector"}
+{"file": "Curriculum-aki/Models/Course.swift", "reason": "Course @Model - existing data model to build views on"}
+{"file": "Curriculum-aki/Models/ScheduleItem.swift", "reason": "ScheduleItem @Model with WeekType/Weekday enums"}
+{"file": "Curriculum-aki/Models/Semester.swift", "reason": "Semester @Model for semester management"}
+{"file": "Curriculum-aki/Utilities/ConflictDetector.swift", "reason": "Conflict detection utility for schedule"}
+{"file": "Curriculum-aki/Utilities/PreviewData.swift", "reason": "Preview data helpers"}
+{"file": "Curriculum-aki/Utilities/Constants.swift", "reason": "App constants"}
+{"file": "Curriculum-aki/App/Curriculum_akiApp.swift", "reason": "App entry point with TabView"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Type safety conventions"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "Directory structure for new files"}

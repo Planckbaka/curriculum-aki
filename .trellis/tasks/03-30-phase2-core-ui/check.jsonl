@@ -2,3 +2,7 @@
 {"file": ".claude/commands/trellis/check-frontend.md", "reason": "Frontend check spec"}
 {"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "SwiftLint, forbidden patterns"}
 {"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View body < 40 lines"}
+{"file": "Curriculum-aki/Models/Course.swift", "reason": "Verify Course model usage"}
+{"file": "Curriculum-aki/Models/ScheduleItem.swift", "reason": "Verify ScheduleItem/WeekType/Weekday usage"}
+{"file": "Curriculum-aki/Models/Semester.swift", "reason": "Verify Semester model usage"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Type safety check"}

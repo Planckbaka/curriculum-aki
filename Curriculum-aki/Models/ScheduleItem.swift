@@ -22,7 +22,7 @@ enum WeekType: String, Codable, CaseIterable, Sendable {
 /// Weekday enum.
 /// IMPORTANT: This uses 1 = Monday (ISO 8601 convention),
 /// NOT Apple's Calendar convention where 1 = Sunday.
-enum Weekday: Int, Codable, CaseIterable, Sendable {
+enum Weekday: Int, Codable, CaseIterable, Sendable, Identifiable {
     case monday = 1
     case tuesday = 2
     case wednesday = 3
@@ -30,6 +30,8 @@ enum Weekday: Int, Codable, CaseIterable, Sendable {
     case friday = 5
     case saturday = 6
     case sunday = 7
+
+    var id: Int { rawValue }
 
     var displayName: String {
         switch self {
