@@ -3,6 +3,19 @@ import SwiftData
 
 @main
 struct Curriculum_akiApp: App {
+    let container: ModelContainer
+
+    init() {
+        do {
+            container = try ModelContainer(
+                for: Course.self, ScheduleItem.self, Semester.self,
+                migrationPlan: CurriculumMigrationPlan.self
+            )
+        } catch {
+            fatalError("Could not initialize ModelContainer: \(error)")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             TabView {
@@ -25,10 +38,6 @@ struct Curriculum_akiApp: App {
                 }
             }
         }
-        .modelContainer(for: [
-            Course.self,
-            ScheduleItem.self,
-            Semester.self,
-        ], migrationPlan: CurriculumMigrationPlan.self)
+        .modelContainer(container)
     }
 }
