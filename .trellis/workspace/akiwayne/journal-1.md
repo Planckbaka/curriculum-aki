@@ -177,3 +177,35 @@ Implemented Phase 1 foundation for iOS Curriculum App with SwiftUI + SwiftData 2
 ### Next Steps
 
 - None - task complete
+
+
+## Session 4: 星穹铁道风格设计系统 — Spec + Tokens + Shapes
+
+**Date**: 2026-03-30
+**Task**: 星穹铁道风格设计系统 — Spec + Tokens + Shapes
+
+### Summary
+
+Brainstorm → Research → Implement：以星穹铁道视觉语言为基调，完成视觉设计系统 Phase 1。创建了 visual-design-system.md 完整规范、AppTheme.swift 设计令牌、3个自定义 Shape（ChamferedCornerShape/DiamondShape/HexagonShape），更新了课程颜色和前端 spec。Phase 2（View 重设计）待明天继续。
+
+### Main Changes
+
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `uncommitted` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
