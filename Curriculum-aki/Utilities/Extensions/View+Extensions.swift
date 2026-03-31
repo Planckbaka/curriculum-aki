@@ -91,7 +91,7 @@ struct HSRNeonSeparatorModifier: ViewModifier {
 
 // MARK: - HSR Button Style
 
-/// Amber gradient button with chamfered corner shape.
+/// Amber gradient button with chamfered corner shape and haptic feedback.
 ///
 /// Apply via `.buttonStyle(.hsrPrimary)`.
 struct HSRButtonStyle: ButtonStyle {
@@ -108,7 +108,12 @@ struct HSRButtonStyle: ButtonStyle {
             .clipShape(ChamferedCornerShape())
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
             .opacity(configuration.isPressed ? 0.8 : 1.0)
-            .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+            .animation(AppTheme.Animation.springSnappy, value: configuration.isPressed)
+            .onChange(of: configuration.isPressed) { _, isPressed in
+                if isPressed {
+                    HapticManager.shared.buttonTap()
+                }
+            }
     }
 }
 
@@ -172,6 +177,7 @@ extension View {
     func hsrTextField() -> some View {
         modifier(HSRTextFieldModifier())
     }
+
 }
 
 // MARK: - Preview

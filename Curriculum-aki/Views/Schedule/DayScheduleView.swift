@@ -68,6 +68,7 @@ struct DayScheduleView: View {
         let height = duration / 60.0 * hourHeight
 
         return Button {
+            HapticManager.shared.buttonTap()
             onCourseTap(item)
         } label: {
             HStack(spacing: AppTheme.Spacing.sm) {
@@ -99,6 +100,8 @@ struct DayScheduleView: View {
         .buttonStyle(.plain)
         .offset(y: yOffset)
         .frame(height: max(height, 44))
+        .transition(AppTheme.Animation.cardTransition())
+        .animation(AppTheme.Animation.spring, value: item.id)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(accessibilityText(item))
     }
