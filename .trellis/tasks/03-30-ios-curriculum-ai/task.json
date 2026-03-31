@@ -37,7 +37,6 @@
   "pr_url": null,
   "subtasks": [],
   "children": [
-    "03-30-phase3-ai-service",
     "03-30-phase4-ai-features",
     "03-30-phase5-enhancements",
     "03-30-phase6-quality"
