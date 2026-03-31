@@ -14,4 +14,7 @@ enum AppConstants {
     /// Supported course time period range (8:00 - 21:00).
     static let earliestHour = 8
     static let latestHour = 21
+
+    /// Deep link URL scheme for widget navigation.
+    static let deepLinkScheme = "curriculumaki://"
 }
