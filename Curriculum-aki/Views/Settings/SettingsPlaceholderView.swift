@@ -15,6 +15,7 @@ struct SettingsPlaceholderView: View {
             aiConfigSection
             semesterSection
             courseManagementSection
+            dataManagementSection
             aboutSection
         }
         .scrollContentBackground(.hidden)
@@ -64,6 +65,22 @@ struct SettingsPlaceholderView: View {
             .listRowBackground(AppTheme.Colors.surface)
         } header: {
             Text("课程")
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
+        }
+    }
+
+    private var dataManagementSection: some View {
+        Section {
+            NavigationLink {
+                DataManagerView()
+            } label: {
+                Label("数据管理", systemImage: "arrow.up.arrow.down.circle")
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
+            }
+            .listRowBackground(AppTheme.Colors.surface)
+        } header: {
+            Text("数据")
                 .font(AppTheme.Typography.caption())
                 .foregroundStyle(AppTheme.Colors.textSecondary)
         }

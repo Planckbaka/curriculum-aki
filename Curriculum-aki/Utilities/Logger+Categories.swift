@@ -12,4 +12,7 @@ extension Logger {
 
     /// Local notification scheduling and delivery logging.
     static let notification = Logger(subsystem: AppConstants.subsystem, category: "Notification")
+
+    /// Data export and import logging.
+    static let export = Logger(subsystem: AppConstants.subsystem, category: "Export")
 }
