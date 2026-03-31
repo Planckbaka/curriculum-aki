@@ -6,7 +6,7 @@ enum AppConstants {
     static let subsystem = "linmeiq.Curriculum-aki"
 
     /// Default color hex for new courses.
-    static let defaultColorHex = "#4A90D9"
+    static let defaultColorHex = "#60A5FA"
 
     /// Default total weeks for a new semester.
     static let defaultSemesterWeeks = 16

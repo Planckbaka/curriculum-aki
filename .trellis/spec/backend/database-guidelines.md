@@ -188,33 +188,56 @@ let descriptor = FetchDescriptor<Course>(
 
 ## ModelContainer Setup
 
+> **Pitfall**: The `.modelContainer(for:migrationPlan:)` view modifier does NOT exist.
+> When using a migration plan, create the `ModelContainer` manually in `init()`.
+
 ```swift
 // In App entry point:
 @main
 struct Curriculum_akiApp: App {
+    let container: ModelContainer
+
+    init() {
+        do {
+            container = try ModelContainer(
+                for: Course.self, ScheduleItem.self, Semester.self,
+                migrationPlan: CurriculumMigrationPlan.self
+            )
+        } catch {
+            fatalError("Could not initialize ModelContainer: \(error)")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: [
-            Course.self,
-            ScheduleItem.self,
-            Semester.self
-        ])
+        .modelContainer(container)
     }
 }
 ```
 
-In-memory container for previews and tests:
+### Without Migration Plan (simple case)
+
+```swift
+// This works when you don't need a migration plan:
+.modelContainer(for: [Course.self, ScheduleItem.self, Semester.self])
+```
+
+### In-Memory Container (for previews and tests)
 
 ```swift
 @MainActor
 static let previewContainer: ModelContainer = {
     let schema = Schema([Course.self, ScheduleItem.self, Semester.self])
     let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    // swiftlint:disable:next force_try
     return try! ModelContainer(for: schema, configurations: [config])
 }()
 ```
+
+> **Note**: CoreData "Failed to stat path" warnings on first simulator run are normal —
+> SwiftData auto-creates the Application Support directory (recovery succeeds).
 
 ---
 
@@ -236,8 +259,11 @@ enum CurriculumMigrationPlan: SchemaMigrationPlan {
     static let stages: [MigrationStage] = []
 }
 
-// Apply in app:
-// .modelContainer(migrationPlan: CurriculumMigrationPlan.self)
+// Apply in app init():
+// container = try ModelContainer(
+//     for: Course.self, ScheduleItem.self, Semester.self,
+//     migrationPlan: CurriculumMigrationPlan.self
+// )
 ```
 
 Adding a new field with a default value triggers automatic migration:
@@ -309,3 +335,5 @@ struct ConflictDetector {
 - **Fetching all then filtering in Swift** -- Use `#Predicate` for server-side filtering when possible.
 - **Forgetting `Codable` on `@Model`** -- Always add `Codable` conformance.
 - **Using plain `Array` instead of `@Relationship`** -- Use `@Relationship(deleteRule:)` for model links.
+- **Using `.modelContainer(for:migrationPlan:)` view modifier** -- Does not exist. Create `ModelContainer` manually in `init()` and pass to `.modelContainer(container)`.
+- **Using `.modelContainer(for: MigrationPlan.self)`** -- Does not work. Pass model types to the initializer, not the plan type.

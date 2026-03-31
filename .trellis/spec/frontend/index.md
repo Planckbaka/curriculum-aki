@@ -12,6 +12,7 @@ Before writing any SwiftUI view code, read:
 - [ ] [Type Safety](./type-safety.md) — Swift type system, enums, generics, optionals
 - [ ] [ViewModel Patterns](./hook-guidelines.md) — @Observable, async/await, DI, SSE streaming
 - [ ] [Quality Guidelines](./quality-guidelines.md) — SwiftLint, forbidden patterns, code review
+- [ ] [Visual Design System](./visual-design-system.md) — Colors, typography, shapes, effects (HSR theme)
 
 ## Guidelines Index
 
@@ -23,6 +24,7 @@ Before writing any SwiftUI view code, read:
 | [State Management](./state-management.md) | @State, @Binding, @Observable, @Environment, @Bindable |
 | [Quality Guidelines](./quality-guidelines.md) | SwiftLint, forbidden patterns, performance tips |
 | [Type Safety](./type-safety.md) | Swift type system, enums, generics, Sendable |
+| [Visual Design System](./visual-design-system.md) | HSR dark theme: colors, typography, shapes, shadows, decorations |
 
 ## Tech Stack
 

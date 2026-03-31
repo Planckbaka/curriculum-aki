@@ -354,6 +354,42 @@ Image(systemName: "plus")
 
 ---
 
+## Xcode Build Pitfalls
+
+> Lessons learned from Phase 1 build issues.
+
+### ModelContainer with Migration Plan
+
+The `.modelContainer(for:migrationPlan:)` view modifier does **not** exist.
+When using `SchemaMigrationPlan`, create the container manually:
+
+```swift
+// BAD: Compilation error — no such overload
+.modelContainer(for: [Course.self], migrationPlan: Plan.self)
+
+// BAD: Also fails — can't pass plan type as model type
+.modelContainer(for: Plan.self)
+
+// GOOD: Manual init
+let container = try ModelContainer(
+    for: Course.self, ScheduleItem.self,
+    migrationPlan: CurriculumMigrationPlan.self
+)
+// Then: .modelContainer(container)
+```
+
+### No .gitkeep in Source Directories
+
+`PBXFileSystemSynchronizedRootGroup` includes ALL files in the build output.
+`.gitkeep` files cause `Multiple commands produce` errors. Don't use them.
+
+### CoreData First-Run Warnings
+
+Verbose CoreData `error:` logs on first simulator launch are normal — SwiftData
+auto-creates the Application Support directory. These only appear once.
+
+---
+
 ## Code Review Checklist
 
 - [ ] No force unwraps

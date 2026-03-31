@@ -14,17 +14,17 @@ extension Color {
         self.init(red: red, green: green, blue: blue)
     }
 
-    /// Preset course colors for the color picker.
+    /// Preset course colors for the color picker (HSR theme, high-saturation for dark backgrounds).
     static let presetColors: [(name: String, hex: String)] = [
-        ("蓝色", "#4A90D9"),
-        ("红色", "#E74C3C"),
-        ("绿色", "#2ECC71"),
-        ("橙色", "#F39C12"),
-        ("紫色", "#9B59B6"),
-        ("青色", "#1ABC9C"),
-        ("粉色", "#E91E63"),
-        ("深蓝", "#34495E"),
-        ("黄绿", "#8BC34A"),
-        ("棕色", "#795548"),
+        ("开拓蓝", "#60A5FA"),
+        ("烈焰红", "#F87171"),
+        ("量子绿", "#34D399"),
+        ("守护琥珀", "#FBBF24"),
+        ("丰饶紫", "#A78BFA"),
+        ("和谐青", "#22D3EE"),
+        ("毁灭粉", "#F472B6"),
+        ("虚无钢", "#64748B"),
+        ("狩猎绿", "#A3E635"),
+        ("智识橙", "#FB923C"),
     ]
 }

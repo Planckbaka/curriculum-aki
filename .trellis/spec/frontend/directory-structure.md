@@ -51,6 +51,11 @@ Curriculum-aki/
 │   │   │   ├── Date+Extensions.swift
 │   │   │   ├── Color+Extensions.swift
 │   │   │   └── View+Extensions.swift
+│   │   ├── Shapes/
+│   │   │   ├── ChamferedCornerShape.swift  # HSR signature chamfered card shape
+│   │   │   ├── DiamondShape.swift          # Diamond/rhombus decorative marker
+│   │   │   └── HexagonShape.swift          # Regular hexagon for badges/patterns
+│   │   ├── AppTheme.swift                 # HSR design tokens (Colors/Typography/Spacing/Shadows)
 │   │   ├── Constants.swift
 │   │   └── ConflictDetector.swift
 │   └── Resources/
@@ -82,6 +87,28 @@ Curriculum-aki/
 | ViewModels | FeatureName + ViewModel | `ScheduleViewModel.swift` |
 | Services | FeatureName + Service | `AIService.swift`, `NotificationService.swift` |
 | Extensions | Type+Capability | `Date+Extensions.swift` |
+
+## Xcode File System Sync Pitfalls
+
+> **IMPORTANT**: This project uses `PBXFileSystemSynchronizedRootGroup` in Xcode.
+> All files in the source directory are automatically included in the build.
+
+### DO NOT use `.gitkeep` files
+
+`.gitkeep` files will be copied into the app bundle by Xcode, causing build errors:
+
+```
+Multiple commands produce '.../Curriculum-aki.app/.gitkeep'
+```
+
+**Instead**: Let empty directories remain untracked by git. They will be created
+when files are added in future development phases. Git tracks files, not directories.
+
+### Other files to exclude from source directory
+
+- `.swiftlint.yml` — belongs at project root, not in the source directory
+- Any non-Swift resource files should go in `Resources/`
+- Configuration files (`.json`, `.yaml`) should be at project root
 
 ## Adding a New Feature
 
