@@ -3,7 +3,7 @@
   "name": "03-30-phase45-live-activity-widget",
   "title": "Phase 4.5: Live Activity + Widget",
   "description": "",
-  "status": "planning",
+  "status": "in_progress",
   "dev_type": null,
   "scope": null,
   "priority": "P2",
@@ -11,10 +11,10 @@
   "assignee": "akiwayne",
   "createdAt": "2026-03-31",
   "completedAt": null,
-  "branch": null,
+  "branch": "feature/phase45-live-activity-widget",
   "base_branch": "main",
-  "worktree_path": null,
-  "current_phase": 0,
+  "worktree_path": "/Users/akiwayne/Documents/Project2026/trellis-worktrees/feature/phase45-live-activity-widget",
+  "current_phase": 3,
   "next_action": [
     {
       "phase": 1,

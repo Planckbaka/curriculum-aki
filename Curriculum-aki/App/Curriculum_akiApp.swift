@@ -7,6 +7,8 @@ struct Curriculum_akiApp: App {
     let keychain = KeychainService()
     @State private var selectedTab: Int = 0
 
+    @AppStorage("selectedTab") private var selectedTab: Int = 0
+
     var body: some Scene {
         WindowGroup {
             ZStack {
@@ -37,6 +39,13 @@ struct Curriculum_akiApp: App {
                 }
             }
             .preferredColorScheme(.dark)
+            .onAppear {
+                refreshSharedData()
+                LiveActivityManager.updateLiveActivity()
+            }
+            .onOpenURL { url in
+                handleDeepLink(url)
+            }
         }
         .modelContainer(container)
     }
@@ -61,5 +70,43 @@ struct Curriculum_akiApp: App {
         } catch {
             fatalError("Could not initialize ModelContainer: \(error)")
         }
+    }
+
+    // MARK: - Deep Link Handling
+
+    private func handleDeepLink(_ url: URL) {
+        guard url.scheme == "curriculumaki" else { return }
+
+        switch url.host {
+        case "schedule":
+            selectedTab = 0
+        case "ai":
+            selectedTab = 1
+        case "settings":
+            selectedTab = 2
+        default:
+            break
+        }
+    }
+
+    // MARK: - Shared Data Refresh
+
+    private func refreshSharedData() {
+        let context = container.mainContext
+
+        // Fetch current semester
+        let descriptor = FetchDescriptor<Semester>(
+            predicate: #Predicate { $0.isCurrent == true }
+        )
+
+        guard let semester = try? context.fetch(descriptor).first else {
+            return
+        }
+
+        ScheduleDataService.refreshSharedData(
+            context: context,
+            semesterStart: semester.startDate,
+            totalWeeks: semester.totalWeeks
+        )
     }
 }
