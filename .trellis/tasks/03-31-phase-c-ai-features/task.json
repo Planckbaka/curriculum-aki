@@ -11,10 +11,10 @@
   "assignee": "akiwayne",
   "createdAt": "2026-03-31",
   "completedAt": null,
-  "branch": null,
+  "branch": "feature/phase-c-ai-features",
   "base_branch": "main",
-  "worktree_path": null,
-  "current_phase": 0,
+  "worktree_path": "/Users/akiwayne/Documents/Project2026/trellis-worktrees/feature/phase-c-ai-features",
+  "current_phase": 3,
   "next_action": [
     {
       "phase": 1,

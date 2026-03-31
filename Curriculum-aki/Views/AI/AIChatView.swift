@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Main AI features view with tab navigation between course generator and course summary.
+/// Main AI features view with tab navigation between course generator, course summary, and schedule analysis.
 @MainActor
 struct AIChatView: View {
     @State private var selectedTab: AITab = .courseGenerator
@@ -19,28 +19,35 @@ struct AIChatView: View {
     // MARK: - Tab Selector
 
     private var aiTabSelector: some View {
-        HStack(spacing: 0) {
-            aiTabButton(
-                tab: .courseGenerator,
-                icon: "text.bubble.fill",
-                label: "AI 排课"
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 0) {
+                aiTabButton(
+                    tab: .courseGenerator,
+                    icon: "text.bubble.fill",
+                    label: "AI 排课"
+                )
+                aiTabButton(
+                    tab: .courseSummary,
+                    icon: "doc.text.fill",
+                    label: "课程摘要"
+                )
+                aiTabButton(
+                    tab: .scheduleAnalysis,
+                    icon: "chart.bar.fill",
+                    label: "课表分析"
+                )
+            }
+            .background(
+                RoundedRectangle(cornerRadius: AppTheme.CornerRadius.standard)
+                    .fill(AppTheme.Colors.elevated)
             )
-            aiTabButton(
-                tab: .courseSummary,
-                icon: "doc.text.fill",
-                label: "课程摘要"
+            .overlay(
+                RoundedRectangle(cornerRadius: AppTheme.CornerRadius.standard)
+                    .stroke(AppTheme.Colors.separator, lineWidth: 1)
             )
+            .padding(.horizontal, AppTheme.Spacing.lg)
+            .padding(.top, AppTheme.Spacing.md)
         }
-        .background(
-            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.standard)
-                .fill(AppTheme.Colors.elevated)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.standard)
-                .stroke(AppTheme.Colors.separator, lineWidth: 1)
-        )
-        .padding(.horizontal, AppTheme.Spacing.lg)
-        .padding(.top, AppTheme.Spacing.md)
     }
 
     @ViewBuilder
@@ -63,7 +70,7 @@ struct AIChatView: View {
                     : AppTheme.Colors.textSecondary
             )
             .padding(.vertical, AppTheme.Spacing.sm)
-            .frame(maxWidth: .infinity)
+            .padding(.horizontal, AppTheme.Spacing.sm)
             .background {
                 if selectedTab == tab {
                     AppTheme.Gradients.amberAccent
@@ -84,6 +91,8 @@ struct AIChatView: View {
             CourseGeneratorView(keychain: keychain)
         case .courseSummary:
             CourseSummaryView(keychain: keychain)
+        case .scheduleAnalysis:
+            ScheduleAnalysisView(keychain: keychain)
         }
     }
 }
@@ -93,6 +102,7 @@ struct AIChatView: View {
 enum AITab: String, CaseIterable, Sendable {
     case courseGenerator
     case courseSummary
+    case scheduleAnalysis
 }
 
 // MARK: - Preview
