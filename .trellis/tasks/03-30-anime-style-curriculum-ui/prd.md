@@ -196,6 +196,77 @@
 * 实际 View 重设计（阶段二）
 * 新功能开发
 
+## Competitive Research & Gap Analysis (2026-03-31)
+
+### 竞品关键洞察
+
+| App | 核心亮点 | 我们能学到什么 |
+|---|---|---|
+| WakeUp 课程表 | 极简设计、2000+教务一键导入、轻量、Widget | 性能+简洁是核心；但功能堆砌引老用户不满 |
+| 课程格子 | 半透明卡片、自定义背景、社区互动 | 个性化主题驱动粘性 |
+| 超级课程表 | 校园社交+课表、考试提醒 | 社交偏离核心，但考试提醒是刚需 |
+| Fantastical | 暗色模式标杆、流畅动画、自然语言输入 | 动画质感和自然语言是高端感来源 |
+| Timepage | Moleskine 文具美学、拨盘选择器 | 独特视觉身份 > 功能堆砌 |
+
+### 当前代码库不足分析
+
+**A. 设计系统差距 (P0)**
+- AppTheme 完整实现但 0 个 View 使用它
+- 全代码库仅 1 个动画 (WeekSelectorView scrollTo)
+- `viewModel.errorMessage` 设置了但不显示给用户
+- `isLoading` 存在但从不设为 true / 不展示
+- 无统一空状态组件
+
+**B. 功能缺失 (P1)**
+- 无 Live Activity / Dynamic Island（无人做，巨大差异化）
+- 无 Widget（竞品标配）
+- 无本地通知（课前提醒）
+- 无考试日程
+- 无教务系统导入
+- 无搜索
+
+**C. 体验不足 (P2)**
+- 零触觉反馈
+- 课程仅靠背景色区分（VoiceOver 不友好）
+- 设置页是空壳
+- 无手势快捷操作
+
+**D. 代码/质量 (P1)**
+- 零测试（无测试 target）
+- Services 层不存在
+- ViewModel 注入方式不一致
+- 无 ViewModifier 复用（HSR 卡片样式每次手写）
+
+### 新技术机会 (2025-2026)
+
+| 技术 | 适用性 | 阶段 |
+|---|---|---|
+| iOS 26 Liquid Glass | 可与 HSR 星空主题完美融合 | Phase 5 |
+| Live Activity | 下一节课倒计时，学生强需求 | Phase 4 |
+| Apple Intelligence Glow | AI 功能视觉标识 | Phase 4 |
+| Haptic Feedback | 按钮点击增加手感 | Phase 5 |
+| WidgetKit 增强 | 今日课程速览+交互 | Phase 4 |
+
+### 提升任务规划
+
+| # | 提升点 | 类型 | 建议阶段 | 优先级 |
+|---|---|---|---|---|
+| 1 | HSR 主题应用到所有 View | UI | Phase 2 | P0 |
+| 2 | ViewModifier 提取 (HSRCard, GlowCard, NeonSeparator) | 架构 | Phase 2 | P0 |
+| 3 | 错误/加载/空状态组件 | UX | Phase 2 | P1 |
+| 4 | 统一动画系统 (页面切换、卡片、加载) | UI | Phase 5 | P1 |
+| 5 | Live Activity (下一节课倒计时) | 功能 | Phase 4 | P1 |
+| 6 | Widget (今日课程速览) | 功能 | Phase 4 | P1 |
+| 7 | 本地通知 (课前提醒) | 功能 | Phase 3 | P1 |
+| 8 | 触觉反馈系统 | UX | Phase 5 | P2 |
+| 9 | iOS 26 Liquid Glass 融合 | UI | Phase 5 | P2 |
+| 10 | 自然语言添加课程 (AI) | AI | Phase 4 | P2 |
+| 11 | 教务系统课程导入 | 功能 | Phase 6 | P2 |
+| 12 | 搜索功能 | 功能 | Phase 5 | P2 |
+| 13 | 考试日程管理 | 功能 | Phase 6 | P2 |
+| 14 | iCloud 同步 | 功能 | Phase 6 | P3 |
+| 15 | 测试体系建设 | 质量 | Phase 6 | P1 |
+
 ## Technical Notes
 
 * SwiftUI 关键技术：双层 shadow 发光、ChamferedCornerShape、.ultraThinMaterial、渐变边框
@@ -203,3 +274,6 @@
 * Canvas 用于扫描线/星座装饰（性能好）
 * 星穹铁道签名元素：单角切角、六角形装饰、琥珀金发光
 * 参考 App：WakeUp（极简）、课程格子（个性化）、Fantastical（暗色模式）
+* iOS 26 新机遇：Liquid Glass 材质可与 HSR 暗色主题融合
+* Live Activity + Dynamic Island = 无人做的课表差异化功能
+* 参考：[Apple Liquid Glass](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/)、[HSR UI分析](https://www.artstation.com/blogs/eyween/WBeAB/independent-uiux-case-study-honkai-star-rail)、[SwiftUI Glow Effect](https://livsycode.com/swiftui/an-apple-intelligence-style-glow-effect-in-swiftui/)

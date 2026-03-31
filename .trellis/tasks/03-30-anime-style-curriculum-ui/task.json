@@ -3,7 +3,7 @@
   "name": "anime-style-curriculum-ui",
   "title": "brainstorm: 二次元/瓦罗兰特风格课表 UI 重设计",
   "description": "",
-  "status": "planning",
+  "status": "in_progress",
   "dev_type": null,
   "scope": null,
   "priority": "P2",
@@ -11,9 +11,9 @@
   "assignee": "akiwayne",
   "createdAt": "2026-03-30",
   "completedAt": null,
-  "branch": null,
+  "branch": "feature/anime-style-design-system",
   "base_branch": "main",
-  "worktree_path": null,
+  "worktree_path": "/Users/akiwayne/Documents/Project2026/trellis-worktrees/feature/anime-style-design-system",
   "current_phase": 1,
   "next_action": [
     {

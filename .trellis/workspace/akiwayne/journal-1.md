@@ -209,3 +209,59 @@ Brainstorm → Research → Implement：以星穹铁道视觉语言为基调，�
 ### Next Steps
 
 - None - task complete
+
+
+## Session 5: 深度竞品研究 + 差距分析 + 新任务规划 + 双Agent并行调度
+
+**Date**: 2026-03-31
+**Task**: 深度竞品研究 + 差距分析 + 新任务规划 + 双Agent并行调度
+
+### Summary
+
+深度研究竞品(WakeUp/课程格子/Fantastical等)，分析15项不足，创建3个新任务，成功调度2个并行Agent
+
+### Main Changes
+
+## What Was Done
+
+| Activity | Description |
+|----------|-------------|
+| 竞品研究 | WakeUp/课程格子/超级课程表/Fantastical/Timepage 深度分析 |
+| 技术趋势 | iOS 26 Liquid Glass, Live Activity, Haptic Feedback, Apple Intelligence Glow |
+| 差距分析 | 发现15项不足：设计系统(P0)、功能缺失(P1)、体验不足(P2)、代码质量(P1) |
+| PRD 更新 | anime-style PRD 新增完整竞品研究、差距分析、提升规划 |
+| 新任务创建 | Phase 2.5 UX基础设施 / Phase 4.5 Live Activity+Widget / Phase 5 动画触觉Liquid Glass |
+| 并行Agent | anime-style-design-system(完成✓) + phase2-core-ui(完成✓) |
+
+## Key Findings
+
+- **AppTheme 完整但0个View使用** — 最大差距
+- **全代码库仅1个动画** — 缺少统一动画系统
+- **零测试** — 无测试target
+- **Live Activity无人做** — 巨大差异化机会
+- **iOS 26 Liquid Glass** 可与HSR主题完美融合
+
+## Agent Results
+
+- anime-style-curriculum-ui: 已完成(13 files modified, committed in worktree)
+- phase2-core-ui: 已完成(all 3 phases done, committed in worktree)
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `84d55a0` | (see git log) |
+| `79153fa` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
