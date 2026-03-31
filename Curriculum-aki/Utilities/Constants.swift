@@ -14,4 +14,16 @@ enum AppConstants {
     /// Supported course time period range (8:00 - 21:00).
     static let earliestHour = 8
     static let latestHour = 21
+
+    /// Available notification reminder lead times (minutes before class).
+    static let reminderOptions = [5, 10, 15, 30]
+
+    /// Default notification reminder lead time in minutes.
+    static let defaultReminderMinutes = 10
+
+    /// UserDefaults keys for notification settings.
+    enum NotificationKeys {
+        static let enabled = "notification_enabled"
+        static let reminderMinutes = "reminder_minutes"
+    }
 }

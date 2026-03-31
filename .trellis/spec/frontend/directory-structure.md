@@ -13,11 +13,14 @@ Curriculum-aki/
 │   │   ├── Course.swift               # Course entity
 │   │   ├── ScheduleItem.swift         # Time slot entity (weekday, start/end, weekType)
 │   │   ├── Semester.swift             # Semester entity
+│   │   ├── Exam.swift                 # Exam entity (name, date, time, location, course link)
 │   │   └── MigrationPlan.swift        # SwiftData schema migration plan
 │   ├── ViewModels/                    # @Observable business logic
 │   │   ├── CourseViewModel.swift
 │   │   ├── SemesterViewModel.swift
-│   │   └── ScheduleViewModel.swift
+│   │   ├── ScheduleViewModel.swift
+│   │   ├── ExamViewModel.swift
+│   │   └── StatisticsViewModel.swift
 │   ├── Views/
 │   │   ├── Schedule/                  # Weekly/daily schedule views (7 files)
 │   │   │   ├── ScheduleView.swift         # Main weekly grid
@@ -38,13 +41,17 @@ Curriculum-aki/
 │   │   │   └── AIPlaceholderView.swift
 │   │   ├── Settings/                  # App settings (placeholder)
 │   │   │   └── SettingsPlaceholderView.swift
+│   │   ├── Exam/                      # Exam schedule management
+│   │   │   ├── ExamListView.swift
+│   │   │   └── ExamEditView.swift
 │   │   └── Shared/                    # Reusable components
 │   │       ├── ColorPickerView.swift
 │   │       ├── TimeRangePicker.swift
 │   │       ├── WeekdayPicker.swift
 │   │       ├── ErrorBannerView.swift
 │   │       ├── ShimmerView.swift
-│   │       └── EmptyStateView.swift
+│   │       ├── EmptyStateView.swift
+│   │       └── StatisticsCardView.swift
 │   ├── Utilities/
 │   │   ├── Extensions/
 │   │   │   ├── Date+Extensions.swift
