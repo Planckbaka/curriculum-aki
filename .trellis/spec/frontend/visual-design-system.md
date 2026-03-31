@@ -36,21 +36,7 @@ All values are available as design tokens in `AppTheme.swift`. Prefer tokens ove
 | `AppTheme.Colors.accentOverlay` | Amber Overlay | `rgba(232,168,56,0.15)` | Hover/pressed state overlay |
 | `AppTheme.Colors.separator` | Subtle Line | `rgba(226,232,240,0.08)` | Separator lines |
 
-```swift
-// Example: Applying brand colors to a card
-VStack {
-    Text("高等数学")
-        .foregroundStyle(AppTheme.Colors.textPrimary)
-        .font(AppTheme.Typography.cardTitle())
-
-    Text("教学楼 A301")
-        .foregroundStyle(AppTheme.Colors.textSecondary)
-        .font(AppTheme.Typography.caption())
-}
-.padding(AppTheme.Spacing.md)
-.background(AppTheme.Colors.surface)
-.clipShape(RoundedRectangle(cornerRadius: AppTheme.CornerRadius.standard))
-```
+Apply via `AppTheme.Colors.textPrimary`, `AppTheme.Colors.surface`, etc. in SwiftUI modifiers.
 
 ---
 
@@ -71,18 +57,7 @@ High-saturation colors optimized for dark backgrounds. Each color is named after
 | `CourseColors.huntLime` | Hunt Lime | `#A3E635` | Lime |
 | `CourseColors.eruditionRust` | Erudition Rust | `#FB923C` | Orange |
 
-```swift
-// Iterating all course colors
-ForEach(Array(AppTheme.CourseColors.all.enumerated()), id: \.offset) { index, entry in
-    HStack {
-        RoundedRectangle(cornerRadius: 4)
-            .fill(entry.color)
-            .frame(width: 24, height: 24)
-        Text(entry.name)
-            .foregroundStyle(AppTheme.Colors.textPrimary)
-    }
-}
-```
+Iterate via `AppTheme.CourseColors.all`.
 
 ---
 
@@ -136,21 +111,9 @@ The HSR signature shape: a rectangle with one or more corners cut at an angle.
 | Default corners | Top-right (`ChamferedCorners.signature`) |
 
 ```swift
-// Signature HSR card (top-right chamfer)
-ChamferedCornerShape()
-    .fill(AppTheme.Colors.surface)
-    .overlay(
-        ChamferedCornerShape()
-            .stroke(AppTheme.Colors.accent, lineWidth: 1)
-    )
-
-// All corners chamfered
-ChamferedCornerShape(cutSize: 12, corners: .all)
-    .fill(AppTheme.Colors.elevated)
-
-// Left-side chamfered (for sidebar items)
-ChamferedCornerShape(corners: .left, cutSize: 6)
-    .fill(AppTheme.Colors.surface)
+ChamferedCornerShape()                       // top-right chamfer (default)
+ChamferedCornerShape(cutSize: 12, corners: .all)  // all corners
+ChamferedCornerShape(corners: .left, cutSize: 6)  // left side only
 ```
 
 ### Custom Shapes
@@ -162,30 +125,8 @@ ChamferedCornerShape(corners: .left, cutSize: 6)
 | `HexagonShape` | `Shapes/HexagonShape.swift` | Badges, background patterns, decorations |
 
 ```swift
-// Diamond as a bullet marker
-HStack(spacing: AppTheme.Spacing.sm) {
-    DiamondShape()
-        .fill(AppTheme.Colors.accent)
-        .frame(width: 8, height: 8)
-
-    Text("周一")
-        .font(AppTheme.Typography.caption())
-        .foregroundStyle(AppTheme.Colors.textSecondary)
-}
-
-// Hexagon badge overlay
-HexagonShape()
-    .fill(AppTheme.Colors.accent.opacity(0.2))
-    .overlay(
-        HexagonShape()
-            .stroke(AppTheme.Colors.accent, lineWidth: 1)
-    )
-    .frame(width: 24, height: 24)
-    .overlay(
-        Text("AI")
-            .font(AppTheme.Typography.badge())
-            .foregroundStyle(AppTheme.Colors.accent)
-    )
+DiamondShape().fill(AppTheme.Colors.accent).frame(width: 8, height: 8) // bullet marker
+HexagonShape().fill(AppTheme.Colors.accent.opacity(0.2))               // badge/pattern
 ```
 
 ---
@@ -248,149 +189,20 @@ RoundedRectangle(cornerRadius: AppTheme.CornerRadius.standard)
 | `Gradients.cardShimmer` | Diagonal (bottomLeading to topTrailing) | White `0.0` to `0.03` to `0.0` | Subtle card shine overlay |
 | `Gradients.neonSeparator` | Horizontal (leading to trailing) | Amber `0.0` to `0.4` to `0.0` | Neon divider lines |
 
-```swift
-// Screen background
-ZStack {
-    AppTheme.Gradients.background.ignoresSafeArea()
-
-    // Content
-    ScrollView { /* ... */ }
-}
-
-// Neon separator between sections
-AppTheme.Gradients.neonSeparator
-    .frame(height: 1)
-    .padding(.vertical, AppTheme.Spacing.sm)
-
-// Card with shimmer overlay
-ChamferedCornerShape()
-    .fill(AppTheme.Colors.surface)
-    .overlay(
-        ChamferedCornerShape()
-            .fill(AppTheme.Gradients.cardShimmer)
-    )
-```
+Use as `.background(AppTheme.Gradients.background.ignoresSafeArea())` for screen background, or `.overlay(ChamferedCornerShape().fill(AppTheme.Gradients.cardShimmer))` for card shimmer.
 
 ---
 
 ## Decorative Elements
 
-### Star Constellation Lines
+Use `Canvas` with `AppTheme` tokens to create background decorations:
 
-Thin lines connecting small dots to create constellation patterns. Used as background decoration.
-
-```swift
-struct ConstellationDecoration: View {
-    let points: [CGPoint]
-
-    var body: some View {
-        Canvas { context, size in
-            // Draw connecting lines
-            var path = Path()
-            if let first = points.first {
-                path.move(to: first)
-                for point in points.dropFirst() {
-                    path.addLine(to: point)
-                }
-            }
-            context.stroke(
-                path,
-                with: .color(AppTheme.Colors.accent.opacity(0.15)),
-                lineWidth: 0.5
-            )
-
-            // Draw star dots
-            for point in points {
-                let rect = CGRect(x: point.x - 1.5, y: point.y - 1.5, width: 3, height: 3)
-                context.fill(
-                    Path(ellipseIn: rect),
-                    with: .color(AppTheme.Colors.textSecondary.opacity(0.3))
-                )
-            }
-        }
-    }
-}
-```
-
-### Hexagonal Accents
-
-Small hexagon outlines used as repeating background patterns.
-
-```swift
-struct HexPatternDecoration: View {
-    var body: some View {
-        Canvas { context, size in
-            let hexSize: CGFloat = 30
-            let spacing: CGFloat = 40
-            let cols = Int(size.width / spacing) + 1
-            let rows = Int(size.height / spacing) + 1
-
-            for row in 0..<rows {
-                for col in 0..<cols {
-                    let offsetX = row % 2 == 0 ? 0 : spacing / 2
-                    let cx = CGFloat(col) * spacing + offsetX
-                    let cy = CGFloat(row) * spacing
-
-                    let hexRect = CGRect(
-                        x: cx - hexSize / 2,
-                        y: cy - hexSize / 2,
-                        width: hexSize,
-                        height: hexSize
-                    )
-                    context.stroke(
-                        HexagonShape().path(in: hexRect),
-                        with: .color(AppTheme.Colors.accent.opacity(0.04)),
-                        lineWidth: 0.5
-                    )
-                }
-            }
-        }
-    }
-}
-```
-
-### Scanline Overlay
-
-Horizontal lines at low opacity creating a CRT/scanline effect.
-
-```swift
-struct ScanlineOverlay: View {
-    var body: some View {
-        Canvas { context, size in
-            let lineSpacing: CGFloat = 4
-            var y: CGFloat = 0
-            while y < size.height {
-                var path = Path()
-                path.move(to: CGPoint(x: 0, y: y))
-                path.addLine(to: CGPoint(x: size.width, y: y))
-                context.stroke(
-                    path,
-                    with: .color(.white.opacity(0.015)),
-                    lineWidth: 0.5
-                )
-                y += lineSpacing
-            }
-        }
-        .allowsHitTesting(false)
-    }
-}
-```
-
-### Diamond Markers
-
-Small diamond shapes used as decorative accents inline with text.
-
-```swift
-HStack(spacing: AppTheme.Spacing.sm) {
-    DiamondShape()
-        .fill(AppTheme.Colors.accent)
-        .frame(width: 6, height: 6)
-
-    Text("开拓琥珀主题")
-        .font(AppTheme.Typography.caption())
-        .foregroundStyle(AppTheme.Colors.textSecondary)
-}
-```
+| Element | Description | Tokens to use |
+|---------|-------------|---------------|
+| Constellation lines | Thin lines connecting dots, `accent.opacity(0.15)` stroke | `AppTheme.Colors.accent` |
+| Hexagonal pattern | Repeating `HexagonShape` outlines at `accent.opacity(0.04)` | `AppTheme.Colors.accent` |
+| Scanline overlay | Horizontal lines at `white.opacity(0.015)`, 4pt spacing | White, `.allowsHitTesting(false)` |
+| Diamond markers | Inline `DiamondShape` bullets next to labels | `AppTheme.Colors.accent` |
 
 ---
 
@@ -398,7 +210,7 @@ HStack(spacing: AppTheme.Spacing.sm) {
 
 ### Standard HSR Card
 
-The default card pattern used throughout the app:
+The default card pattern used throughout the app. For active/selected state, swap `Shadows.subtle()` with `Shadows.amberGlow()` and increase border opacity. For AI features, use `Shadows.violetGlow()` with `Colors.secondary`.
 
 ```swift
 ChamferedCornerShape(corners: .signature)
@@ -409,12 +221,10 @@ ChamferedCornerShape(corners: .signature)
             .stroke(AppTheme.Colors.accent.opacity(0.2), lineWidth: 1)
     )
     .overlay(
-        // Card shimmer effect
         ChamferedCornerShape(corners: .signature)
             .fill(AppTheme.Gradients.cardShimmer)
     )
     .overlay(
-        // Card content with proper padding
         VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
             Text("Title")
                 .font(AppTheme.Typography.cardTitle())
@@ -424,39 +234,6 @@ ChamferedCornerShape(corners: .signature)
                 .foregroundStyle(AppTheme.Colors.textSecondary)
         }
         .padding(AppTheme.Spacing.md)
-    )
-```
-
-### Active/Selected Card State
-
-```swift
-// Same card with amber glow for selected state
-ChamferedCornerShape(corners: .signature)
-    .fill(AppTheme.Colors.surface)
-    .modifier(AppTheme.Shadows.amberGlow())
-    .overlay(
-        ChamferedCornerShape(corners: .signature)
-            .stroke(AppTheme.Colors.accent, lineWidth: 1.5)
-    )
-```
-
-### Neon Separator
-
-```swift
-AppTheme.Gradients.neonSeparator
-    .frame(height: 1)
-    .padding(.vertical, AppTheme.Spacing.xs)
-```
-
-### AI Feature Accent (Quantum Violet)
-
-```swift
-ChamferedCornerShape(corners: .signature)
-    .fill(AppTheme.Colors.surface)
-    .modifier(AppTheme.Shadows.violetGlow())
-    .overlay(
-        ChamferedCornerShape(corners: .signature)
-            .stroke(AppTheme.Colors.secondary, lineWidth: 1)
     )
 ```
 

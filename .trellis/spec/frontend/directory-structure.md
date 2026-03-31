@@ -13,40 +13,39 @@ Curriculum-aki/
 │   │   ├── Course.swift               # Course entity
 │   │   ├── ScheduleItem.swift         # Time slot entity (weekday, start/end, weekType)
 │   │   ├── Semester.swift             # Semester entity
-│   │   └── AIConversation.swift       # AI chat history entity
+│   │   └── MigrationPlan.swift        # SwiftData schema migration plan
 │   ├── ViewModels/                    # @Observable business logic
-│   │   ├── ScheduleViewModel.swift
 │   │   ├── CourseViewModel.swift
-│   │   ├── CourseGeneratorViewModel.swift  # AI natural language → Course
-│   │   ├── AISummaryViewModel.swift
-│   │   └── SettingsViewModel.swift
+│   │   ├── SemesterViewModel.swift
+│   │   └── ScheduleViewModel.swift
 │   ├── Views/
-│   │   ├── Schedule/                  # Weekly/daily schedule views
-│   │   │   ├── ScheduleView.swift     # Main weekly grid
-│   │   │   ├── DayScheduleView.swift  # Single day timeline
-│   │   │   ├── CourseBlockView.swift  # Individual course block
-│   │   │   └── WeekSelectorView.swift # Week picker with 单/双周
+│   │   ├── Schedule/                  # Weekly/daily schedule views (7 files)
+│   │   │   ├── ScheduleView.swift         # Main weekly grid
+│   │   │   ├── DayScheduleView.swift      # Single day timeline
+│   │   │   ├── WeekScheduleGridView.swift # Weekly grid layout
+│   │   │   ├── CourseBlockView.swift      # Individual course block
+│   │   │   ├── WeekSelectorView.swift     # Week picker
+│   │   │   ├── CurrentTimeIndicatorView.swift
+│   │   │   └── SchedulePlaceholderView.swift
 │   │   ├── Course/                    # Course CRUD
 │   │   │   ├── CourseListView.swift
 │   │   │   ├── CourseDetailView.swift
 │   │   │   └── CourseEditView.swift
-│   │   ├── AI/                        # AI features
-│   │   │   ├── AIScheduleAssistantView.swift
-│   │   │   ├── AISummaryView.swift
-│   │   │   └── StreamingTextView.swift # Typewriter effect
-│   │   ├── Settings/                  # App settings
-│   │   │   ├── SettingsView.swift
-│   │   │   └── AIConfigView.swift     # base_url, api_key, model
+│   │   ├── Semester/                  # Semester management
+│   │   │   ├── SemesterListView.swift
+│   │   │   └── SemesterEditView.swift
+│   │   ├── AI/                        # AI features (placeholder)
+│   │   │   └── AIPlaceholderView.swift
+│   │   ├── Settings/                  # App settings (placeholder)
+│   │   │   └── SettingsPlaceholderView.swift
 │   │   └── Shared/                    # Reusable components
 │   │       ├── ColorPickerView.swift
 │   │       ├── TimeRangePicker.swift
-│   │       └── WeekdayPicker.swift
-│   ├── Services/                      # External communication
-│   │   ├── AIService.swift            # 智谱 AI HTTP client (OpenAI compat)
-│   │   ├── SSEParser.swift            # Server-Sent Events parser
-│   │   ├── NotificationService.swift  # Local notifications
-│   │   └── KeychainService.swift      # Secure key storage
-│   ├── Utilities/                     # Extensions, constants
+│   │       ├── WeekdayPicker.swift
+│   │       ├── ErrorBannerView.swift
+│   │       ├── ShimmerView.swift
+│   │       └── EmptyStateView.swift
+│   ├── Utilities/
 │   │   ├── Extensions/
 │   │   │   ├── Date+Extensions.swift
 │   │   │   ├── Color+Extensions.swift
@@ -56,37 +55,21 @@ Curriculum-aki/
 │   │   │   ├── DiamondShape.swift          # Diamond/rhombus decorative marker
 │   │   │   └── HexagonShape.swift          # Regular hexagon for badges/patterns
 │   │   ├── AppTheme.swift                 # HSR design tokens (Colors/Typography/Spacing/Shadows)
-│   │   ├── Constants.swift
-│   │   └── ConflictDetector.swift
+│   │   ├── AppError.swift                 # App-wide error types
+│   │   ├── Constants.swift                # Shared constants
+│   │   ├── ConflictDetector.swift         # Schedule conflict detection
+│   │   ├── PreviewData.swift              # Preview mock data
+│   │   └── Logger+Categories.swift        # Logger categories
 │   └── Resources/
 │       └── Assets.xcassets
-├── Curriculum-akiWidget/              # WidgetKit extension
-│   ├── TodayScheduleWidget.swift
-│   └── TodayScheduleProvider.swift
-└── Curriculum-akiTests/               # Swift Testing tests
-    ├── Models/
-    ├── ViewModels/
-    └── Services/
 ```
 
 ## Module Organization Rules
 
-1. **One primary type per file** — `Course.swift` contains `Course` class + its extensions
-2. **Feature-based grouping within Views/** — Each feature gets its own folder
-3. **ViewModels mirror Views** — `ScheduleView` ↔ `ScheduleViewModel`
-4. **Services are stateless** — Protocol-defined, injected via `@Environment`
-5. **Utilities are pure** — No side effects, no external dependencies
-
-## Naming Conventions
-
-| Item | Convention | Example |
-|------|-----------|---------|
-| Swift files | Match primary type, PascalCase | `CourseListView.swift` |
-| View folders | Feature name, PascalCase | `Schedule/`, `Course/` |
-| Models | Noun, singular | `Course.swift`, `Semester.swift` |
-| ViewModels | FeatureName + ViewModel | `ScheduleViewModel.swift` |
-| Services | FeatureName + Service | `AIService.swift`, `NotificationService.swift` |
-| Extensions | Type+Capability | `Date+Extensions.swift` |
+1. **One primary type per file** -- `Course.swift` contains `Course` class + its extensions
+2. **Feature-based grouping within Views/** -- Each feature gets its own folder
+3. **ViewModels mirror Views** -- `ScheduleView` <-> `ScheduleViewModel`
+4. **Utilities are pure** -- No side effects, no external dependencies
 
 ## Xcode File System Sync Pitfalls
 
@@ -97,26 +80,16 @@ Curriculum-aki/
 
 `.gitkeep` files will be copied into the app bundle by Xcode, causing build errors:
 
-```
+```text
 Multiple commands produce '.../Curriculum-aki.app/.gitkeep'
 ```
 
 **Instead**: Let empty directories remain untracked by git. They will be created
-when files are added in future development phases. Git tracks files, not directories.
-
-### Other files to exclude from source directory
-
-- `.swiftlint.yml` — belongs at project root, not in the source directory
-- Any non-Swift resource files should go in `Resources/`
-- Configuration files (`.json`, `.yaml`) should be at project root
+when files are added in future development phases.
 
 ## Adding a New Feature
 
-When adding a new feature (e.g., "Assignments"):
-
-1. Create `Models/Assignment.swift` (SwiftData @Model)
-2. Create `ViewModels/AssignmentViewModel.swift` (@Observable)
-3. Create `Views/Assignment/` folder with views
-4. Create `Services/` if external data is needed
-5. Register in `AppContainer.swift` if DI needed
-6. Add tab in `Curriculum_akiApp.swift` if it's a main feature
+1. Create `Models/YourModel.swift` (SwiftData @Model)
+2. Create `ViewModels/YourViewModel.swift` (@Observable)
+3. Create `Views/YourFeature/` folder with views
+4. Add tab in `Curriculum_akiApp.swift` if it's a main feature

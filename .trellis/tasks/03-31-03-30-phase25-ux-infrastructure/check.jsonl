@@ -1,0 +1,5 @@
+{"file": ".claude/commands/trellis/finish-work.md", "reason": "Finish work checklist"}
+{"file": ".claude/commands/trellis/check-frontend.md", "reason": "Frontend check spec"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "Verify HSR theme compliance"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "Verify view quality"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Quality standards"}

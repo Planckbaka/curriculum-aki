@@ -1,0 +1,5 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "HSR design tokens and patterns"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition rules"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "ViewModel error/loading patterns"}

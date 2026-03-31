@@ -46,26 +46,7 @@ class ScheduleViewModel {
 }
 ```
 
-**Inject via @Environment:**
-
-```swift
-// In App:
-@State private var scheduleVM = ScheduleViewModel()
-
-ContentView()
-    .environment(scheduleVM)
-
-// In any child view:
-@Environment(ScheduleViewModel.self) var scheduleVM
-```
-
-**Inject via @State for local ownership:**
-
-```swift
-struct ScheduleView: View {
-    @State private var viewModel = ScheduleViewModel()
-}
-```
+**Injection:** Use `@State` for local ownership, `@Environment(Type.self)` for shared across views. See [hook-guidelines.md](./hook-guidelines.md) for the @State vs @Environment decision tree.
 
 ## @Binding — Two-Way Connection
 
@@ -109,58 +90,11 @@ class Course {
     var name: String
     var colorHex: String
     var scheduleItems: [ScheduleItem]
-
-    init(name: String, colorHex: String = "#4A90D9") {
-        self.id = UUID()
-        self.name = name
-        self.colorHex = colorHex
-        self.scheduleItems = []
-    }
 }
 
 // In views:
 @Query(sort: \Course.name) var courses: [Course]
 @Environment(\.modelContext) var context
-
-// Fetch with predicate:
-@Query(filter: #Predicate<Course> { $0.colorHex == "#4A90D9" },
-       sort: \Course.name)
-var blueCourses: [Course]
 ```
 
-## AI Streaming State Pattern
-
-For SSE streaming (AI responses):
-
-```swift
-@Observable
-class AIScheduleViewModel {
-    var inputText = ""
-    var responseText = ""
-    var isStreaming = false
-    var error: Error?
-
-    func parseCourseFromNaturalLanguage() async {
-        isStreaming = true
-        defer { isStreaming = false }
-
-        do {
-            for try await chunk in aiService.streamChat(inputText) {
-                responseText += chunk
-            }
-        } catch {
-            self.error = error
-        }
-    }
-}
-```
-
-## Common Mistakes
-
-| Mistake | Fix |
-|---------|-----|
-| `@StateObject` with `@Observable` | Use `@State` — `@StateObject` is for `ObservableObject` |
-| `@EnvironmentObject` with `@Observable` | Use `@Environment(Type.self)` |
-| `@Published` in `@Observable` | Not needed — `@Observable` tracks all properties automatically |
-| Creating `@Observable` in `body` | Create in `@State` or inject via `@Environment` |
-| Sharing `@State` across views | Use `@Binding` or `@Environment` |
+> See [quality-guidelines.md](./quality-guidelines.md) for Common Mistakes.

@@ -58,19 +58,7 @@ struct CourseEditView: View {
 }
 ```
 
-## Property Wrapper Decision Matrix
-
-| Need | Use | Example |
-|------|-----|---------|
-| Simple local value | `@State` | `@State private var isPresented = false` |
-| Read parent's @Observable | `var` (no wrapper) | `let course: Course` |
-| Two-way bind to parent's state | `@Binding` | `@Binding var selectedWeek: Int` |
-| Injected from environment | `@Environment` | `@Environment(\.modelContext)` |
-| Injected @Observable object | `@Environment(MyType.self)` | `@Environment(AIService.self)` |
-| Create bindings from @Observable | `@Bindable` | `@Bindable var viewModel: CourseViewModel` |
-| SwiftData query | `@Query` | `@Query(sort: \Course.name) var courses` |
-
-## Modifier Patterns
+> See [state-management.md](./state-management.md) for Property Wrapper Decision Matrix.
 
 Chain modifiers in this order (platform convention):
 
@@ -86,24 +74,7 @@ Text(course.name)
 
 ## Navigation
 
-Use `NavigationStack` (never the deprecated `NavigationView`):
-
-```swift
-// Path-based for complex flows
-@State private var path = NavigationPath()
-
-NavigationStack(path: $path) {
-    CourseListView()
-        .navigationDestination(for: Course.self) { course in
-            CourseDetailView(course: course)
-        }
-}
-
-// Sheet for modals
-.sheet(item: $editingCourse) { course in
-    CourseEditView(course: course)
-}
-```
+Use `NavigationStack` (never the deprecated `NavigationView`). Use path-based navigation for complex flows, `.sheet(item:)` for modals.
 
 ## Accessibility
 
@@ -117,13 +88,4 @@ Button(action: addCourse) {
 .accessibilityHint("点击添加新课程")
 ```
 
-## Common Mistakes
-
-| Mistake | Fix |
-|---------|-----|
-| Giant view body (100+ lines) | Extract subviews |
-| `@StateObject` with `@Observable` | Use `@State` instead |
-| `@ObservedObject` / `@EnvironmentObject` | Use `@Environment(Type.self)` |
-| Force-unwrap `@State` or `@Binding` | Use `if let` or provide defaults |
-| Heavy computation in `body` | Move to ViewModel computed properties |
-| Missing `#Preview` | Always add preview for every view |
+> See [quality-guidelines.md](./quality-guidelines.md) for Common Mistakes.
