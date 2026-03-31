@@ -20,6 +20,7 @@ struct CourseEditView: View {
             .navigationTitle(course == nil ? "添加课程" : "编辑课程")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
+            .errorBanner($viewModel.errorMessage)
             .onAppear { setupForm() }
     }
 

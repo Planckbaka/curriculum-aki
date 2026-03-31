@@ -57,11 +57,7 @@ extension SemesterListView {
     }
 
     private var emptyState: some View {
-        ContentUnavailableView(
-            "暂无学期",
-            systemImage: "calendar.badge.plus",
-            description: Text("点击右上角 + 创建学期")
-        )
+        EmptyStateView(config: .noSemesters)
     }
 
     private var semesterRows: some View {

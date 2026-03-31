@@ -14,6 +14,7 @@ struct SemesterEditView: View {
             .navigationTitle(semester == nil ? "创建学期" : "编辑学期")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarContent }
+            .errorBanner($viewModel.errorMessage)
             .onAppear { setupForm() }
     }
 }

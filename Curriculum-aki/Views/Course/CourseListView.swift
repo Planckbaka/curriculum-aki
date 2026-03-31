@@ -70,11 +70,7 @@ extension CourseListView {
     }
 
     private var emptyState: some View {
-        ContentUnavailableView(
-            "暂无课程",
-            systemImage: "book.closed",
-            description: Text("点击右上角 + 添加课程")
-        )
+        EmptyStateView(config: .noCourses)
     }
 
     private var courseRows: some View {
