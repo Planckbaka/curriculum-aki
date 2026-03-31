@@ -385,3 +385,35 @@ Reviewed Phase 2.5 (already done, marked complete). Reviewed Phase 2 (already do
 ### Next Steps
 
 - None - task complete
+
+
+## Session 9: Phase 2.5 + Phase 2 review, Phase 3 AI service layer, spec updates
+
+**Date**: 2026-03-31
+**Task**: Phase 2.5 + Phase 2 review, Phase 3 AI service layer, spec updates
+
+### Summary
+
+Marked Phase 2.5 and Phase 2 as complete (already implemented). Implemented Phase 3 AI Service Layer: AIServiceProtocol, SSEParser, KeychainService actor, ZhipuAIService with retry, AIConfigViewModel, AIConfigView. Fixed 5 build errors (var->let, yield->continuation, Logger.ai cross-actor, AppConstants cross-actor, force-unwrap). Updated quality-guidelines.md with Swift Concurrency Pitfalls. Created ai-service-contracts.md code-spec. Updated logging-guidelines.md and hook-guidelines.md.
+
+### Main Changes
+
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `adc2c0d` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
