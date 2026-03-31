@@ -1,0 +1,20 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend development guide"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "Widget design tokens, background colors, ChamferedCornerShape for course blocks"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "File placement for Widget Extension and shared code"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition patterns"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "SwiftData patterns for Widget data"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Forbidden patterns, performance"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "SwiftData ModelContainer, App Group shared store, DTO patterns"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "Widget-App data flow across extension boundary"}
+{"file": "Curriculum-aki/Utilities/AppTheme.swift", "reason": "Design tokens for Widget views"}
+{"file": "Curriculum-aki/Utilities/Shapes/ChamferedCornerShape.swift", "reason": "Shape to use for Widget course blocks"}
+{"file": "Curriculum-aki/Models/Course.swift", "reason": "Course model for shared data"}
+{"file": "Curriculum-aki/Models/ScheduleItem.swift", "reason": "ScheduleItem model for shared data"}
+{"file": "Curriculum-aki/Models/Semester.swift", "reason": "Semester model for shared data"}
+{"file": "Curriculum-aki/Models/MigrationPlan.swift", "reason": "Migration plan context"}
+{"file": "Curriculum-aki/ViewModels/ScheduleViewModel.swift", "reason": "Schedule filtering logic to share"}
+{"file": "Curriculum-aki/Utilities/ConflictDetector.swift", "reason": "weekTypeActive logic needed for Widget"}
+{"file": "Curriculum-aki/Utilities/Extensions/Date+Extensions.swift", "reason": "Date helpers for Widget timeline"}
+{"file": "Curriculum-aki/App/Curriculum_akiApp.swift", "reason": "App entry point for deep link and container config"}
