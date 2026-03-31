@@ -69,7 +69,10 @@ extension SemesterListView {
             ForEach(semesters) { semester in
                 semesterRow(semester)
             }
+            .listRowBackground(AppTheme.Colors.surface)
         }
+        .scrollContentBackground(.hidden)
+        .background(AppTheme.Colors.background)
     }
 
     private func semesterRow(_ semester: Semester) -> some View {
@@ -77,26 +80,27 @@ extension SemesterListView {
             editingSemester = semester
         } label: {
             HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
+                    HStack(spacing: AppTheme.Spacing.sm) {
                         Text(semester.name)
-                            .font(.headline)
+                            .font(AppTheme.Typography.cardTitle())
+                            .foregroundStyle(AppTheme.Colors.textPrimary)
                         if semester.isCurrent {
                             Text("当前")
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(.white)
+                                .font(AppTheme.Typography.badge())
+                                .foregroundStyle(AppTheme.Colors.textPrimary)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
-                                .background(Color.accentColor)
+                                .background(AppTheme.Colors.accent)
                                 .clipShape(Capsule())
                         }
                     }
                     Text(dateRangeText(semester))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .font(AppTheme.Typography.caption())
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
                     Text("\(semester.totalWeeks) 周, \(semester.courses.count) 门课程")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .font(AppTheme.Typography.caption())
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
                 }
 
                 Spacer()
@@ -106,7 +110,7 @@ extension SemesterListView {
                         setCurrentSemester(semester)
                     } label: {
                         Text("切换")
-                            .font(.caption)
+                            .font(AppTheme.Typography.caption())
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.small)

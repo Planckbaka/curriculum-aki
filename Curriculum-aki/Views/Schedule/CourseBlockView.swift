@@ -22,35 +22,35 @@ struct CourseBlockView: View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(courseName)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.white)
+                    .font(AppTheme.Typography.badge())
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
                     .lineLimit(2)
 
                 if !location.isEmpty {
                     Label(location, systemImage: "location.fill")
-                        .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.85))
+                        .font(AppTheme.Typography.badge())
+                        .foregroundStyle(AppTheme.Colors.textPrimary.opacity(0.85))
                         .lineLimit(1)
                 }
 
                 if !instructor.isEmpty {
                     Label(instructor, systemImage: "person.fill")
-                        .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.85))
+                        .font(AppTheme.Typography.badge())
+                        .foregroundStyle(AppTheme.Colors.textPrimary.opacity(0.85))
                         .lineLimit(1)
                 }
 
                 if item.weekType != .all {
                     Text(item.weekType.displayName)
-                        .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.7))
+                        .font(AppTheme.Typography.badge())
+                        .foregroundStyle(AppTheme.Colors.textPrimary.opacity(0.7))
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 4)
-            .padding(.vertical, 3)
+            .padding(.horizontal, AppTheme.Spacing.xs)
+            .padding(.vertical, AppTheme.Spacing.xs)
             .background(Color(hex: item.course?.colorHex ?? AppConstants.defaultColorHex))
-            .clipShape(RoundedRectangle(cornerRadius: 4))
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.CornerRadius.sharp))
         }
         .buttonStyle(.plain)
         .simultaneousGesture(

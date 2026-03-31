@@ -28,6 +28,8 @@ extension CourseDetailView {
             courseInfoSection
             scheduleItemsSection
         }
+        .scrollContentBackground(.hidden)
+        .background(AppTheme.Colors.background)
     }
 
     private var courseInfoSection: some View {
@@ -41,23 +43,25 @@ extension CourseDetailView {
             }
             HStack {
                 Text("颜色")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
                 Spacer()
-                Circle()
+                HexagonShape()
                     .fill(Color(hex: course.colorHex))
                     .frame(width: 20, height: 20)
             }
         } header: {
             Text("课程信息")
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 
     private func infoRow(label: String, value: String) -> some View {
         HStack {
             Text(label)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(AppTheme.Colors.textSecondary)
             Spacer()
             Text(value)
+                .foregroundStyle(AppTheme.Colors.textPrimary)
         }
     }
 
@@ -65,7 +69,7 @@ extension CourseDetailView {
         Section {
             if course.scheduleItems.isEmpty {
                 Text("暂无上课时段")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
             } else {
                 ForEach(course.scheduleItems) { item in
                     scheduleItemRow(item)
@@ -74,30 +78,32 @@ extension CourseDetailView {
         } header: {
             Text("上课时段 (\(course.scheduleItems.count))")
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 
     private func scheduleItemRow(_ item: ScheduleItem) -> some View {
         HStack {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
                 Text(weekdayName(item.weekday))
-                    .font(.subheadline.weight(.medium))
+                    .font(AppTheme.Typography.caption())
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
                 Text(timeRangeText(item))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(AppTheme.Typography.badge())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
             }
 
             Spacer()
 
-            VStack(alignment: .trailing, spacing: 4) {
+            VStack(alignment: .trailing, spacing: AppTheme.Spacing.xs) {
                 Text(item.weekType.displayName)
-                    .font(.caption)
+                    .font(AppTheme.Typography.badge())
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
-                    .background(Color(.systemGray5))
+                    .background(AppTheme.Colors.elevated)
                     .clipShape(Capsule())
                 Text("第\(item.startWeek)-\(item.endWeek)周")
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .font(AppTheme.Typography.badge())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
             }
         }
     }

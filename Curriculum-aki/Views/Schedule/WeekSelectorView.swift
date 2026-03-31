@@ -8,12 +8,12 @@ struct WeekSelectorView: View {
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 4) {
+                HStack(spacing: AppTheme.Spacing.xs) {
                     ForEach(1...totalWeeks, id: \.self) { week in
                         weekButton(week)
                     }
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, AppTheme.Spacing.md)
             }
             .onChange(of: selectedWeek) { _, newValue in
                 withAnimation {
@@ -28,11 +28,11 @@ struct WeekSelectorView: View {
             selectedWeek = week
         } label: {
             Text("\(week)")
-                .font(.caption.weight(selectedWeek == week ? .bold : .regular))
+                .font(AppTheme.Typography.badge())
                 .foregroundStyle(weekLabelColor(for: week))
                 .frame(width: 32, height: 28)
                 .background(weekBackgroundColor(for: week))
-                .clipShape(RoundedRectangle(cornerRadius: 6))
+                .clipShape(ChamferedCornerShape(cutSize: 4, corners: .all))
         }
         .id(week)
         .accessibilityLabel("第\(week)周")
@@ -40,15 +40,15 @@ struct WeekSelectorView: View {
     }
 
     private func weekLabelColor(for week: Int) -> Color {
-        if selectedWeek == week { return .white }
+        if selectedWeek == week { return AppTheme.Colors.textPrimary }
         if ConflictDetector.weekTypeActive(.odd, forWeek: week) && week % 2 == 0 {
-            return .secondary
+            return AppTheme.Colors.textSecondary
         }
-        return .primary
+        return AppTheme.Colors.textPrimary
     }
 
     private func weekBackgroundColor(for week: Int) -> Color {
-        selectedWeek == week ? Color.accentColor : Color(.systemGray6)
+        selectedWeek == week ? AppTheme.Colors.accent : AppTheme.Colors.surface
     }
 }
 

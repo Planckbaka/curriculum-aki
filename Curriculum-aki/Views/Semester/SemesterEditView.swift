@@ -39,6 +39,8 @@ extension SemesterEditView {
             dateSection
             settingsSection
         }
+        .scrollContentBackground(.hidden)
+        .background(AppTheme.Colors.background)
     }
 
     private var nameSection: some View {
@@ -47,7 +49,9 @@ extension SemesterEditView {
                 .accessibilityLabel("学期名称")
         } header: {
             Text("名称")
+                .font(AppTheme.Typography.caption())
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 
     private var dateSection: some View {
@@ -58,7 +62,9 @@ extension SemesterEditView {
                 .accessibilityLabel("结束日期")
         } header: {
             Text("日期范围")
+                .font(AppTheme.Typography.caption())
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 
     private var settingsSection: some View {
@@ -69,7 +75,9 @@ extension SemesterEditView {
                 .accessibilityLabel("设为当前学期")
         } header: {
             Text("学期设置")
+                .font(AppTheme.Typography.caption())
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 }
 

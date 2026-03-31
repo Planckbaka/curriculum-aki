@@ -53,7 +53,7 @@ extension ScheduleView {
                 selectedWeek: $viewModel.selectedWeek,
                 totalWeeks: totalWeeks
             )
-            .padding(.vertical, 4)
+            .padding(.vertical, AppTheme.Spacing.xs)
 
             displayModePicker
 
@@ -86,8 +86,8 @@ extension ScheduleView {
             }
         }
         .pickerStyle(.segmented)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 4)
+        .padding(.horizontal, AppTheme.Spacing.lg)
+        .padding(.vertical, AppTheme.Spacing.xs)
     }
 }
 

@@ -51,6 +51,8 @@ extension CourseEditView {
             scheduleItemsSection
             conflictWarningSection
         }
+        .scrollContentBackground(.hidden)
+        .background(AppTheme.Colors.background)
     }
 
     private var nameSection: some View {
@@ -63,7 +65,9 @@ extension CourseEditView {
                 .accessibilityLabel("教室")
         } header: {
             Text("基本信息")
+                .font(AppTheme.Typography.caption())
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 
     private var colorSection: some View {
@@ -71,7 +75,9 @@ extension CourseEditView {
             ColorPickerView(selectedHex: $viewModel.colorHex)
         } header: {
             Text("课程颜色")
+                .font(AppTheme.Typography.caption())
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 
     private var scheduleItemsSection: some View {
@@ -92,11 +98,13 @@ extension CourseEditView {
             }
         } header: {
             Text("上课时段 (\(viewModel.draftScheduleItems.count))")
+                .font(AppTheme.Typography.caption())
         }
+        .listRowBackground(AppTheme.Colors.surface)
     }
 
     private func draftItemRow(item: Binding<DraftScheduleItem>, index: Int) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.sm) {
             WeekdayPicker(selected: item.weekday)
 
             TimeRangePicker(
@@ -114,7 +122,7 @@ extension CourseEditView {
                 }
                 .pickerStyle(.segmented)
 
-                HStack(spacing: 4) {
+                HStack(spacing: AppTheme.Spacing.xs) {
                     Text("第")
                     TextField("起始", value: item.startWeek, format: .number)
                         .keyboardType(.numberPad)
@@ -125,7 +133,7 @@ extension CourseEditView {
                         .frame(width: 36)
                     Text("周")
                 }
-                .font(.subheadline)
+                .font(AppTheme.Typography.caption())
             }
         }
         .onChange(of: item.wrappedValue) {
@@ -144,17 +152,18 @@ extension CourseEditView {
                 conflictWarningContent
             } header: {
                 Label("时间冲突", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(AppTheme.Colors.warning)
             }
+            .listRowBackground(AppTheme.Colors.surface)
         }
     }
 
     private var conflictWarningContent: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
             ForEach(viewModel.conflictingItems, id: \.id) { item in
                 Text("- \(item.course?.name ?? "未知") \(timeRangeText(item))")
-                    .font(.caption)
-                    .foregroundStyle(.orange)
+                    .font(AppTheme.Typography.badge())
+                    .foregroundStyle(AppTheme.Colors.warning)
             }
         }
     }

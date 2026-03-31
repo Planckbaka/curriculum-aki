@@ -5,7 +5,7 @@ struct WeekdayPicker: View {
     @Binding var selected: Int
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: AppTheme.Spacing.sm) {
             ForEach(Weekday.allCases) { weekday in
                 weekdayButton(weekday)
             }
@@ -13,16 +13,17 @@ struct WeekdayPicker: View {
     }
 
     private func weekdayButton(_ weekday: Weekday) -> some View {
-        Button {
+        let isSelected = selected == weekday.rawValue
+        return Button {
             selected = weekday.rawValue
         } label: {
             Text(weekday.displayName)
-                .font(.subheadline.weight(selected == weekday.rawValue ? .semibold : .regular))
-                .foregroundStyle(selected == weekday.rawValue ? .white : .primary)
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(isSelected ? AppTheme.Colors.textPrimary : AppTheme.Colors.textSecondary)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .background(selected == weekday.rawValue ? Color.accentColor : Color(.systemGray5))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .padding(.vertical, AppTheme.Spacing.sm)
+                .background(isSelected ? AppTheme.Colors.accent : AppTheme.Colors.surface)
+                .clipShape(ChamferedCornerShape(cutSize: 4, corners: .all))
         }
         .accessibilityLabel(weekday.displayName)
         .accessibilityAddTraits(.isButton)
@@ -32,5 +33,6 @@ struct WeekdayPicker: View {
 #Preview("Weekday Picker") {
     @Previewable @State var selected = 1
     WeekdayPicker(selected: $selected)
-        .padding()
+        .padding(AppTheme.Spacing.lg)
+        .background(AppTheme.Colors.background)
 }

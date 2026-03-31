@@ -83,29 +83,33 @@ extension CourseListView {
                 courseRow(course)
             }
             .onDelete(perform: deleteCourses)
+            .listRowBackground(AppTheme.Colors.surface)
         }
+        .scrollContentBackground(.hidden)
+        .background(AppTheme.Colors.background)
     }
 
     private func courseRow(_ course: Course) -> some View {
         Button {
             editingCourse = course
         } label: {
-            HStack(spacing: 12) {
-                Circle()
+            HStack(spacing: AppTheme.Spacing.md) {
+                HexagonShape()
                     .fill(Color(hex: course.colorHex))
                     .frame(width: 12, height: 12)
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
                     Text(course.name)
-                        .font(.headline)
+                        .font(AppTheme.Typography.cardTitle())
+                        .foregroundStyle(AppTheme.Colors.textPrimary)
                     courseSubtitle(course)
                 }
 
                 Spacer()
 
                 Text("\(course.scheduleItems.count) 个时段")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(AppTheme.Typography.badge())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
             }
         }
         .swipeActions(edge: .trailing) {
@@ -121,16 +125,16 @@ extension CourseListView {
     }
 
     private func courseSubtitle(_ course: Course) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: AppTheme.Spacing.sm) {
             if !course.instructor.isEmpty {
                 Label(course.instructor, systemImage: "person")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(AppTheme.Typography.caption())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
             }
             if !course.location.isEmpty {
                 Label(course.location, systemImage: "location")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(AppTheme.Typography.caption())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
             }
         }
     }

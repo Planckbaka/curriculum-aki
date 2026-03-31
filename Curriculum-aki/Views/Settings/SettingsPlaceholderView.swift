@@ -14,6 +14,8 @@ struct SettingsPlaceholderView: View {
             courseManagementSection
             aboutSection
         }
+        .scrollContentBackground(.hidden)
+        .background(AppTheme.Colors.background)
     }
 
     private var semesterSection: some View {
@@ -22,9 +24,13 @@ struct SettingsPlaceholderView: View {
                 SemesterListView()
             } label: {
                 Label("学期管理", systemImage: "calendar.badge.clock")
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
             }
+            .listRowBackground(AppTheme.Colors.surface)
         } header: {
             Text("学期")
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
         }
     }
 
@@ -34,9 +40,13 @@ struct SettingsPlaceholderView: View {
                 CourseListView()
             } label: {
                 Label("课程管理", systemImage: "book")
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
             }
+            .listRowBackground(AppTheme.Colors.surface)
         } header: {
             Text("课程")
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
         }
     }
 
@@ -44,12 +54,16 @@ struct SettingsPlaceholderView: View {
         Section {
             HStack {
                 Text("版本")
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
                 Spacer()
                 Text("1.0.0")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
             }
+            .listRowBackground(AppTheme.Colors.surface)
         } header: {
             Text("关于")
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
         }
     }
 }

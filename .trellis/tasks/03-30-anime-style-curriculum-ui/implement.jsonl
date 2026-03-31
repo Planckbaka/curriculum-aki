@@ -1,6 +1,6 @@
 {"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
 {"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
-{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition and modifier chain patterns"}
-{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Enum naming, Sendable, type organization"}
-{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "File placement rules"}
-{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Forbidden patterns, modifier order"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "HSR visual spec — all token values, composition patterns, forbidden patterns"}
+{"file": "Curriculum-aki/Utilities/AppTheme.swift", "reason": "Design tokens implementation"}
+{"file": "Curriculum-aki/Utilities/Shapes/ChamferedCornerShape.swift", "reason": "Signature HSR chamfer shape"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition rules"}

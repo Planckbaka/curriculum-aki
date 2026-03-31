@@ -18,7 +18,7 @@ struct DayScheduleView: View {
                 courseCards
                 CurrentTimeIndicatorView()
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, AppTheme.Spacing.lg)
         }
     }
 
@@ -28,8 +28,8 @@ struct DayScheduleView: View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(earliestHour..<latestHour, id: \.self) { hour in
                 Text(String(format: "%d:00", hour))
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .font(AppTheme.Typography.badge())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
                     .frame(height: hourHeight, alignment: .top)
             }
         }
@@ -70,30 +70,31 @@ struct DayScheduleView: View {
         return Button {
             onCourseTap(item)
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: AppTheme.Spacing.sm) {
                 RoundedRectangle(cornerRadius: 3)
                     .fill(Color(hex: item.course?.colorHex ?? AppConstants.defaultColorHex))
                     .frame(width: 4)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
                     Text(item.course?.name ?? "未知课程")
-                        .font(.subheadline.weight(.medium))
+                        .font(AppTheme.Typography.cardTitle())
+                        .foregroundStyle(AppTheme.Colors.textPrimary)
                     Text(timeRangeText(item))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .font(AppTheme.Typography.caption())
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
                     if let location = item.course?.location, !location.isEmpty {
                         Label(location, systemImage: "location.fill")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(AppTheme.Typography.badge())
+                            .foregroundStyle(AppTheme.Colors.textSecondary)
                     }
                 }
 
                 Spacer()
             }
-            .padding(8)
-            .background(Color(.systemBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 8))
-            .shadow(color: .black.opacity(0.05), radius: 2, y: 1)
+            .padding(AppTheme.Spacing.sm)
+            .background(AppTheme.Colors.surface)
+            .clipShape(ChamferedCornerShape(cutSize: 6, corners: .all))
+            .modifier(AppTheme.Shadows.subtle())
         }
         .buttonStyle(.plain)
         .offset(y: yOffset)

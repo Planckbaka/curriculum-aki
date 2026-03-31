@@ -11,17 +11,17 @@ struct TimeRangePicker: View {
     private let minutes = stride(from: 0, to: 60, by: 5).map { $0 }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: AppTheme.Spacing.sm) {
             startTimePicker
             Text("至")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
             endTimePicker
         }
     }
 
     private var startTimePicker: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: AppTheme.Spacing.xs) {
             Picker("开始时", selection: $startHour) {
                 ForEach(hours, id: \.self) { h in
                     Text("\(h)").tag(h)
@@ -30,7 +30,7 @@ struct TimeRangePicker: View {
             .pickerStyle(.menu)
 
             Text(":")
-                .font(.subheadline)
+                .font(AppTheme.Typography.caption())
 
             Picker("开始分", selection: $startMinute) {
                 ForEach(minutes, id: \.self) { m in
@@ -44,7 +44,7 @@ struct TimeRangePicker: View {
     }
 
     private var endTimePicker: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: AppTheme.Spacing.xs) {
             Picker("结束时", selection: $endHour) {
                 ForEach(hours, id: \.self) { h in
                     Text("\(h)").tag(h)
@@ -53,7 +53,7 @@ struct TimeRangePicker: View {
             .pickerStyle(.menu)
 
             Text(":")
-                .font(.subheadline)
+                .font(AppTheme.Typography.caption())
 
             Picker("结束分", selection: $endMinute) {
                 ForEach(minutes, id: \.self) { m in
@@ -82,7 +82,7 @@ private struct TimeRangePickerPreviewWrapper: View {
             endHour: $endHour,
             endMinute: $endMinute
         )
-        .padding()
+        .padding(AppTheme.Spacing.lg)
     }
 }
 

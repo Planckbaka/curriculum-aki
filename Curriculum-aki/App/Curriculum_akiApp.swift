@@ -5,7 +5,44 @@ import SwiftData
 struct Curriculum_akiApp: App {
     let container: ModelContainer
 
+    var body: some Scene {
+        WindowGroup {
+            ZStack {
+                AppTheme.Gradients.background.ignoresSafeArea()
+
+                TabView {
+                    Tab("课表", systemImage: "calendar") {
+                        NavigationStack {
+                            SchedulePlaceholderView()
+                        }
+                    }
+
+                    Tab("AI", systemImage: "sparkles") {
+                        NavigationStack {
+                            AIPlaceholderView()
+                        }
+                    }
+
+                    Tab("设置", systemImage: "gearshape") {
+                        NavigationStack {
+                            SettingsPlaceholderView()
+                        }
+                    }
+                }
+                .tint(AppTheme.Colors.accent)
+            }
+            .preferredColorScheme(.dark)
+        }
+        .modelContainer(container)
+    }
+
     init() {
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = UIColor(AppTheme.Colors.surface)
+        UITabBar.appearance().standardAppearance = appearance
+        UITabBar.appearance().scrollEdgeAppearance = appearance
+
         do {
             container = try ModelContainer(
                 for: Course.self, ScheduleItem.self, Semester.self,
@@ -14,30 +51,5 @@ struct Curriculum_akiApp: App {
         } catch {
             fatalError("Could not initialize ModelContainer: \(error)")
         }
-    }
-
-    var body: some Scene {
-        WindowGroup {
-            TabView {
-                Tab("课表", systemImage: "calendar") {
-                    NavigationStack {
-                        SchedulePlaceholderView()
-                    }
-                }
-
-                Tab("AI", systemImage: "sparkles") {
-                    NavigationStack {
-                        AIPlaceholderView()
-                    }
-                }
-
-                Tab("设置", systemImage: "gearshape") {
-                    NavigationStack {
-                        SettingsPlaceholderView()
-                    }
-                }
-            }
-        }
-        .modelContainer(container)
     }
 }

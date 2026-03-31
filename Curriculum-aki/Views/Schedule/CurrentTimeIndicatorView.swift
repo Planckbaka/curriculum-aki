@@ -14,11 +14,11 @@ struct CurrentTimeIndicatorView: View {
         if yOffset > 0 {
             HStack(spacing: 0) {
                 Circle()
-                    .fill(Color.red)
+                    .fill(AppTheme.Colors.error)
                     .frame(width: 8, height: 8)
 
                 Rectangle()
-                    .fill(Color.red)
+                    .fill(AppTheme.Colors.error)
                     .frame(height: 1.5)
             }
             .offset(y: yOffset)

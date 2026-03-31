@@ -5,11 +5,11 @@ struct ColorPickerView: View {
     @Binding var selectedHex: String
 
     private let columns = [
-        GridItem(.adaptive(minimum: 40, maximum: 50), spacing: 12),
+        GridItem(.adaptive(minimum: 40, maximum: 50), spacing: AppTheme.Spacing.md),
     ]
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 12) {
+        LazyVGrid(columns: columns, spacing: AppTheme.Spacing.md) {
             ForEach(Color.presetColors, id: \.hex) { preset in
                 colorButton(for: preset)
             }
@@ -20,14 +20,14 @@ struct ColorPickerView: View {
         Button {
             selectedHex = preset.hex
         } label: {
-            Circle()
+            HexagonShape()
                 .fill(Color(hex: preset.hex))
                 .frame(width: 40, height: 40)
                 .overlay {
                     if selectedHex == preset.hex {
                         Image(systemName: "checkmark")
-                            .font(.body.weight(.bold))
-                            .foregroundStyle(.white)
+                            .font(AppTheme.Typography.cardTitle())
+                            .foregroundStyle(AppTheme.Colors.textPrimary)
                     }
                 }
         }
@@ -37,7 +37,8 @@ struct ColorPickerView: View {
 }
 
 #Preview("Color Picker") {
-    @Previewable @State var hex = "#4A90D9"
+    @Previewable @State var hex = "#60A5FA"
     ColorPickerView(selectedHex: $hex)
-        .padding()
+        .padding(AppTheme.Spacing.lg)
+        .background(AppTheme.Colors.surface)
 }

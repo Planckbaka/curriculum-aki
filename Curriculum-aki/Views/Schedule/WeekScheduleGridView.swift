@@ -34,8 +34,8 @@ struct WeekScheduleGridView: View {
             ForEach(earliestHour..<latestHour, id: \.self) { hour in
                 HStack {
                     Text(String(format: "%d:00", hour))
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .font(AppTheme.Typography.badge())
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
                         .frame(width: timeColumnWidth - 8, alignment: .trailing)
                     Spacer()
                 }
@@ -58,8 +58,8 @@ struct WeekScheduleGridView: View {
         HStack(spacing: 1) {
             ForEach(weekdays) { weekday in
                 Text(weekday.displayName)
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .font(AppTheme.Typography.badge())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
                     .frame(maxWidth: .infinity)
             }
         }
@@ -75,7 +75,7 @@ struct WeekScheduleGridView: View {
                         p.move(to: CGPoint(x: 0, y: hourY))
                         p.addLine(to: CGPoint(x: size.width, y: hourY))
                     },
-                    with: .color(Color(.separator)),
+                    with: .color(AppTheme.Colors.separator),
                     lineWidth: 0.5
                 )
             }
