@@ -353,3 +353,35 @@ Applied Honkai: Star Rail visual theme to all 17 view files + app entry point.
 ### Next Steps
 
 - None - task complete
+
+
+## Session 8: Phase 2.5 review + Phase 3 AI Service Layer implementation
+
+**Date**: 2026-03-31
+**Task**: Phase 2.5 review + Phase 3 AI Service Layer implementation
+
+### Summary
+
+Reviewed Phase 2.5 (already done, marked complete). Reviewed Phase 2 (already done, marked complete). Implemented Phase 3 AI Service Layer: AIServiceProtocol, SSEParser, KeychainService (actor), ZhipuAIService (URLSession+SSE+retry), AIConfigViewModel, AIConfigView. Fixed 4 build errors: var->let, yield->continuation, Logger.ai cross-actor, force-unwrap. Updated quality-guidelines.md with Swift Concurrency Pitfalls, Created ai-service-contracts.md code-spec.
+
+### Main Changes
+
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `WIP` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
