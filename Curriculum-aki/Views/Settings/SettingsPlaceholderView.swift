@@ -3,6 +3,8 @@ import SwiftData
 
 /// Main settings view with semester management and course list.
 struct SettingsPlaceholderView: View {
+    let keychain: KeychainService
+
     var body: some View {
         settingsContent
             .navigationTitle("设置")
@@ -10,12 +12,29 @@ struct SettingsPlaceholderView: View {
 
     private var settingsContent: some View {
         List {
+            aiConfigSection
             semesterSection
             courseManagementSection
             aboutSection
         }
         .scrollContentBackground(.hidden)
         .background(AppTheme.Colors.background)
+    }
+
+    private var aiConfigSection: some View {
+        Section {
+            NavigationLink {
+                AIConfigView(keychain: keychain)
+            } label: {
+                Label("AI 配置", systemImage: "sparkles")
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
+            }
+            .listRowBackground(AppTheme.Colors.surface)
+        } header: {
+            Text("AI 服务")
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
+        }
     }
 
     private var semesterSection: some View {
@@ -70,7 +89,7 @@ struct SettingsPlaceholderView: View {
 
 #Preview {
     NavigationStack {
-        SettingsPlaceholderView()
+        SettingsPlaceholderView(keychain: KeychainService())
             .modelContainer(PreviewData.container)
     }
 }

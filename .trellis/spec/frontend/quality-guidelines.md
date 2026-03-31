@@ -165,6 +165,100 @@ The `ViewModifier` protocol requires `func body(content: Content) -> some View`.
 
 ---
 
+## Swift Concurrency Pitfalls
+
+> Lessons from Phase 3 (AI Service Layer) build errors.
+
+### Actors cannot access `@MainActor`-isolated static properties
+
+`Logger.ai` and `AppConstants.subsystem` may be inferred as `@MainActor` in Swift 6 strict concurrency. From an `actor` (non-MainActor), accessing them causes "Main actor-isolated static property can not be referenced on a nonisolated actor instance".
+
+**Fix:** Create a local logger instance with inline string literals:
+
+```swift
+// BAD — cross-actor reference
+actor MyService {
+    Logger.ai.error("...")           // ❌ MainActor isolated
+    let sub = AppConstants.subsystem  // ❌ MainActor isolated
+}
+
+// GOOD — local instance, no cross-actor issue
+actor MyService {
+    private let logger = Logger(subsystem: "linmeiq.Curriculum-aki", category: "MyService")
+    logger.error("...")              // ✅ Same actor
+}
+```
+
+### `@Observable` properties need explicit `self` in closures
+
+The `@Observable` macro wraps property accessors in closures. Using `someProperty` inside string interpolation within a method may trigger "Reference to property requires explicit use of 'self' to make capture semantics explicit".
+
+**Fix:** Capture into a local variable first:
+
+```swift
+// BAD
+Logger.ai.info("Saved: model=\(selectedModel.rawValue)")
+
+// GOOD
+let model = selectedModel.rawValue
+Logger.ai.info("Saved: model=\(model)")
+```
+
+### `yield` is not available inside `AsyncThrowingStream` closures
+
+`yield` keyword for `AsyncThrowingStream` requires the coroutine-based initializer which may not be available. Use the continuation-based approach instead:
+
+```swift
+// BAD — yield not recognized
+func streamChat(...) -> AsyncThrowingStream<String, Error> {
+    AsyncThrowingStream {
+        yield content  // ❌ Compile error
+    }
+}
+
+// GOOD — continuation-based
+func streamChat(...) -> AsyncThrowingStream<String, Error> {
+    AsyncThrowingStream { continuation in
+        Task {
+            // ...
+            continuation.yield(content)  // ✅
+            continuation.finish()
+        }
+        continuation.onTermination = { _ in task.cancel() }
+    }
+}
+```
+
+### Use `let` for non-mutating request variables
+
+`URLRequest` created via a builder method should be `let`, not `var`. The compiler warns: "Variable was never mutated; consider changing to 'let' constant".
+
+```swift
+// BAD
+var request = try buildRequest(...)
+
+// GOOD
+let request = try buildRequest(...)
+```
+
+### Avoid force-unwrap on loop-exit values
+
+When a `for` loop always executes at least once (e.g., `for attempt in 0..<maxAttempts`), the compiler still types the trailing `throw lastError!` as force-unwrap on non-optional. Use optional with `??` fallback:
+
+```swift
+// BAD
+var lastError: any Error
+for attempt in 0..<maxAttempts { ... }
+throw lastError!  // ❌ Cannot force unwrap non-optional
+
+// GOOD
+var lastError: AIServiceError?
+for attempt in 0..<maxAttempts { ... }
+throw lastError ?? .serverError  // ✅
+```
+
+---
+
 ## Code Review Checklist
 
 - [ ] No force unwraps

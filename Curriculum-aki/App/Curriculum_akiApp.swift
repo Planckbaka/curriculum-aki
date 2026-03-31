@@ -4,6 +4,7 @@ import SwiftData
 @main
 struct Curriculum_akiApp: App {
     let container: ModelContainer
+    let keychain = KeychainService()
 
     var body: some Scene {
         WindowGroup {
@@ -25,7 +26,7 @@ struct Curriculum_akiApp: App {
 
                     Tab("设置", systemImage: "gearshape") {
                         NavigationStack {
-                            SettingsPlaceholderView()
+                            SettingsPlaceholderView(keychain: keychain)
                         }
                     }
                 }

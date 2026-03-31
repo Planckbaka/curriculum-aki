@@ -60,6 +60,27 @@ struct AIService {
 
 ---
 
+## Actor-Isolated Logging
+
+`Logger` extension properties (e.g., `Logger.ai`) may be inferred as `@MainActor` in Swift 6 strict concurrency. **Actors cannot access them.**
+
+```swift
+// BAD — cross-actor reference from actor
+actor KeychainService {
+    Logger.ai.error("...")  // ❌ MainActor isolated
+}
+
+// GOOD — create local instance inside actor
+actor KeychainService {
+    private let logger = Logger(subsystem: "linmeiq.Curriculum-aki", category: "Keychain")
+    logger.error("...")     // ✅ Same actor
+}
+```
+
+**Rule:** Any `actor` that needs logging must create its own `Logger` instance with inline string literals for `subsystem`, not via `AppConstants.subsystem`.
+
+---
+
 ## What NOT to Log
 
 - **API keys and tokens** -- Security risk; logs are persisted on device.

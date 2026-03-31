@@ -180,7 +180,10 @@ final class AIScheduleViewModel {
                 try Task.checkCancellation()
                 responseText += chunk
             }
-            messages.append(ChatMessage(role: .assistant, content: responseText))
+            // Capture value before string interpolation to avoid
+            // "@Observable requires explicit self" error
+            let response = responseText
+            messages.append(ChatMessage(role: .assistant, content: response))
         } catch is CancellationError {
             // Silently ignore cancellation
         } catch {
@@ -191,6 +194,9 @@ final class AIScheduleViewModel {
     }
 }
 ```
+
+> **Important:** When accessing `@Observable` properties inside closures or string interpolation,
+> capture into a local variable first to avoid "requires explicit use of 'self'" errors.
 
 ---
 

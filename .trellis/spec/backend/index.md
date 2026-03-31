@@ -13,6 +13,7 @@ Read these before writing data/service code:
 | [Error Handling](./error-handling.md) | throws, typed throws, Result, API error mapping |
 | [Quality Guidelines](./quality-guidelines.md) | Swift Testing, protocol-based mocking, concurrency |
 | [Logging Guidelines](./logging-guidelines.md) | OSLog, Logger, structured logging |
+| [AI Service Contracts](./ai-service-contracts.md) | Zhipu AI API signatures, SSE streaming, Keychain, retry logic |
 
 ## Architecture Principles
 
