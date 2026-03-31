@@ -1,0 +1,11 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "AppTheme design tokens, colors, shapes - must extend with Animation/Haptics"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition, modifier chain order, navigation patterns"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Forbidden patterns, performance tips, SwiftLint rules"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "State patterns for animation state changes"}
+{"file": "Curriculum-aki/Utilities/AppTheme.swift", "reason": "Core AppTheme structure to extend with Animation/Haptics namespaces"}
+{"file": "Curriculum-aki/Utilities/Extensions/View+Extensions.swift", "reason": "Existing ViewModifier patterns to follow"}
+{"file": "Curriculum-aki/App/Curriculum_akiApp.swift", "reason": "TabView configuration for Liquid Glass integration"}
+{"file": "Curriculum-aki/Views/Shared/ShimmerView.swift", "reason": "Existing animation patterns to unify"}
+{"file": "Curriculum-aki/Views/Shared/ErrorBannerView.swift", "reason": "Transition/animation patterns to standardize"}

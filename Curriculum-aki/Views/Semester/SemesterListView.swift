@@ -31,7 +31,10 @@ struct SemesterListView: View {
                 Button("取消", role: .cancel) {}
                 Button("删除", role: .destructive) {
                     if let semester = semesterToDelete {
-                        modelContext.delete(semester)
+                        HapticManager.shared.heavyAction()
+                        withAnimation(AppTheme.Animation.spring) {
+                            modelContext.delete(semester)
+                        }
                         semesterToDelete = nil
                     }
                 }
@@ -73,6 +76,7 @@ extension SemesterListView {
 
     private func semesterRow(_ semester: Semester) -> some View {
         Button {
+            HapticManager.shared.buttonTap()
             editingSemester = semester
         } label: {
             HStack {
@@ -103,6 +107,7 @@ extension SemesterListView {
 
                 if !semester.isCurrent {
                     Button {
+                        HapticManager.shared.buttonTap()
                         setCurrentSemester(semester)
                     } label: {
                         Text("切换")
@@ -132,6 +137,7 @@ extension SemesterListView {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Button {
+                HapticManager.shared.buttonTap()
                 showAddSemester = true
             } label: {
                 Image(systemName: "plus")

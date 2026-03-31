@@ -68,6 +68,7 @@ struct ExportOptionsView: View {
 
     private var exportButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             if let semester = selectedSemester {
                 exportViewModel.exportSemester(semester)
             }

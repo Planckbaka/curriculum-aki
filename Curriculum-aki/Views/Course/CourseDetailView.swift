@@ -115,6 +115,7 @@ extension CourseDetailView {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Button {
+                HapticManager.shared.buttonTap()
                 showEdit = true
             } label: {
                 Text("编辑")

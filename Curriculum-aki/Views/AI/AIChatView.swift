@@ -46,9 +46,10 @@ struct AIChatView: View {
     @ViewBuilder
     private func aiTabButton(tab: AITab, icon: String, label: String) -> some View {
         Button {
-            withAnimation(.easeInOut(duration: 0.2)) {
+            withAnimation(AppTheme.Animation.springSnappy) {
                 selectedTab = tab
             }
+            HapticManager.shared.selectionChanged()
         } label: {
             HStack(spacing: AppTheme.Spacing.xs) {
                 Image(systemName: icon)

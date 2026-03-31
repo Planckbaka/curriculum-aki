@@ -33,7 +33,8 @@ struct CourseListView: View {
                 Button("取消", role: .cancel) {}
                 Button("删除", role: .destructive) {
                     if let course = courseToDelete {
-                        withAnimation {
+                        HapticManager.shared.heavyAction()
+                        withAnimation(AppTheme.Animation.spring) {
                             modelContext.delete(course)
                         }
                         courseToDelete = nil
@@ -87,6 +88,7 @@ extension CourseListView {
 
     private func courseRow(_ course: Course) -> some View {
         Button {
+            HapticManager.shared.buttonTap()
             editingCourse = course
         } label: {
             HStack(spacing: AppTheme.Spacing.md) {
@@ -142,6 +144,7 @@ extension CourseListView {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Button {
+                HapticManager.shared.buttonTap()
                 showAddCourse = true
             } label: {
                 Image(systemName: "plus")

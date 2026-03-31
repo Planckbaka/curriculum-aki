@@ -117,6 +117,8 @@ struct WeekScheduleGridView: View {
         )
         .offset(y: yOffset)
         .frame(height: max(height, 20))
+        .transition(AppTheme.Animation.cardTransition())
+        .animation(AppTheme.Animation.spring, value: item.id)
     }
 
     // MARK: - Helpers

@@ -481,3 +481,57 @@ Manual testing passed: Settings → AI 配置 → API key input → test connect
 ### Next Steps
 
 - None - task complete
+
+
+## Session 12: Phase A: 课表导入导出 + Phase 4 AI 功能
+
+**Date**: 2026-03-31
+**Task**: Phase A: 课表导入导出 + Phase 4 AI 功能
+
+### Summary
+
+(Add summary)
+
+### Main Changes
+
+## 完成内容
+
+### Phase 4: AI 功能实现 (c67d68c)
+- AI 课程生成器、摘要功能、流式 UI
+
+### Phase A: 数据导入/导出 (455a6e7)
+- DTO 层：CurriculumBackup, SemesterDTO, CourseDTO, ScheduleItemDTO
+- 导出：CurriculumExportService + ExportViewModel + ExportOptionsView + ShareSheet
+- 导入：CurriculumImportService + ImportViewModel + ImportPreviewView + ConflictResolveView
+- 冲突检测：ConflictInfo, ImportError, ConflictStrategy (skip/overwrite/keepBoth)
+- Settings 入口：DataManagerView + SettingsPlaceholderView 新增数据管理 section
+- Logger: 新增 export category
+
+### 已知问题
+- ImportViewModel.swift 有编译错误: `Cannot find type 'ConflictInfo' in scope` — 需要排查上游编译依赖
+
+### 待完成 Batch
+- Batch 2: iCal 导出 + 截图分享
+- Batch 3: 搜索 + 统计
+- Batch 4: 考试 + 通知
+- Batch 5: AI 功能
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `c67d68c` | (see git log) |
+| `455a6e7` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete

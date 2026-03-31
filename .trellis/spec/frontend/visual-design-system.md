@@ -206,6 +206,71 @@ Use `Canvas` with `AppTheme` tokens to create background decorations:
 
 ---
 
+## Animation System
+
+All animations use `AppTheme.Animation.*` tokens. Prefer `spring` variants for UI state changes; use `standardEase` only for opacity/position fades.
+
+### Spring Curves
+
+| Token | Duration | Bounce | Usage |
+|-------|----------|--------|-------|
+| `Animation.spring` | 0.35s | 0.15 | Default: card state changes, sheet presentation, selection |
+| `Animation.springGentle` | 0.5s | 0.1 | Large layout transitions (display mode switch, tab change) |
+| `Animation.springSnappy` | 0.25s | 0.05 | Small interactive feedback (button press, toggle, date nav) |
+| `Animation.standardEase` | 0.3s | n/a | Non-spring fades (banner dismiss, opacity) |
+
+### Transitions
+
+| Token | Insertion | Removal | Usage |
+|-------|-----------|---------|-------|
+| `Animation.cardTransition()` | opacity + scale(0.95) + move(bottom) | opacity + scale(0.95) | Course blocks, grid items |
+| `Animation.slideTransition()` | opacity + move(bottom) | opacity + move(bottom) | Sheets, modals |
+
+```swift
+// Card appear/disappear with spring
+.transition(AppTheme.Animation.cardTransition())
+.animation(AppTheme.Animation.spring, value: item.id)
+
+// Trigger animation programmatically
+withAnimation(AppTheme.Animation.spring) {
+    selectedCourse = item.course
+}
+```
+
+### Haptic Feedback
+
+`HapticManager` (at `Utilities/HapticManager.swift`) wraps UIKit feedback generators with semantic methods. Always call from `@MainActor` context.
+
+| Method | Generator | Usage |
+|--------|-----------|-------|
+| `.buttonTap()` | Impact(.light) | All interactive button presses |
+| `.cardLongPress()` | Impact(.medium) | Course block long press |
+| `.heavyAction()` | Impact(.heavy) | Destructive actions (delete) |
+| `.selectionChanged()` | Selection | Week picker, tab switch, segment control, color picker |
+| `.success()` | Notification(.success) | Save, import/export complete |
+| `.error()` | Notification(.error) | Validation failure, network error |
+| `.warning()` | Notification(.warning) | Conflict detected |
+
+```swift
+// In a Button action:
+Button { HapticManager.shared.buttonTap(); /* ... */ }
+
+// In a selection change:
+.onChange(of: selectedTab) { _, _ in HapticManager.shared.selectionChanged() }
+
+// Success/failure after async work:
+do {
+    try save()
+    HapticManager.shared.success()
+} catch {
+    HapticManager.shared.error()
+}
+```
+
+> **Note:** `HapticManager.shared` uses the singleton pattern, which is an accepted exception here because it wraps immutable UIKit generators with no app state and is `@MainActor`-only.
+
+---
+
 ## View Composition Patterns
 
 ### Standard HSR Card
@@ -316,6 +381,23 @@ AppTheme.Gradients.background
 AppTheme.Gradients.amberAccent
 AppTheme.Gradients.cardShimmer
 AppTheme.Gradients.neonSeparator
+
+// Animation (use with withAnimation or .animation)
+AppTheme.Animation.spring         // default spring (0.35s, bounce 0.15)
+AppTheme.Animation.springGentle   // gentle spring (0.5s, bounce 0.1)
+AppTheme.Animation.springSnappy   // snappy spring (0.25s, bounce 0.05)
+AppTheme.Animation.standardEase   // easeInOut 0.3s
+AppTheme.Animation.cardTransition()   // fade+scale appear/disappear
+AppTheme.Animation.slideTransition()  // fade+slide from bottom
+
+// Haptics (call from @MainActor only)
+HapticManager.shared.buttonTap()      // UIImpactFeedbackGenerator(.light)
+HapticManager.shared.cardLongPress()  // UIImpactFeedbackGenerator(.medium)
+HapticManager.shared.heavyAction()    // UIImpactFeedbackGenerator(.heavy)
+HapticManager.shared.selectionChanged() // UISelectionFeedbackGenerator
+HapticManager.shared.success()        // UINotificationFeedbackGenerator(.success)
+HapticManager.shared.error()          // UINotificationFeedbackGenerator(.error)
+HapticManager.shared.warning()        // UINotificationFeedbackGenerator(.warning)
 
 // Shapes
 ChamferedCornerShape()                                    // top-right chamfer

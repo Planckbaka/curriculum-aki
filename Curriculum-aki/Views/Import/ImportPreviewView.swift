@@ -73,6 +73,7 @@ struct ImportPreviewView: View {
                 .multilineTextAlignment(.center)
 
             Button {
+                HapticManager.shared.buttonTap()
                 isFileImporterPresented = true
             } label: {
                 HStack {
@@ -219,6 +220,7 @@ struct ImportPreviewView: View {
         VStack(spacing: AppTheme.Spacing.sm) {
             if importViewModel.conflicts.isEmpty {
                 Button {
+                    HapticManager.shared.success()
                     importViewModel.commitImport(context: modelContext)
                     importViewModel.reset()
                 } label: {
@@ -235,6 +237,7 @@ struct ImportPreviewView: View {
                 }
             } else {
                 Button {
+                    HapticManager.shared.warning()
                     showConflictResolve = true
                 } label: {
                     HStack {
@@ -251,6 +254,7 @@ struct ImportPreviewView: View {
             }
 
             Button {
+                HapticManager.shared.buttonTap()
                 importViewModel.reset()
             } label: {
                 Text("取消")
