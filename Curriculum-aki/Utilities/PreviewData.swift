@@ -10,6 +10,8 @@ enum PreviewData {
             Course.self,
             ScheduleItem.self,
             Semester.self,
+            AIConversation.self,
+            AIChatMessage.self,
         ])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         // swiftlint:disable:next force_try

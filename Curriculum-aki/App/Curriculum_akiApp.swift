@@ -20,7 +20,7 @@ struct Curriculum_akiApp: App {
 
                     Tab("AI", systemImage: "sparkles") {
                         NavigationStack {
-                            AIPlaceholderView()
+                            AIChatView(keychain: keychain)
                         }
                     }
 
@@ -47,6 +47,7 @@ struct Curriculum_akiApp: App {
         do {
             container = try ModelContainer(
                 for: Course.self, ScheduleItem.self, Semester.self,
+                AIConversation.self, AIChatMessage.self,
                 migrationPlan: CurriculumMigrationPlan.self
             )
         } catch {
