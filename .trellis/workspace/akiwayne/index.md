@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 6
+- **Total Sessions**: 7
 - **Last Active**: 2026-03-31
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~323 | Active |
+| `journal-1.md` | ~355 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits |
 |---|------|-------|---------|
+| 7 | 2026-03-31 | Phase 2.5: UX基础设施组件 + Spec精简 | `45d3722` |
 | 6 | 2026-03-31 | Apply HSR dark theme to all views (Phase 2) | `a85aa47` |
 | 5 | 2026-03-31 | 深度竞品研究 + 差距分析 + 新任务规划 + 双Agent并行调度 | `84d55a0`, `79153fa` |
 | 4 | 2026-03-30 | 星穹铁道风格设计系统 — Spec + Tokens + Shapes | uncommitted |

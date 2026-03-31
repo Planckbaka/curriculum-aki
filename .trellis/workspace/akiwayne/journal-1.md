@@ -321,3 +321,35 @@ Applied Honkai: Star Rail visual theme to all 17 view files + app entry point.
 ### Next Steps
 
 - None - task complete
+
+
+## Session 7: Phase 2.5: UX基础设施组件 + Spec精简
+
+**Date**: 2026-03-31
+**Task**: Phase 2.5: UX基础设施组件 + Spec精简
+
+### Summary
+
+并行实现4个UX组件(HSR ViewModifiers, ErrorBannerView, ShimmerView, EmptyStateView)，集成到现有View，修复编译错误(some ViewModifier类型不匹配 + func vs var)。深度审查14个spec文件，移除~1700行冗余内容，更新directory-structure匹配实际代码库。
+
+### Main Changes
+
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `45d3722` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
