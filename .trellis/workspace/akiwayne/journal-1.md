@@ -265,3 +265,59 @@ Brainstorm → Research → Implement：以星穹铁道视觉语言为基调，�
 ### Next Steps
 
 - None - task complete
+
+
+## Session 6: Apply HSR dark theme to all views (Phase 2)
+
+**Date**: 2026-03-31
+**Task**: Apply HSR dark theme to all views (Phase 2)
+
+### Summary
+
+(Add summary)
+
+### Main Changes
+
+## Summary
+
+Applied Honkai: Star Rail visual theme to all 17 view files + app entry point.
+
+## What Was Done
+
+| Category | Files | Key Changes |
+|----------|-------|-------------|
+| App Entry | Curriculum_akiApp.swift | `.preferredColorScheme(.dark)`, gradient bg, dark tab bar, amber tint |
+| Schedule (7) | CourseBlockView, DayScheduleView, WeekScheduleGridView, WeekSelectorView, CurrentTimeIndicatorView, ScheduleView, SchedulePlaceholderView | AppTheme tokens, ChamferedCornerShape, dark backgrounds |
+| Course (3) | CourseListView, CourseDetailView, CourseEditView | HexagonShape indicators, dark List/Form, AppTheme typography |
+| Semester (2) | SemesterListView, SemesterEditView | Dark List/Form, amber accent badges |
+| Shared (3) | ColorPickerView, TimeRangePicker, WeekdayPicker | HexagonShape swatches, ChamferedCornerShape buttons |
+| Other (2) | AIPlaceholderView, SettingsPlaceholderView | Custom HSR placeholder, dark List styling |
+
+## Verification
+
+- All forbidden patterns removed (Color.accentColor, Color(.systemBackground), .foregroundStyle(.secondary/.white/.orange))
+- 16/16 view files using AppTheme tokens
+- ChamferedCornerShape used in 3 views (DayScheduleView, WeekSelectorView, WeekdayPicker)
+- HexagonShape used in 4 views (CourseListView, CourseDetailView, ColorPickerView, AIPlaceholderView)
+- Zero logic changes — purely visual token replacement
+- Build compiles (only pre-existing macro plugin errors from CLI)
+- Manual testing passed with no bugs
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `a85aa47` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
