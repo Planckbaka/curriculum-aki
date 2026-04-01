@@ -5,8 +5,6 @@ import SwiftData
 struct Curriculum_akiApp: App {
     let container: ModelContainer
     let keychain = KeychainService()
-    @State private var selectedTab: Int = 0
-
     @AppStorage("selectedTab") private var selectedTab: Int = 0
 
     var body: some Scene {

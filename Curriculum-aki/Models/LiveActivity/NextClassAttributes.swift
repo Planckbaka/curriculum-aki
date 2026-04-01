@@ -15,7 +15,7 @@ struct NextClassAttributes: ActivityAttributes, Sendable {
     let courseColorHex: String
 
     /// Dynamic content state updated as time progresses.
-    struct ContentState: Codable, Sendable {
+    struct ContentState: Codable, Hashable, Sendable {
         /// The classroom location.
         let location: String
         /// The instructor name.
