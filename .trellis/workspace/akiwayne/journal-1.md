@@ -535,3 +535,36 @@ Manual testing passed: Settings → AI 配置 → API key input → test connect
 ### Next Steps
 
 - None - task complete
+
+
+## Session 13: Phase 4: build fix + spec update
+
+**Date**: 2026-04-01
+**Task**: Phase 4: build fix + spec update
+
+### Summary
+
+Fix 3 build errors (duplicate selectedTab, Info.plist conflict, LiveActivity Hashable) and update quality-guidelines.md with 4 new pitfalls
+
+### Main Changes
+
+
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f7c9115` | (see git log) |
+| `699f398` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
