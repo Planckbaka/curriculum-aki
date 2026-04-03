@@ -14,6 +14,10 @@ extension Logger {
     static let ai = Logger(subsystem: "linmeiq.Curriculum-aki", category: "AIService")
     static let data = Logger(subsystem: "linmeiq.Curriculum-aki", category: "Data")
     static let notification = Logger(subsystem: "linmeiq.Curriculum-aki", category: "Notification")
+    static let export = Logger(subsystem: "linmeiq.Curriculum-aki", category: "Export")
+    static let widget = Logger(subsystem: "linmeiq.Curriculum-aki", category: "Widget")
+    static let intents = Logger(subsystem: "linmeiq.Curriculum-aki", category: "Intents")
+    static let spotlight = Logger(subsystem: "linmeiq.Curriculum-aki", category: "Spotlight")
 }
 ```
 

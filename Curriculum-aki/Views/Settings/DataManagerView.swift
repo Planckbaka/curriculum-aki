@@ -38,9 +38,17 @@ struct DataManagerView: View {
     private var importSection: some View {
         Section {
             NavigationLink {
-                ImportPreviewView()
+                ImportPreviewView(importMode: .json)
             } label: {
                 Label("从 JSON 文件导入", systemImage: "square.and.arrow.down")
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
+            }
+            .listRowBackground(AppTheme.Colors.surface)
+
+            NavigationLink {
+                ImportPreviewView(importMode: .xlsx)
+            } label: {
+                Label("从课表文件导入", systemImage: "doc.text")
                     .foregroundStyle(AppTheme.Colors.textPrimary)
             }
             .listRowBackground(AppTheme.Colors.surface)

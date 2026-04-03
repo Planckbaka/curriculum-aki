@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// View for selecting a semester and exporting data to JSON.
+/// View for selecting a semester and exporting data to JSON, XLSX, or iCal.
 struct ExportOptionsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Semester.startDate, order: .reverse) private var semesters: [Semester]
@@ -14,6 +14,7 @@ struct ExportOptionsView: View {
                 emptyStateView
             } else {
                 semesterPickerSection
+                formatPickerSection
                 exportButton
             }
         }
@@ -66,8 +67,24 @@ struct ExportOptionsView: View {
         }
     }
 
+    private var formatPickerSection: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.sm) {
+            Text("导出格式")
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
+
+            Picker("格式", selection: $exportViewModel.exportFormat) {
+                ForEach(ExportViewModel.ExportFormat.allCases, id: \.self) { format in
+                    Text(format.displayName).tag(format)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
+    }
+
     private var exportButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             if let semester = selectedSemester {
                 exportViewModel.exportSemester(semester)
             }
@@ -79,7 +96,7 @@ struct ExportOptionsView: View {
                 } else {
                     Image(systemName: "square.and.arrow.up")
                 }
-                Text("导出 JSON 备份")
+                Text(exportButtonLabel)
             }
             .font(AppTheme.Typography.cardTitle())
             .foregroundStyle(AppTheme.Colors.background)
@@ -89,6 +106,18 @@ struct ExportOptionsView: View {
             .clipShape(ChamferedCornerShape())
         }
         .disabled(selectedSemester == nil || exportViewModel.isExporting)
+    }
+
+    /// Dynamic button label based on selected export format.
+    private var exportButtonLabel: String {
+        switch exportViewModel.exportFormat {
+        case .json:
+            "导出 JSON 备份"
+        case .xlsx:
+            "导出 XLSX 课表"
+        case .ics:
+            "导出 iCal 日历"
+        }
     }
 }
 

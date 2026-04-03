@@ -2,7 +2,61 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 
-/// Preview view shown after importing a JSON file, before committing data.
+// MARK: - Import Mode
+
+/// Determines which file type the import preview handles.
+enum ImportMode: Sendable {
+    case json
+    case xlsx
+
+    /// The allowed UTTypes for the file importer.
+    var allowedContentTypes: [UTType] {
+        switch self {
+        case .json:
+            return [.json]
+        case .xlsx:
+            // XLSX is not a built-in UTType; create from extension.
+            if let xlsxType = UTType(filenameExtension: "xlsx", conformingTo: .data) {
+                return [xlsxType]
+            }
+            return [.data]
+        }
+    }
+
+    /// Title text shown on the pick-file screen.
+    var pickFileTitle: String {
+        switch self {
+        case .json:
+            "选择 JSON 备份文件"
+        case .xlsx:
+            "选择课表文件"
+        }
+    }
+
+    /// Description text shown on the pick-file screen.
+    var pickFileDescription: String {
+        switch self {
+        case .json:
+            "从之前导出的 JSON 文件恢复学期数据"
+        case .xlsx:
+            "从教务系统导出的 .xlsx 课表文件导入课程"
+        }
+    }
+
+    /// Loading text while parsing.
+    var loadingText: String {
+        switch self {
+        case .json:
+            "正在解析备份文件..."
+        case .xlsx:
+            "正在解析课表文件..."
+        }
+    }
+}
+
+// MARK: - Import Preview View
+
+/// Preview view shown after importing a JSON or XLSX file, before committing data.
 /// Displays backup summary, course list, and detected conflicts.
 struct ImportPreviewView: View {
     @Environment(\.modelContext) private var modelContext
@@ -10,6 +64,10 @@ struct ImportPreviewView: View {
     @State private var isFileImporterPresented = false
     @State private var showConflictResolve = false
     @State private var currentWeek = 1
+
+    /// The import mode: JSON backup or XLSX course schedule.
+    /// Defaults to `.json` for backward compatibility.
+    var importMode: ImportMode = .json
 
     var body: some View {
         VStack(spacing: AppTheme.Spacing.lg) {
@@ -26,7 +84,7 @@ struct ImportPreviewView: View {
         .navigationBarTitleDisplayMode(.inline)
         .fileImporter(
             isPresented: $isFileImporterPresented,
-            allowedContentTypes: [.json],
+            allowedContentTypes: importMode.allowedContentTypes,
             allowsMultipleSelection: false
         ) { result in
             handleFileResult(result)
@@ -50,7 +108,7 @@ struct ImportPreviewView: View {
         VStack(spacing: AppTheme.Spacing.md) {
             ProgressView()
                 .tint(AppTheme.Colors.accent)
-            Text("正在解析备份文件...")
+            Text(importMode.loadingText)
                 .font(AppTheme.Typography.body())
                 .foregroundStyle(AppTheme.Colors.textSecondary)
         }
@@ -63,16 +121,17 @@ struct ImportPreviewView: View {
                 .font(.system(size: 48))
                 .foregroundStyle(AppTheme.Colors.textSecondary)
 
-            Text("选择 JSON 备份文件")
+            Text(importMode.pickFileTitle)
                 .font(AppTheme.Typography.sectionTitle())
                 .foregroundStyle(AppTheme.Colors.textPrimary)
 
-            Text("从之前导出的 JSON 文件恢复学期数据")
+            Text(importMode.pickFileDescription)
                 .font(AppTheme.Typography.body())
                 .foregroundStyle(AppTheme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
 
             Button {
+                HapticManager.shared.buttonTap()
                 isFileImporterPresented = true
             } label: {
                 HStack {
@@ -219,6 +278,7 @@ struct ImportPreviewView: View {
         VStack(spacing: AppTheme.Spacing.sm) {
             if importViewModel.conflicts.isEmpty {
                 Button {
+                    HapticManager.shared.success()
                     importViewModel.commitImport(context: modelContext)
                     importViewModel.reset()
                 } label: {
@@ -235,6 +295,7 @@ struct ImportPreviewView: View {
                 }
             } else {
                 Button {
+                    HapticManager.shared.warning()
                     showConflictResolve = true
                 } label: {
                     HStack {
@@ -251,6 +312,7 @@ struct ImportPreviewView: View {
             }
 
             Button {
+                HapticManager.shared.buttonTap()
                 importViewModel.reset()
             } label: {
                 Text("取消")
@@ -268,7 +330,7 @@ struct ImportPreviewView: View {
         switch result {
         case .success(let urls):
             guard let url = urls.first else { return }
-            importViewModel.importFromURL(url, context: modelContext, currentWeek: currentWeek)
+            importViewModel.importFromFileURL(url, context: modelContext, currentWeek: currentWeek)
         case .failure:
             importViewModel.reset()
         }

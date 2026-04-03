@@ -1,0 +1,44 @@
+{
+  "id": "v2-app-intents",
+  "name": "v2-app-intents",
+  "title": "App Intents + Spotlight + Shortcuts + Control Center",
+  "description": "",
+  "status": "planning",
+  "dev_type": null,
+  "scope": "fullstack",
+  "priority": "P2",
+  "creator": "akiwayne",
+  "assignee": "akiwayne",
+  "createdAt": "2026-04-03",
+  "completedAt": null,
+  "branch": "feature/04-03-v2-app-intents",
+  "base_branch": "main",
+  "worktree_path": "/Users/akiwayne/Documents/Project2026/trellis-worktrees/feature/04-03-v2-app-intents",
+  "current_phase": 3,
+  "next_action": [
+    {
+      "phase": 1,
+      "action": "implement"
+    },
+    {
+      "phase": 2,
+      "action": "check"
+    },
+    {
+      "phase": 3,
+      "action": "finish"
+    },
+    {
+      "phase": 4,
+      "action": "create-pr"
+    }
+  ],
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

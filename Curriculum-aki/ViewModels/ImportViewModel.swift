@@ -1,7 +1,6 @@
 import Foundation
 import Observation
 import SwiftData
-import SwiftUI
 
 /// Strategy for resolving import conflicts.
 enum ConflictStrategy: String, CaseIterable, Sendable {
@@ -64,6 +63,45 @@ final class ImportViewModel {
 
         do {
             let result = try importService.importFromJSON(url: url)
+            backup = result
+
+            // Fetch existing schedule items for conflict detection
+            let descriptor = FetchDescriptor<ScheduleItem>()
+            let existingItems = (try? context.fetch(descriptor)) ?? []
+
+            conflicts = importService.detectConflicts(
+                backup: result,
+                existingItems: existingItems,
+                currentWeek: currentWeek
+            )
+
+            isPreviewReady = true
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+
+        isImporting = false
+    }
+
+    /// Import a file (JSON or XLSX) and prepare the preview.
+    /// The file type is detected from the URL extension.
+    func importFromFileURL(_ url: URL, context: ModelContext, currentWeek: Int) {
+        isImporting = true
+        errorMessage = nil
+        isPreviewReady = false
+        backup = nil
+        conflicts = []
+
+        do {
+            let ext = url.pathExtension.lowercased()
+            let result: CurriculumBackup
+
+            if ext == "xlsx" {
+                result = try importService.importFromXLSX(url: url)
+            } else {
+                result = try importService.importFromJSON(url: url)
+            }
+
             backup = result
 
             // Fetch existing schedule items for conflict detection
