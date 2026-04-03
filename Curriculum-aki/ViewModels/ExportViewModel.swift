@@ -19,6 +19,7 @@ final class ExportViewModel {
     enum ExportFormat: String, CaseIterable, Sendable {
         case json = "JSON"
         case xlsx = "XLSX"
+        case ics = "iCal"
 
         var displayName: String { rawValue }
 
@@ -26,6 +27,7 @@ final class ExportViewModel {
             switch self {
             case .json: "json"
             case .xlsx: "xlsx"
+            case .ics: "ics"
             }
         }
     }
@@ -34,19 +36,22 @@ final class ExportViewModel {
 
     private let exportService: any ExportService
     private let xlsxExportService: any XLSXExportServiceProtocol
+    private let icalExportService: any ICalExportServiceProtocol
 
     init(
         exportService: any ExportService = CurriculumExportService(),
-        xlsxExportService: any XLSXExportServiceProtocol = XLSXExportService()
+        xlsxExportService: any XLSXExportServiceProtocol = XLSXExportService(),
+        icalExportService: any ICalExportServiceProtocol = ICalExportService()
     ) {
         self.exportService = exportService
         self.xlsxExportService = xlsxExportService
+        self.icalExportService = icalExportService
     }
 
     // MARK: - Methods
 
     /// Export a semester and present the share sheet.
-    /// Routes to JSON or XLSX based on the selected `exportFormat`.
+    /// Routes to JSON, XLSX, or iCal based on the selected `exportFormat`.
     func exportSemester(_ semester: Semester) {
         isExporting = true
         errorMessage = nil
@@ -58,6 +63,8 @@ final class ExportViewModel {
                 url = try exportService.exportToJSON(semester: semester)
             case .xlsx:
                 url = try xlsxExportService.exportToXLSX(semester: semester)
+            case .ics:
+                url = try icalExportService.exportToICal(semester: semester)
             }
             exportedFileURL = url
             showShareSheet = true

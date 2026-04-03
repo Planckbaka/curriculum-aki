@@ -13,8 +13,8 @@
   "completedAt": null,
   "branch": "feature/phase5-enhancements",
   "base_branch": "main",
-  "worktree_path": null,
-  "current_phase": 0,
+  "worktree_path": "/Users/akiwayne/Documents/Project2026/trellis-worktrees/feature/phase5-enhancements",
+  "current_phase": 3,
   "next_action": [
     {
       "phase": 1,

@@ -30,11 +30,18 @@ struct ScheduleReminderItem: Sendable {
 ///
 /// Each notification fires N minutes before a class starts, only on days
 /// that have scheduled classes. Notifications are rescheduled weekly.
+///
+/// iOS limits local notifications to 64 pending requests.
+/// This service prioritizes the nearest upcoming notifications to stay within the limit.
 actor NotificationService: NotificationServiceProtocol {
     private let logger = Logger(
         subsystem: "linmeiq.Curriculum-aki",
         category: "Notification"
     )
+
+    /// iOS limits local notifications to 64 pending requests.
+    /// We prioritize the nearest upcoming notifications to stay within this limit.
+    private static let maxNotifications = 64
 
     // MARK: - Permission
 
@@ -79,7 +86,9 @@ actor NotificationService: NotificationServiceProtocol {
             return
         }
 
-        // Schedule notifications for each class this week
+        // Build candidate notifications sorted by fire time (soonest first)
+        var candidates: [(fireTime: Date, item: ScheduleReminderItem, classDay: Date)] = []
+
         for item in scheduleItems {
             let daysToAdd = item.weekday - 1 // weekday 1=Monday, so offset is 0-based
             guard let classDay = calendar.date(byAdding: .day, value: daysToAdd, to: weekStart) else {
@@ -101,7 +110,27 @@ actor NotificationService: NotificationServiceProtocol {
             let triggerTime = triggerDate?.addingTimeInterval(-Double(minutesBefore * 60))
 
             guard let fireTime = triggerTime else { continue }
-            let triggerComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: fireTime)
+
+            // Only schedule if the fire time is in the future
+            guard fireTime > today else { continue }
+
+            candidates.append((fireTime: fireTime, item: item, classDay: classDay))
+        }
+
+        // Sort by fire time (soonest first) and limit to maxNotifications
+        candidates.sort { $0.fireTime < $1.fireTime }
+        let limitedCandidates = Array(candidates.prefix(Self.maxNotifications))
+
+        if candidates.count > Self.maxNotifications {
+            logger.info("Notification limit reached: pruning \(candidates.count - Self.maxNotifications) of \(candidates.count) candidates")
+        }
+
+        // Schedule the limited set of notifications
+        for candidate in limitedCandidates {
+            let triggerComponents = calendar.dateComponents(
+                [.year, .month, .day, .hour, .minute],
+                from: candidate.fireTime
+            )
 
             let trigger = UNCalendarNotificationTrigger(
                 dateMatching: triggerComponents,
@@ -109,8 +138,8 @@ actor NotificationService: NotificationServiceProtocol {
             )
 
             let content = UNMutableNotificationContent()
-            let courseName = item.courseName
-            let location = item.courseLocation
+            let courseName = candidate.item.courseName
+            let location = candidate.item.courseLocation
             content.title = "课程提醒"
             if !location.isEmpty {
                 content.body = "\(courseName) 将在 \(minutesBefore) 分钟后开始（\(location)）"
@@ -119,7 +148,7 @@ actor NotificationService: NotificationServiceProtocol {
             }
             content.sound = .default
 
-            let identifier = "curriculum-\(item.id.uuidString)-\(currentWeek)"
+            let identifier = "curriculum-\(candidate.item.id.uuidString)-\(currentWeek)"
             let request = UNNotificationRequest(
                 identifier: identifier,
                 content: content,
@@ -133,8 +162,7 @@ actor NotificationService: NotificationServiceProtocol {
             }
         }
 
-        let count = scheduleItems.count
-        logger.info("Scheduled \(count) class reminders for week \(currentWeek)")
+        logger.info("Scheduled \(limitedCandidates.count) class reminders for week \(currentWeek)")
     }
 
     // MARK: - Cancel

@@ -185,6 +185,7 @@ struct CurriculumWidgetBundle: WidgetBundle {
     var body: some Widget {
         CurriculumSmallWidget()
         CurriculumMediumWidget()
+        CurriculumLargeWidget()
         NextClassLiveActivity()
     }
 }
@@ -222,6 +223,24 @@ struct CurriculumMediumWidget: Widget {
         .configurationDisplayName("今日课程时间轴")
         .description("今日课程时间轴视图")
         .supportedFamilies([.systemMedium])
+    }
+}
+
+// MARK: - Large Widget (4x4)
+
+struct CurriculumLargeWidget: Widget {
+    let kind: String = "CurriculumLargeWidget"
+
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: kind, provider: CurriculumTimelineProvider()) { entry in
+            LargeWidgetView(entry: entry)
+                .containerBackground(for: .widget) {
+                    WidgetTheme.Colors.background
+                }
+        }
+        .configurationDisplayName("今日完整课表")
+        .description("显示今日全部课程详情")
+        .supportedFamilies([.systemLarge])
     }
 }
 
@@ -429,6 +448,130 @@ struct MediumWidgetView: View {
     }
 }
 
+// MARK: - Large Widget View (4x4)
+
+struct LargeWidgetView: View {
+    let entry: CurriculumEntry
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: WidgetTheme.Spacing.sm) {
+            header
+
+            if entry.allItems.isEmpty {
+                emptyState
+            } else {
+                courseList
+            }
+        }
+        .padding(WidgetTheme.Spacing.md)
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("今日课程")
+                    .font(WidgetTheme.Typography.badge())
+                    .foregroundStyle(WidgetTheme.Colors.accent)
+
+                Text(entry.semesterName)
+                    .font(.system(.caption2, design: .monospaced))
+                    .foregroundStyle(WidgetTheme.Colors.textSecondary)
+                    .lineLimit(1)
+            }
+
+            Spacer()
+
+            Text(entry.date, style: .date)
+                .font(WidgetTheme.Typography.badge())
+                .foregroundStyle(WidgetTheme.Colors.textSecondary)
+        }
+    }
+
+    // MARK: - Course List
+
+    private var courseList: some View {
+        VStack(alignment: .leading, spacing: WidgetTheme.Spacing.xs) {
+            ForEach(Array(entry.allItems.prefix(6))) { item in
+                widgetLink(destination: .schedule, item: item) {
+                    largeCourseRow(item: item)
+                }
+            }
+        }
+    }
+
+    private func largeCourseRow(item: WidgetScheduleItem) -> some View {
+        HStack(spacing: WidgetTheme.Spacing.sm) {
+            // Color indicator bar
+            RoundedRectangle(cornerRadius: 1.5)
+                .fill(Color(hex: item.colorHex))
+                .frame(width: 3, height: 28)
+
+            // Time column
+            VStack(alignment: .trailing, spacing: 1) {
+                Text(item.startTimeFormatted)
+                    .font(.system(.caption2, design: .monospaced))
+                    .foregroundStyle(WidgetTheme.Colors.textPrimary)
+                Text(item.endTimeFormatted)
+                    .font(.system(.caption2, design: .monospaced))
+                    .foregroundStyle(WidgetTheme.Colors.textSecondary)
+            }
+            .frame(width: 36, alignment: .trailing)
+
+            // Course info column
+            VStack(alignment: .leading, spacing: 1) {
+                Text(item.courseName)
+                    .font(WidgetTheme.Typography.badge())
+                    .foregroundStyle(WidgetTheme.Colors.textPrimary)
+                    .lineLimit(1)
+
+                HStack(spacing: WidgetTheme.Spacing.xs) {
+                    if !item.location.isEmpty {
+                        Label(item.location, systemImage: "location.fill")
+                            .lineLimit(1)
+                    }
+                    if !item.instructor.isEmpty {
+                        Text(item.instructor)
+                            .lineLimit(1)
+                    }
+                }
+                .font(.system(.caption2, design: .monospaced))
+                .foregroundStyle(WidgetTheme.Colors.textSecondary)
+            }
+
+            Spacer()
+
+            // Status indicator for current/next class
+            if let currentClass = entry.currentClass, currentClass.id == item.id {
+                Text("上课中")
+                    .font(.system(.caption2, design: .monospaced).weight(.bold))
+                    .foregroundStyle(Color(hex: item.colorHex))
+            } else if let nextClass = entry.nextClass, nextClass.id == item.id {
+                Text("即将开始")
+                    .font(.system(.caption2, design: .monospaced).weight(.bold))
+                    .foregroundStyle(WidgetTheme.Colors.accent)
+            }
+        }
+    }
+
+    // MARK: - Empty State
+
+    private var emptyState: some View {
+        VStack(spacing: WidgetTheme.Spacing.sm) {
+            Spacer()
+            Image(systemName: "sun.max.fill")
+                .font(.system(size: 28))
+                .foregroundStyle(WidgetTheme.Colors.textSecondary)
+            Text("今天没有课程")
+                .font(WidgetTheme.Typography.body())
+                .foregroundStyle(WidgetTheme.Colors.textSecondary)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
 // MARK: - Widget Link Helper
 
 /// Destination enum for deep links from widget.
@@ -462,6 +605,12 @@ private func widgetLink<Label: View>(
 
 #Preview("Medium Widget", as: .systemMedium) {
     CurriculumMediumWidget()
+} timeline: {
+    CurriculumEntry.placeholder
+}
+
+#Preview("Large Widget", as: .systemLarge) {
+    CurriculumLargeWidget()
 } timeline: {
     CurriculumEntry.placeholder
 }

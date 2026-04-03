@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// View for selecting a semester and exporting data to JSON or XLSX.
+/// View for selecting a semester and exporting data to JSON, XLSX, or iCal.
 struct ExportOptionsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Semester.startDate, order: .reverse) private var semesters: [Semester]
@@ -115,6 +115,8 @@ struct ExportOptionsView: View {
             "导出 JSON 备份"
         case .xlsx:
             "导出 XLSX 课表"
+        case .ics:
+            "导出 iCal 日历"
         }
     }
 }
