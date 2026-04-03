@@ -80,6 +80,8 @@ struct AIChatView: View {
             }
             .clipShape(RoundedRectangle(cornerRadius: AppTheme.CornerRadius.sharp))
         }
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(selectedTab == tab ? .isSelected : [])
     }
 
     // MARK: - Tab Content

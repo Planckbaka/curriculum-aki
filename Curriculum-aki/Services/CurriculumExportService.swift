@@ -32,7 +32,7 @@ final class CurriculumExportService: ExportService, Sendable {
 
         let data = try encoder.encode(backup)
 
-        let fileName = sanitizedFileName(from: semester.name)
+        let fileName = semester.name.sanitizedFileName(fallback: "curriculum_backup")
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(fileName).json")
 
@@ -40,16 +40,5 @@ final class CurriculumExportService: ExportService, Sendable {
 
         Logger.export.info("Export complete: \(url.lastPathComponent), \(data.count) bytes")
         return url
-    }
-
-    // MARK: - Private Helpers
-
-    /// Sanitize semester name for use as a file name.
-    private func sanitizedFileName(from name: String) -> String {
-        let invalid = CharacterSet(charactersIn: "/:\\*?\"<>|")
-        let parts = name.components(separatedBy: invalid)
-        let safe = parts.joined(separator: "_")
-        let trimmed = safe.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "curriculum_backup" : "curriculum_\(trimmed)"
     }
 }

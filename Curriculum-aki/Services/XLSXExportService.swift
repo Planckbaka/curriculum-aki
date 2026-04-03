@@ -182,7 +182,7 @@ final class XLSXExportService: XLSXExportServiceProtocol, Sendable {
             "xl/styles.xml": Data(stylesXML.utf8),
         ]
 
-        let fileName = sanitizedFileName(from: semester.name)
+        let fileName = semester.name.sanitizedFileName()
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(fileName).xlsx")
 
@@ -285,16 +285,6 @@ final class XLSXExportService: XLSXExportServiceProtocol, Sendable {
         """
     }
 
-    // MARK: - File Name Sanitization
-
-    /// Sanitize semester name for use as a file name.
-    private func sanitizedFileName(from name: String) -> String {
-        let invalid = CharacterSet(charactersIn: "/:\\*?\"<>|")
-        let parts = name.components(separatedBy: invalid)
-        let safe = parts.joined(separator: "_")
-        let trimmed = safe.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "curriculum_schedule" : "curriculum_\(trimmed)"
-    }
 }
 
 // MARK: - XLSX Export Errors

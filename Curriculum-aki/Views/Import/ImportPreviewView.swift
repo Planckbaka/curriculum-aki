@@ -120,6 +120,7 @@ struct ImportPreviewView: View {
             Image(systemName: "doc.badge.plus")
                 .font(.system(size: 48))
                 .foregroundStyle(AppTheme.Colors.textSecondary)
+                .accessibilityHidden(true)
 
             Text(importMode.pickFileTitle)
                 .font(AppTheme.Typography.sectionTitle())
@@ -145,6 +146,8 @@ struct ImportPreviewView: View {
                 .background(AppTheme.Gradients.amberAccent)
                 .clipShape(ChamferedCornerShape())
             }
+            .accessibilityLabel("选择文件")
+            .accessibilityHint(importMode.pickFileDescription)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -208,6 +211,8 @@ struct ImportPreviewView: View {
             ChamferedCornerShape()
                 .stroke(AppTheme.Colors.accent.opacity(0.2), lineWidth: 1)
         )
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("备份信息: \(backup.semester.name), \(importViewModel.courseCount) 门课程, \(importViewModel.scheduleItemCount) 条课表")
     }
 
     private func courseListCard(backup: CurriculumBackup) -> some View {
@@ -238,6 +243,8 @@ struct ImportPreviewView: View {
             ChamferedCornerShape()
                 .stroke(AppTheme.Colors.accent.opacity(0.2), lineWidth: 1)
         )
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("课程列表: \(backup.semester.courses.map(\.name).joined(separator: "、"))")
     }
 
     private var conflictsWarningCard: some View {
@@ -272,6 +279,8 @@ struct ImportPreviewView: View {
             ChamferedCornerShape()
                 .stroke(AppTheme.Colors.warning.opacity(0.3), lineWidth: 1)
         )
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("警告: 检测到 \(importViewModel.conflicts.count) 个课程时间冲突")
     }
 
     private var actionButtons: some View {

@@ -64,6 +64,8 @@ struct ExportOptionsView: View {
             }
             .pickerStyle(.menu)
             .tint(AppTheme.Colors.accent)
+            .accessibilityLabel("选择学期")
+            .accessibilityValue(selectedSemester?.name ?? "未选择")
         }
     }
 
@@ -79,6 +81,7 @@ struct ExportOptionsView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .accessibilityLabel("导出格式")
         }
     }
 
@@ -106,6 +109,8 @@ struct ExportOptionsView: View {
             .clipShape(ChamferedCornerShape())
         }
         .disabled(selectedSemester == nil || exportViewModel.isExporting)
+        .accessibilityLabel(exportButtonLabel)
+        .accessibilityHint("导出所选学期的数据")
     }
 
     /// Dynamic button label based on selected export format.

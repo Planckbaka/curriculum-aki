@@ -37,8 +37,12 @@ Curriculum-aki/
 │   │   ├── Semester/                  # Semester management
 │   │   │   ├── SemesterListView.swift
 │   │   │   └── SemesterEditView.swift
-│   │   ├── AI/                        # AI features (placeholder)
-│   │   │   └── AIPlaceholderView.swift
+│   │   ├── AI/                        # AI features
+│   │   │   ├── AIChatView.swift           # Tab container for AI features
+│   │   │   ├── CourseGeneratorView.swift  # AI course generation
+│   │   │   ├── CourseSummaryView.swift    # AI course summary
+│   │   │   ├── ScheduleAnalysisView.swift # AI schedule analysis
+│   │   │   └── StreamingTextView.swift    # Streaming text display component
 │   │   ├── Settings/                  # App settings (placeholder)
 │   │   │   └── SettingsPlaceholderView.swift
 │   │   ├── Exam/                      # Exam schedule management

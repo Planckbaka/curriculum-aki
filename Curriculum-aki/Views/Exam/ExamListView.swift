@@ -186,11 +186,16 @@ extension ExamListView {
 // MARK: - Helpers
 
 extension ExamListView {
-    private func examDateString(_ exam: Exam) -> String {
+    /// Cached date formatter for exam date strings.
+    private static let examDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.locale = Locale(identifier: "zh_CN")
-        return formatter.string(from: exam.examDate)
+        return formatter
+    }()
+
+    private func examDateString(_ exam: Exam) -> String {
+        Self.examDateFormatter.string(from: exam.examDate)
     }
 
     private func examAccessibilityText(_ exam: Exam) -> String {

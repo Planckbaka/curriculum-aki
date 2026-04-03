@@ -29,9 +29,24 @@
 		AA0000010000000000000002 /* Curriculum-akiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Curriculum-akiTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedGroupMemberExceptionSet section */
+		AASHARE0100000000000001 /* Exceptions for "Curriculum-aki" folder in "Curriculum-aki-Widget" target */ = {
+			isa = PBXFileSystemSynchronizedGroupMemberExceptionSet;
+			membershipExceptions = (
+				Models/LiveActivity/NextClassAttributes.swift,
+				Models/Shared/TodayScheduleData.swift,
+				Utilities/AppGroupConstants.swift,
+			);
+			target = 39E8D6392F7A8B0000128A2A /* Curriculum-aki-Widget */;
+		};
+/* End PBXFileSystemSynchronizedGroupMemberExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		39E8D6292F7A8A0F00128A2A /* Curriculum-aki */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				AASHARE0100000000000001 /* Exceptions for "Curriculum-aki" folder in "Curriculum-aki-Widget" target */,
+			);
 			path = "Curriculum-aki";
 			sourceTree = "<group>";
 		};

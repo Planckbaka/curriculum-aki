@@ -191,7 +191,7 @@ extension SettingsPlaceholderView {
                 Text("版本")
                     .foregroundStyle(AppTheme.Colors.textPrimary)
                 Spacer()
-                Text("1.0.0")
+                Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "未知")
                     .foregroundStyle(AppTheme.Colors.textSecondary)
             }
             .listRowBackground(AppTheme.Colors.surface)

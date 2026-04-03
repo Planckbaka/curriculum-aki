@@ -18,6 +18,16 @@ struct StreamingTextView: View {
                     .font(AppTheme.Typography.body())
                     .foregroundStyle(AppTheme.Colors.textPrimary)
                     .textSelection(.enabled)
+                    .dynamicTypeScaling()
+                    .accessibilityValue(text)
+                    .onChange(of: text) { _, newValue in
+                        if isStreaming {
+                            UIAccessibility.post(
+                                notification: .announcement,
+                                argument: newValue
+                            )
+                        }
+                    }
 
                 if isStreaming {
                     streamingCursor
@@ -25,6 +35,9 @@ struct StreamingTextView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(isStreaming ? "AI 正在生成回复" : "AI 回复内容")
+        .accessibilityValue(text.isEmpty ? "无内容" : text)
     }
 
     // MARK: - Subviews
@@ -35,7 +48,9 @@ struct StreamingTextView: View {
             Text("AI 正在思考...")
                 .font(AppTheme.Typography.caption())
                 .foregroundStyle(AppTheme.Colors.textSecondary)
+                .dynamicTypeScaling()
         }
+        .accessibilityLabel("AI 正在思考")
     }
 
     private var streamingCursor: some View {
@@ -48,6 +63,7 @@ struct StreamingTextView: View {
                 value: cursorVisible
             )
             .onAppear { cursorVisible = true }
+            .accessibilityHidden(true)
     }
 }
 

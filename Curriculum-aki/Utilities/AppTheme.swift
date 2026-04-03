@@ -72,31 +72,37 @@ enum AppTheme {
 
     enum Typography {
         /// Page title — largeTitle, monospaced, heavy
+        /// Automatically scales with Dynamic Type.
         static func heroTitle() -> Font {
             .system(.largeTitle, design: .monospaced).weight(.heavy)
         }
 
         /// Section heading — title3, monospaced, bold
+        /// Automatically scales with Dynamic Type.
         static func sectionTitle() -> Font {
             .system(.title3, design: .monospaced).weight(.bold)
         }
 
         /// Card title — headline, monospaced
+        /// Automatically scales with Dynamic Type.
         static func cardTitle() -> Font {
             .system(.headline, design: .monospaced)
         }
 
         /// Body text — standard body
+        /// Automatically scales with Dynamic Type.
         static func body() -> Font {
             .system(.body)
         }
 
         /// Caption text — caption, monospaced, medium weight
+        /// Automatically scales with Dynamic Type.
         static func caption() -> Font {
             .system(.caption, design: .monospaced).weight(.medium)
         }
 
         /// Badge / tag label — caption2, monospaced, bold
+        /// Automatically scales with Dynamic Type.
         static func badge() -> Font {
             .system(.caption2, design: .monospaced).weight(.bold)
         }

@@ -67,7 +67,7 @@ final class ICalExportService: ICalExportServiceProtocol, Sendable {
         )
 
         // Write to temporary file
-        let fileName = sanitizedFileName(from: semester.name)
+        let fileName = semester.name.sanitizedFileName()
         let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("\(fileName).ics")
 
@@ -224,8 +224,8 @@ final class ICalExportService: ICalExportServiceProtocol, Sendable {
         var lines: [String] = []
         lines.append("BEGIN:VEVENT")
         lines.append("UID:\(uid)")
-        lines.append("DTSTART;TZID=Asia/Shanghai:\(dtStart)")
-        lines.append("DTEND;TZID=Asia/Shanghai:\(dtEnd)")
+        lines.append("DTSTART;TZID=\(Self.timeZoneIdentifier):\(dtStart)")
+        lines.append("DTEND;TZID=\(Self.timeZoneIdentifier):\(dtEnd)")
         lines.append("SUMMARY:\(summary)")
         if !course.location.isEmpty {
             lines.append("LOCATION:\(location)")
@@ -290,7 +290,7 @@ final class ICalExportService: ICalExportServiceProtocol, Sendable {
         lines.append("CALSCALE:GREGORIAN")
         lines.append("METHOD:PUBLISH")
         lines.append("X-WR-CALNAME:\(escapeICalText(semesterName))")
-        lines.append("X-WR-TIMEZONE:Asia/Shanghai")
+        lines.append("X-WR-TIMEZONE:\(Self.timeZoneIdentifier)")
         lines.append("X-WR-CALDESC:\(escapeICalText("\(semesterName) 课程表"))")
 
         for vevent in vevents {
@@ -304,12 +304,20 @@ final class ICalExportService: ICalExportServiceProtocol, Sendable {
 
     // MARK: - Formatting Helpers
 
-    /// Format a Date as iCal datetime string (yyyyMMddTHHmmss).
-    private func formatICalDateTime(_ date: Date) -> String {
+    /// The user's current time zone identifier for iCal TZID fields.
+    private static let timeZoneIdentifier = TimeZone.current.identifier
+
+    /// Cached date formatter for iCal datetime strings.
+    private static let iCalDateFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd'T'HHmmss"
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        return formatter.string(from: date)
+        return formatter
+    }()
+
+    /// Format a Date as iCal datetime string (yyyyMMddTHHmmss).
+    private func formatICalDateTime(_ date: Date) -> String {
+        Self.iCalDateFormatter.string(from: date)
     }
 
     /// Escape special characters in iCal text values.
@@ -322,16 +330,6 @@ final class ICalExportService: ICalExportServiceProtocol, Sendable {
             .replacingOccurrences(of: "\n", with: "\\n")
     }
 
-    // MARK: - File Name Sanitization
-
-    /// Sanitize semester name for use as a file name.
-    private func sanitizedFileName(from name: String) -> String {
-        let invalid = CharacterSet(charactersIn: "/:\\*?\"<>|")
-        let parts = name.components(separatedBy: invalid)
-        let safe = parts.joined(separator: "_")
-        let trimmed = safe.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "curriculum_schedule" : "curriculum_\(trimmed)"
-    }
 }
 
 // MARK: - iCal Export Errors

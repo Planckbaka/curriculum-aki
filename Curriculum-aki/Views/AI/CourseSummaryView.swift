@@ -51,6 +51,7 @@ struct CourseSummaryView: View {
                                 ? AppTheme.Colors.textSecondary
                                 : AppTheme.Colors.textPrimary
                         )
+                        .dynamicTypeScaling()
 
                     Spacer()
 
@@ -70,6 +71,9 @@ struct CourseSummaryView: View {
                 )
                 .padding(.horizontal, AppTheme.Spacing.lg)
             }
+            .accessibilityLabel("选择课程")
+            .accessibilityHint("选择一门课程来生成摘要或考试复习建议")
+            .accessibilityValue(selectedCourse?.name ?? "未选择")
         }
         .padding(.vertical, AppTheme.Spacing.md)
     }
@@ -153,6 +157,8 @@ struct CourseSummaryView: View {
             }
             .buttonStyle(.hsrPrimary)
             .disabled(selectedCourse == nil || viewModel.isStreaming)
+            .accessibilityLabel(viewModel.isStreaming ? "正在生成" : "开始生成")
+            .accessibilityHint("生成\(summaryMode == .summary ? "学习摘要" : "考试复习建议")")
 
             if viewModel.isStreaming {
                 Button {
@@ -162,6 +168,8 @@ struct CourseSummaryView: View {
                         .font(.system(size: 28))
                         .foregroundStyle(AppTheme.Colors.error)
                 }
+                .accessibilityLabel("停止生成")
+                .accessibilityHint("停止 AI 的流式生成")
             }
         }
         .padding(.horizontal, AppTheme.Spacing.lg)
@@ -220,6 +228,8 @@ struct CourseSummaryView: View {
                     .stroke(AppTheme.Colors.secondary.opacity(0.4), lineWidth: 1)
             )
         }
+        .accessibilityLabel("保存对话记录")
+        .accessibilityHint("保存当前 AI 对话记录到历史")
     }
 
     private var emptyCoursesState: some View {
