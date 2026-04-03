@@ -1,3 +1,4 @@
+import CoreSpotlight
 import SwiftUI
 import SwiftData
 
@@ -39,10 +40,14 @@ struct Curriculum_akiApp: App {
             .preferredColorScheme(.dark)
             .onAppear {
                 refreshSharedData()
+                indexSpotlightCourses()
                 LiveActivityManager.updateLiveActivity()
             }
             .onOpenURL { url in
                 handleDeepLink(url)
+            }
+            .onContinueUserActivity(.searchableItem) { activity in
+                handleSpotlightActivity(activity)
             }
         }
         .modelContainer(container)
@@ -66,9 +71,24 @@ struct Curriculum_akiApp: App {
                 Exam.self,
                 migrationPlan: CurriculumMigrationPlan.self
             )
+            ModelContextProvider.configure(container: container)
         } catch {
             fatalError("Could not initialize ModelContainer: \(error)")
         }
+    }
+
+    // MARK: - Spotlight Indexing
+
+    private func indexSpotlightCourses() {
+        let context = container.mainContext
+        SpotlightIndexService.indexAllCourses(context: context)
+    }
+
+    // MARK: - Spotlight Activity Handling
+
+    private func handleSpotlightActivity(_ activity: NSUserActivity) {
+        // Navigate to schedule tab when a Spotlight result is tapped
+        selectedTab = 0
     }
 
     // MARK: - Deep Link Handling

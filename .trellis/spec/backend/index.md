@@ -31,6 +31,7 @@ Read these before writing data/service code:
 | Networking | URLSession + async/await |
 | Security   | Keychain Services |
 | AI API     | Zhipu AI (OpenAI-compatible chat completions format) |
+| App Intents | AppIntents framework (iOS 16+), CoreSpotlight, ControlCenter (iOS 18+) |
 | Testing    | Swift Testing framework |
 
 ## Key Dependencies
@@ -43,3 +44,6 @@ Read these before writing data/service code:
 | UserNotifications | Local notification scheduling | In-app permission request |
 | KeychainServices | Secure API key storage | `kSecClassGenericPassword` |
 | WidgetKit | Home screen widget data | Shared via App Groups |
+| AppIntents | Siri, Shortcuts, Spotlight integration | System-managed intent lifecycle |
+| CoreSpotlight | On-device search indexing | `CSSearchableIndex` API |
+| ControlCenter | Control Center widgets (iOS 18+) | `ControlWidget` protocol |

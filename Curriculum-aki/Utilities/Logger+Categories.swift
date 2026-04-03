@@ -18,4 +18,10 @@ extension Logger {
 
     /// Widget and Live Activity logging.
     static let widget = Logger(subsystem: AppConstants.subsystem, category: "Widget")
+
+    /// App Intents, Siri, and Shortcuts logging.
+    static let intents = Logger(subsystem: AppConstants.subsystem, category: "Intents")
+
+    /// Spotlight indexing logging.
+    static let spotlight = Logger(subsystem: AppConstants.subsystem, category: "Spotlight")
 }
