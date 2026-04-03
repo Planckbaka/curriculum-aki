@@ -1,0 +1,44 @@
+{
+  "id": "phase4-ai-features",
+  "name": "phase4-ai-features",
+  "title": "Phase 4: AI 功能实现",
+  "description": "",
+  "status": "completed",
+  "dev_type": null,
+  "scope": "fullstack",
+  "priority": "P2",
+  "creator": "akiwayne",
+  "assignee": "akiwayne",
+  "createdAt": "2026-03-30",
+  "completedAt": "2026-03-31",
+  "branch": "feature/phase4-ai-features",
+  "base_branch": "main",
+  "worktree_path": null,
+  "current_phase": 2,
+  "next_action": [
+    {
+      "phase": 1,
+      "action": "implement"
+    },
+    {
+      "phase": 2,
+      "action": "check"
+    },
+    {
+      "phase": 3,
+      "action": "finish"
+    },
+    {
+      "phase": 4,
+      "action": "create-pr"
+    }
+  ],
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "03-30-ios-curriculum-ai",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

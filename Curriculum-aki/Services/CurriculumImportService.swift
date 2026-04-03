@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 
 // MARK: - Import Service Protocol
 
@@ -8,6 +9,11 @@ protocol ImportService: Sendable {
     /// - Parameter url: File URL of the JSON to import.
     /// - Returns: Parsed backup data.
     func importFromJSON(url: URL) throws -> CurriculumBackup
+
+    /// Parse an XLSX file into a `CurriculumBackup`.
+    /// - Parameter url: File URL of the .xlsx file to import.
+    /// - Returns: Parsed backup data.
+    func importFromXLSX(url: URL) throws -> CurriculumBackup
 
     /// Detect conflicts between backup items and existing schedule items.
     func detectConflicts(
@@ -39,7 +45,7 @@ struct ConflictInfo: Sendable, Identifiable {
 // MARK: - Import Errors
 
 /// Errors that can occur during import.
-enum ImportError: LocalizedError {
+enum ImportError: LocalizedError, Sendable {
     case fileNotFound
     case unreadableData
     case decodingFailed(String)
@@ -61,7 +67,7 @@ enum ImportError: LocalizedError {
 
 // MARK: - Curriculum Import Service
 
-/// Concrete implementation of curriculum JSON import.
+/// Concrete implementation of curriculum JSON and XLSX import.
 final class CurriculumImportService: ImportService, Sendable {
 
     private let decoder: JSONDecoder = {
@@ -69,6 +75,12 @@ final class CurriculumImportService: ImportService, Sendable {
         dec.dateDecodingStrategy = .iso8601
         return dec
     }()
+
+    private let xlsxParser: any XLSXParserServiceProtocol
+
+    init(xlsxParser: any XLSXParserServiceProtocol = XLSXParserService()) {
+        self.xlsxParser = xlsxParser
+    }
 
     /// Parse a JSON file into a `CurriculumBackup`.
     /// - Parameter url: File URL of the JSON file.
@@ -102,6 +114,14 @@ final class CurriculumImportService: ImportService, Sendable {
 
         Logger.export.info("Import success: \(backup.semester.name), \(backup.semester.courses.count) courses")
         return backup
+    }
+
+    /// Parse an XLSX file into a `CurriculumBackup`.
+    /// - Parameter url: File URL of the .xlsx file.
+    /// - Returns: The parsed `CurriculumBackup`.
+    func importFromXLSX(url: URL) throws -> CurriculumBackup {
+        Logger.export.info("Importing XLSX from: \(url.lastPathComponent)")
+        return try xlsxParser.parseXLSX(url: url)
     }
 
     /// Detect conflicts between backup schedule items and existing items.
