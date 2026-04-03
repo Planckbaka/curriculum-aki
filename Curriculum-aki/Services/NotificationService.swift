@@ -12,7 +12,12 @@ protocol NotificationServiceProtocol {
         currentWeek: Int,
         minutesBefore: Int
     ) async
+    func scheduleAttendanceReminders(
+        scheduleItems: [ScheduleReminderItem],
+        currentWeek: Int
+    ) async
     func cancelAll() async
+    func cancelAttendanceReminders() async
 }
 
 /// A simple data struct representing a schedule item for notification scheduling.
@@ -22,6 +27,8 @@ struct ScheduleReminderItem: Sendable {
     let weekday: Int
     let startHour: Int
     let startMinute: Int
+    let endHour: Int
+    let endMinute: Int
     let courseName: String
     let courseLocation: String
 }
@@ -174,6 +181,136 @@ actor NotificationService: NotificationServiceProtocol {
             .map { $0.identifier }
         center.removePendingNotificationRequests(withIdentifiers: idsToRemove)
         logger.info("Cancelled all curriculum notifications")
+    }
+
+    // MARK: - Attendance Reminders
+
+    /// Register the attendance notification category with action buttons.
+    func registerAttendanceCategory() {
+        let presentAction = UNNotificationAction(
+            identifier: AppConstants.AttendanceNotification.presentAction,
+            title: "已到",
+            options: []
+        )
+        let absentAction = UNNotificationAction(
+            identifier: AppConstants.AttendanceNotification.absentAction,
+            title: "缺课",
+            options: []
+        )
+        let lateAction = UNNotificationAction(
+            identifier: AppConstants.AttendanceNotification.lateAction,
+            title: "迟到",
+            options: []
+        )
+
+        let category = UNNotificationCategory(
+            identifier: AppConstants.AttendanceNotification.categoryIdentifier,
+            actions: [presentAction, absentAction, lateAction],
+            intentIdentifiers: [],
+            options: .customDismissAction
+        )
+
+        UNUserNotificationCenter.current().setNotificationCategories([category])
+        logger.info("Registered attendance notification category")
+    }
+
+    /// Schedule attendance check reminders that fire 15 minutes after each class ends.
+    func scheduleAttendanceReminders(
+        scheduleItems: [ScheduleReminderItem],
+        currentWeek: Int
+    ) async {
+        let center = UNUserNotificationCenter.current()
+
+        // Register the attendance category
+        registerAttendanceCategory()
+
+        // Cancel existing attendance reminders
+        let pending = await center.pendingNotificationRequests()
+        let idsToRemove = pending.filter { $0.identifier.hasPrefix("attendance-") }
+            .map { $0.identifier }
+        center.removePendingNotificationRequests(withIdentifiers: idsToRemove)
+
+        let calendar = Calendar.current
+        let today = Date()
+        guard let weekStart = findMonday(of: today, calendar: calendar) else {
+            logger.error("Could not determine Monday of current week for attendance reminders")
+            return
+        }
+
+        var candidateCount = 0
+
+        for item in scheduleItems {
+            let daysToAdd = item.weekday - 1
+            guard let classDay = calendar.date(byAdding: .day, value: daysToAdd, to: weekStart) else {
+                continue
+            }
+
+            // Only schedule for today or future days
+            guard classDay >= calendar.startOfDay(for: today) else {
+                continue
+            }
+
+            // Calculate end time + delay for attendance reminder
+            let endTotalMinutes = item.endHour * 60 + item.endMinute
+            let reminderTotalMinutes = endTotalMinutes + AppConstants.AttendanceNotification.reminderDelayMinutes
+            let adjustedEndHour = reminderTotalMinutes / 60
+            let adjustedEndMinute = reminderTotalMinutes % 60
+
+            var dateComponents = calendar.dateComponents([.year, .month, .day], from: classDay)
+            dateComponents.hour = adjustedEndHour
+            dateComponents.minute = adjustedEndMinute
+
+            guard let fireTime = calendar.date(from: dateComponents), fireTime > today else {
+                continue
+            }
+
+            let triggerComponents = calendar.dateComponents(
+                [.year, .month, .day, .hour, .minute],
+                from: fireTime
+            )
+
+            let trigger = UNCalendarNotificationTrigger(
+                dateMatching: triggerComponents,
+                repeats: false
+            )
+
+            let content = UNMutableNotificationContent()
+            let courseName = item.courseName
+            content.title = "考勤提醒"
+            content.body = "你上了 \(courseName) 吗？"
+            content.sound = .default
+            content.categoryIdentifier = AppConstants.AttendanceNotification.categoryIdentifier
+            content.userInfo = [
+                "courseName": courseName,
+                "scheduleItemId": item.id.uuidString,
+            ]
+
+            let identifier = "attendance-\(item.id.uuidString)-\(currentWeek)"
+            let request = UNNotificationRequest(
+                identifier: identifier,
+                content: content,
+                trigger: trigger
+            )
+
+            do {
+                try await center.add(request)
+                candidateCount += 1
+            } catch {
+                logger.error("Failed to schedule attendance reminder: \(error.localizedDescription)")
+            }
+        }
+
+        logger.info("Scheduled \(candidateCount) attendance reminders for week \(currentWeek)")
+    }
+
+    /// Cancel all attendance reminders.
+    func cancelAttendanceReminders() async {
+        let center = UNUserNotificationCenter.current()
+        let pending = await center.pendingNotificationRequests()
+        let idsToRemove = pending.filter { $0.identifier.hasPrefix("attendance-") }
+            .map { $0.identifier }
+        center.removePendingNotificationRequests(withIdentifiers: idsToRemove)
+        logger.info("Cancelled all attendance reminders")
     }
 
     // MARK: - Helpers

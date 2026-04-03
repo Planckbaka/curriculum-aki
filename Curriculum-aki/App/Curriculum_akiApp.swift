@@ -63,7 +63,7 @@ struct Curriculum_akiApp: App {
             container = try ModelContainer(
                 for: Course.self, ScheduleItem.self, Semester.self,
                 AIConversation.self, AIChatMessage.self,
-                Exam.self,
+                Exam.self, Attendance.self,
                 migrationPlan: CurriculumMigrationPlan.self
             )
         } catch {

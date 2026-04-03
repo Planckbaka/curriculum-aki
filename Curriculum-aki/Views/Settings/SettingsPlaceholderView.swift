@@ -5,11 +5,16 @@ import SwiftData
 struct SettingsPlaceholderView: View {
     let keychain: KeychainService
 
+    @Environment(\.modelContext) private var modelContext
+
     @AppStorage(AppConstants.NotificationKeys.enabled)
     private var notificationsEnabled = false
 
     @AppStorage(AppConstants.NotificationKeys.reminderMinutes)
     private var reminderMinutes = AppConstants.defaultReminderMinutes
+
+    @AppStorage(AppConstants.NotificationKeys.attendanceReminderEnabled)
+    private var attendanceReminderEnabled = false
 
     @State private var showPermissionAlert = false
 
@@ -46,6 +51,7 @@ extension SettingsPlaceholderView {
         List {
             aiConfigSection
             notificationSection
+            attendanceSection
             examSection
             statisticsSection
             semesterSection
@@ -99,6 +105,30 @@ extension SettingsPlaceholderView {
             }
         } header: {
             Text("通知")
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textSecondary)
+        }
+        .listRowBackground(AppTheme.Colors.surface)
+    }
+
+    private var attendanceSection: some View {
+        Section {
+            NavigationLink {
+                AttendanceHistoryView(modelContext: modelContext)
+            } label: {
+                Label("考勤记录", systemImage: "checkmark.circle")
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
+            }
+            .listRowBackground(AppTheme.Colors.surface)
+
+            Toggle("课后考勤提醒", isOn: $attendanceReminderEnabled)
+                .tint(AppTheme.Colors.accent)
+                .foregroundStyle(AppTheme.Colors.textPrimary)
+                .onChange(of: attendanceReminderEnabled) { _, newValue in
+                    handleAttendanceReminderToggle(newValue)
+                }
+        } header: {
+            Text("考勤")
                 .font(AppTheme.Typography.caption())
                 .foregroundStyle(AppTheme.Colors.textSecondary)
         }
@@ -241,6 +271,8 @@ extension SettingsPlaceholderView {
                         weekday: item.weekday,
                         startHour: item.startHour,
                         startMinute: item.startMinute,
+                        endHour: item.endHour,
+                        endMinute: item.endMinute,
                         courseName: course.name,
                         courseLocation: course.location
                     )
@@ -255,6 +287,65 @@ extension SettingsPlaceholderView {
                 scheduleItems: reminderItems,
                 currentWeek: currentWeek,
                 minutesBefore: reminderMinutes
+            )
+
+            // Also reschedule attendance reminders if enabled
+            if attendanceReminderEnabled {
+                await service.scheduleAttendanceReminders(
+                    scheduleItems: reminderItems,
+                    currentWeek: currentWeek
+                )
+            }
+        }
+    }
+
+    private func handleAttendanceReminderToggle(_ enabled: Bool) {
+        Task {
+            let service = NotificationService()
+            if enabled {
+                let granted = await service.requestPermission()
+                if !granted {
+                    attendanceReminderEnabled = false
+                    showPermissionAlert = true
+                    return
+                }
+                scheduleAttendanceReminders()
+            } else {
+                await service.cancelAttendanceReminders()
+            }
+        }
+    }
+
+    private func scheduleAttendanceReminders() {
+        guard attendanceReminderEnabled, let semester = currentSemester else { return }
+        let currentWeek = Date().weekNumber(since: semester.startDate) ?? 1
+
+        let reminderItems: [ScheduleReminderItem] = courses.flatMap { course in
+            course.scheduleItems
+                .filter { item in
+                    item.startWeek <= currentWeek &&
+                    item.endWeek >= currentWeek &&
+                    ConflictDetector.weekTypeActive(item.weekType, forWeek: currentWeek)
+                }
+                .map { item in
+                    ScheduleReminderItem(
+                        id: item.id,
+                        weekday: item.weekday,
+                        startHour: item.startHour,
+                        startMinute: item.startMinute,
+                        endHour: item.endHour,
+                        endMinute: item.endMinute,
+                        courseName: course.name,
+                        courseLocation: course.location
+                    )
+                }
+        }
+
+        Task {
+            let service = NotificationService()
+            await service.scheduleAttendanceReminders(
+                scheduleItems: reminderItems,
+                currentWeek: currentWeek
             )
         }
     }

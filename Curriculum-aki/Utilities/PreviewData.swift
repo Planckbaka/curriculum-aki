@@ -13,6 +13,7 @@ enum PreviewData {
             AIConversation.self,
             AIChatMessage.self,
             Exam.self,
+            Attendance.self,
         ])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         // swiftlint:disable:next force_try

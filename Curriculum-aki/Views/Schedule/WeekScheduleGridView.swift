@@ -8,6 +8,8 @@ struct WeekScheduleGridView: View {
     let onCourseTap: (ScheduleItem) -> Void
     let onCourseLongPress: (ScheduleItem) -> Void
 
+    @Query(sort: \Attendance.date) private var allAttendances: [Attendance]
+
     private let weekdays = Weekday.allCases
     private let hourHeight: CGFloat = 60
     private let headerHeight: CGFloat = 28
@@ -112,6 +114,7 @@ struct WeekScheduleGridView: View {
 
         return CourseBlockView(
             item: item,
+            attendanceStatus: attendanceStatus(for: item),
             onTap: { onCourseTap(item) },
             onLongPress: { onCourseLongPress(item) }
         )
@@ -134,6 +137,19 @@ struct WeekScheduleGridView: View {
             item.endWeek >= selectedWeek &&
             ConflictDetector.weekTypeActive(item.weekType, forWeek: selectedWeek)
         }
+    }
+
+    private func attendanceStatus(for item: ScheduleItem) -> AttendanceStatus? {
+        guard let courseId = item.course?.id else { return nil }
+        let today = Date()
+        let startOfDay = today.startOfDay
+        let endOfDay = startOfDay.adding(days: 1)
+
+        return allAttendances.first { record in
+            record.course?.id == courseId &&
+            record.date >= startOfDay &&
+            record.date < endOfDay
+        }?.status
     }
 }
 

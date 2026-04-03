@@ -1,11 +1,15 @@
 import SwiftUI
 import SwiftData
 
-/// Read-only course detail view showing course info and schedule items.
+/// Read-only course detail view showing course info, schedule items, and attendance.
 struct CourseDetailView: View {
     let course: Course
     @Environment(\.dismiss) private var dismiss
     @State private var showEdit = false
+    @State private var showAttendanceRecord = false
+
+    @Query(sort: \Attendance.date, order: .reverse)
+    private var allAttendances: [Attendance]
 
     var body: some View {
         detailContent
@@ -17,6 +21,9 @@ struct CourseDetailView: View {
                     CourseEditView(course: course)
                 }
             }
+            .sheet(isPresented: $showAttendanceRecord) {
+                AttendanceRecordView(course: course, scheduleItem: nil)
+            }
     }
 }
 
@@ -26,6 +33,7 @@ extension CourseDetailView {
     private var detailContent: some View {
         List {
             courseInfoSection
+            attendanceSection
             scheduleItemsSection
         }
         .scrollContentBackground(.hidden)
@@ -62,6 +70,81 @@ extension CourseDetailView {
             Spacer()
             Text(value)
                 .foregroundStyle(AppTheme.Colors.textPrimary)
+        }
+    }
+
+    private var attendanceSection: some View {
+        Section {
+            Button {
+                HapticManager.shared.buttonTap()
+                showAttendanceRecord = true
+            } label: {
+                Label("记录考勤", systemImage: "checkmark.circle")
+                    .foregroundStyle(AppTheme.Colors.accent)
+            }
+
+            let courseAttendances = allAttendances.filter { $0.course?.id == course.id }
+            if courseAttendances.isEmpty {
+                Text("暂无考勤记录")
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
+            } else {
+                attendanceStatsRow(courseAttendances)
+                ForEach(courseAttendances.prefix(5)) { record in
+                    attendanceRecordRow(record)
+                }
+            }
+        } header: {
+            Text("考勤 (\(allAttendances.filter { $0.course?.id == course.id }.count))")
+        }
+        .listRowBackground(AppTheme.Colors.surface)
+    }
+
+    private func attendanceStatsRow(_ records: [Attendance]) -> some View {
+        let total = records.count
+        let presentOrLate = records.filter {
+            $0.status == .present || $0.status == .late
+        }.count
+        let rate = total > 0 ? Double(presentOrLate) / Double(total) : 0
+
+        return HStack(spacing: AppTheme.Spacing.md) {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.xs) {
+                Text("出勤率")
+                    .font(AppTheme.Typography.caption())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
+                Text(String(format: "%.0f%%", rate * 100))
+                    .font(AppTheme.Typography.cardTitle())
+                    .foregroundStyle(rate >= 0.9 ? AppTheme.Colors.success : rate >= 0.7 ? AppTheme.Colors.warning : AppTheme.Colors.error)
+            }
+
+            Spacer()
+
+            VStack(alignment: .trailing, spacing: AppTheme.Spacing.xs) {
+                Text("缺课次数")
+                    .font(AppTheme.Typography.caption())
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
+                let absentCount = records.filter { $0.status == .absent }.count
+                Text("\(absentCount)")
+                    .font(AppTheme.Typography.cardTitle())
+                    .foregroundStyle(absentCount > 0 ? AppTheme.Colors.error : AppTheme.Colors.success)
+            }
+        }
+    }
+
+    private func attendanceRecordRow(_ record: Attendance) -> some View {
+        HStack(spacing: AppTheme.Spacing.sm) {
+            Image(systemName: record.status.systemImage)
+                .foregroundStyle(Color(hex: record.status.colorHex))
+                .frame(width: 20)
+
+            Text(formattedDate(record.date))
+                .font(AppTheme.Typography.caption())
+                .foregroundStyle(AppTheme.Colors.textPrimary)
+
+            Spacer()
+
+            Text(record.status.displayName)
+                .font(AppTheme.Typography.badge())
+                .foregroundStyle(Color(hex: record.status.colorHex))
         }
     }
 
@@ -136,6 +219,14 @@ extension CourseDetailView {
         String(format: "%d:%02d - %d:%02d",
                item.startHour, item.startMinute,
                item.endHour, item.endMinute)
+    }
+
+    private func formattedDate(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        formatter.locale = Locale(identifier: "zh_CN")
+        return formatter.string(from: date)
     }
 }
 

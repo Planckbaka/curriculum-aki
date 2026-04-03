@@ -28,5 +28,16 @@ enum AppConstants {
     enum NotificationKeys {
         static let enabled = "notification_enabled"
         static let reminderMinutes = "reminder_minutes"
+        static let attendanceReminderEnabled = "attendance_reminder_enabled"
+    }
+
+    /// Notification category and action identifiers for attendance reminders.
+    enum AttendanceNotification {
+        static let categoryIdentifier = "ATTENDANCE_CATEGORY"
+        static let presentAction = "ATTENDANCE_PRESENT"
+        static let absentAction = "ATTENDANCE_ABSENT"
+        static let lateAction = "ATTENDANCE_LATE"
+        /// Minutes after class ends before sending attendance reminder.
+        static let reminderDelayMinutes = 15
     }
 }

@@ -15,6 +15,7 @@ struct TestModelContainer {
             AIConversation.self,
             AIChatMessage.self,
             Exam.self,
+            Attendance.self,
         ])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         self.container = try ModelContainer(for: schema, configurations: [config])
@@ -92,5 +93,23 @@ extension TestModelContainer {
         )
         context.insert(semester)
         return semester
+    }
+
+    /// Create an Attendance record with sensible defaults for testing.
+    @discardableResult
+    func createAttendance(
+        date: Date = Date(),
+        status: AttendanceStatus = .present,
+        scheduleItem: ScheduleItem? = nil,
+        course: Course? = nil
+    ) -> Attendance {
+        let attendance = Attendance(
+            date: date,
+            status: status,
+            scheduleItem: scheduleItem,
+            course: course
+        )
+        context.insert(attendance)
+        return attendance
     }
 }

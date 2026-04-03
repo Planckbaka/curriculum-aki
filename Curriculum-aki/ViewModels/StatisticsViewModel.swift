@@ -11,6 +11,9 @@ final class StatisticsViewModel {
     private(set) var freeSlots: [FreeSlot] = []
     private(set) var semesterProgress: Double = 0
     private(set) var currentWeekLabel = ""
+    private(set) var overallAttendanceRate: Double = 0
+    private(set) var totalAttendanceRecords: Int = 0
+    private(set) var courseAttendanceStats: [CourseAttendanceStats] = []
 
     // MARK: - Methods
 
@@ -25,6 +28,9 @@ final class StatisticsViewModel {
             freeSlots = []
             semesterProgress = 0
             currentWeekLabel = ""
+            overallAttendanceRate = 0
+            totalAttendanceRecords = 0
+            courseAttendanceStats = []
             return
         }
 
@@ -56,6 +62,55 @@ final class StatisticsViewModel {
         // Semester progress
         let totalWeeks = max(1, semester.totalWeeks)
         semesterProgress = min(1.0, Double(currentWeek) / Double(totalWeeks))
+    }
+
+    /// Compute attendance statistics from attendance records.
+    func computeAttendanceStats(attendances: [Attendance]) {
+        totalAttendanceRecords = attendances.count
+        guard !attendances.isEmpty else {
+            overallAttendanceRate = 0
+            courseAttendanceStats = []
+            return
+        }
+
+        let presentOrLate = attendances.filter {
+            $0.status == .present || $0.status == .late
+        }.count
+        overallAttendanceRate = Double(presentOrLate) / Double(attendances.count)
+
+        // Group by course
+        let grouped = Dictionary(grouping: attendances) { $0.course }
+        courseAttendanceStats = grouped.compactMap { course, records in
+            guard let course else { return nil }
+            let total = records.count
+            let presentCount = records.filter { $0.status == .present }.count
+            let absentCount = records.filter { $0.status == .absent }.count
+            let lateCount = records.filter { $0.status == .late }.count
+            let rate = Double(presentCount + lateCount) / Double(total)
+            return CourseAttendanceStats(
+                courseName: course.name,
+                colorHex: course.colorHex,
+                rate: rate,
+                presentCount: presentCount,
+                absentCount: absentCount,
+                lateCount: lateCount,
+                total: total
+            )
+        }
+        .sorted { $0.rate < $1.rate }
+    }
+
+    // MARK: - Attendance Stats Model
+
+    struct CourseAttendanceStats: Identifiable, Sendable {
+        let id = UUID()
+        let courseName: String
+        let colorHex: String
+        let rate: Double
+        let presentCount: Int
+        let absentCount: Int
+        let lateCount: Int
+        let total: Int
     }
 
     // MARK: - Free Slot Computation
