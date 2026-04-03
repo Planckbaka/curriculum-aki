@@ -1,13 +1,14 @@
 import SwiftUI
 import SwiftData
 
-/// List of all courses with swipe-to-delete.
+/// List of all courses with search and swipe-to-delete.
 struct CourseListView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var editingCourse: Course?
     @State private var courseToDelete: Course?
     @State private var showDeleteConfirmation = false
     @State private var showAddCourse = false
+    @State private var searchText = ""
 
     @Query(filter: #Predicate<Semester> { $0.isCurrent == true })
     private var currentSemesters: [Semester]
@@ -19,6 +20,7 @@ struct CourseListView: View {
         courseList
             .navigationTitle("课程列表")
             .toolbar { toolbarContent }
+            .searchable(text: $searchText, prompt: "搜索课程、教师或教室")
             .sheet(item: $editingCourse) { course in
                 NavigationStack {
                     CourseEditView(course: course)
@@ -33,7 +35,8 @@ struct CourseListView: View {
                 Button("取消", role: .cancel) {}
                 Button("删除", role: .destructive) {
                     if let course = courseToDelete {
-                        withAnimation {
+                        HapticManager.shared.heavyAction()
+                        withAnimation(AppTheme.Animation.spring) {
                             modelContext.delete(course)
                         }
                         courseToDelete = nil
@@ -51,8 +54,21 @@ struct CourseListView: View {
     }
 
     private var filteredCourses: [Course] {
-        guard let semester = currentSemester else { return courses }
-        return courses.filter { $0.semester?.id == semester.id }
+        let semesterFiltered: [Course]
+        if let semester = currentSemester {
+            semesterFiltered = courses.filter { $0.semester?.id == semester.id }
+        } else {
+            semesterFiltered = courses
+        }
+
+        let query = searchText.trimmingCharacters(in: .whitespaces).lowercased()
+        guard !query.isEmpty else { return semesterFiltered }
+
+        return semesterFiltered.filter { course in
+            course.name.lowercased().contains(query) ||
+            course.instructor.lowercased().contains(query) ||
+            course.location.lowercased().contains(query)
+        }
     }
 }
 
@@ -69,8 +85,14 @@ extension CourseListView {
         }
     }
 
+    @ViewBuilder
     private var emptyState: some View {
-        EmptyStateView(config: .noCourses)
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        if !query.isEmpty {
+            EmptyStateView(config: .noSearchResults)
+        } else {
+            EmptyStateView(config: .noCourses)
+        }
     }
 
     private var courseRows: some View {
@@ -87,6 +109,7 @@ extension CourseListView {
 
     private func courseRow(_ course: Course) -> some View {
         Button {
+            HapticManager.shared.buttonTap()
             editingCourse = course
         } label: {
             HStack(spacing: AppTheme.Spacing.md) {
@@ -142,6 +165,7 @@ extension CourseListView {
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Button {
+                HapticManager.shared.buttonTap()
                 showAddCourse = true
             } label: {
                 Image(systemName: "plus")

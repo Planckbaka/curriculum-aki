@@ -1,0 +1,18 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend development guide"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "File placement for new AI views and ViewModels"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition, modifier chain"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "HSR theme tokens for AI views"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "ViewModel patterns: @Observable, SSE streaming, async"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "State patterns for AI chat state"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Forbidden patterns, required patterns"}
+{"file": ".trellis/spec/backend/ai-service-contracts.md", "reason": "Zhipu AI API contracts, SSE streaming, Keychain"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "AppError hierarchy, AI error mapping"}
+{"file": "Curriculum-aki/Services/AIServiceProtocol.swift", "reason": "AI service protocol to reuse"}
+{"file": "Curriculum-aki/Services/ZhipuAIService.swift", "reason": "AI service implementation"}
+{"file": "Curriculum-aki/Services/SSEParser.swift", "reason": "SSE parsing to reuse"}
+{"file": "Curriculum-aki/Views/AI/AIChatView.swift", "reason": "Existing AI chat view to enhance"}
+{"file": "Curriculum-aki/ViewModels/CourseGeneratorViewModel.swift", "reason": "Existing course generation VM"}
+{"file": "Curriculum-aki/Models/Course.swift", "reason": "Course model for creating from AI output"}
+{"file": "Curriculum-aki/Models/AIConversation.swift", "reason": "AI conversation model"}

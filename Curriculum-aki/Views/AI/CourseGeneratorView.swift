@@ -45,6 +45,7 @@ struct CourseGeneratorView: View {
 
     private var actionButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             Task { await viewModel.sendMessage() }
         } label: {
             Image(systemName: "arrow.up.circle.fill")
@@ -63,6 +64,7 @@ struct CourseGeneratorView: View {
 
     private var stopButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             viewModel.stopStreaming()
         } label: {
             HStack(spacing: AppTheme.Spacing.xs) {

@@ -36,36 +36,44 @@ struct ConflictDetectorTests {
 
 ## Protocol-Based Mocking
 
-Every service has a protocol. Create a mock for each protocol in the test target:
+Every service has a protocol. Create a mock for each protocol in the test target.
+Use the domain error type (e.g., `AIServiceError?`) instead of `Error?` for type-safe error simulation:
 
 ```swift
 struct MockAIService: AIServiceProtocol {
-    var mockResponse: String = "Mock response"
-    var shouldThrow: Error?
+    var mockResponse: String = "Mock AI response"
+    var shouldThrow: AIServiceError?
 
-    func sendChat(_ messages: [ChatMessage]) async throws -> String {
+    func sendChat(messages: [ChatMessage], model: String) async throws -> String {
         if let error = shouldThrow { throw error }
         return mockResponse
     }
 
-    func streamChat(_ messages: [ChatMessage]) -> AsyncThrowingStream<String, Error> {
+    func streamChat(messages: [ChatMessage], model: String) -> AsyncThrowingStream<String, any Error> {
         AsyncThrowingStream { continuation in
             if let error = shouldThrow {
                 continuation.finish(throwing: error)
                 return
             }
-            continuation.yield(mockResponse)
+            // Simulate streaming by yielding character by character
+            for char in mockResponse {
+                continuation.yield(String(char))
+            }
             continuation.finish()
         }
     }
 }
 ```
 
+### Gotcha: Mock signatures must match protocol exactly
+
+The `AIServiceProtocol` methods take `messages:` and `model:` parameters. Mock implementations must match these signatures exactly or the compiler will not recognize protocol conformance.
+
 ---
 
 ## Testing SwiftData with In-Memory Containers
 
-Always use `isStoredInMemoryOnly: true` in tests and previews:
+Always use `isStoredInMemoryOnly: true` in tests and previews. The schema must include **all** model types used by the app:
 
 ```swift
 @MainActor
@@ -73,14 +81,29 @@ struct TestModelContainer {
     let container: ModelContainer
 
     init() throws {
-        let schema = Schema([Course.self, ScheduleItem.self, Semester.self])
+        let schema = Schema([
+            Course.self, ScheduleItem.self, Semester.self,
+            AIConversation.self, AIChatMessage.self, Exam.self,
+        ])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         self.container = try ModelContainer(for: schema, configurations: [config])
     }
 
     var context: ModelContext { container.mainContext }
+
+    // Factory methods for common test data
+    @discardableResult
+    func createCourse(name: String = "Test Course", ...) -> Course { ... }
+    @discardableResult
+    func createScheduleItem(weekday: Int = 1, ...) -> ScheduleItem { ... }
+    @discardableResult
+    func createSemester(name: String = "Test Semester", ...) -> Semester { ... }
 }
 ```
+
+### Gotcha: Schema must include ALL model types
+
+If you add a new `@Model` type but forget to add it to the `TestModelContainer` schema, tests that reference the missing type will crash at runtime with a SwiftData schema mismatch error.
 
 For HTTP-level mocking, use `MockURLProtocol` subclass to intercept `URLSession` traffic.
 

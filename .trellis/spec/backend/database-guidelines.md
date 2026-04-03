@@ -54,6 +54,46 @@ final class Course {
 }
 ```
 
+### Exam
+
+```swift
+@Model final class Exam {
+    var id: UUID
+    var name: String
+    var examDate: Date
+    var startHour: Int; var startMinute: Int
+    var endHour: Int; var endMinute: Int
+    var location: String; var seatNumber: String; var notes: String
+    var createdAt: Date
+    var course: Course?  // optional relationship
+}
+```
+
+> **Note**: Exam uses separate Int fields for time (startHour/startMinute/endHour/endMinute)
+> rather than DateComponents, because SwiftData does not natively persist DateComponents.
+> This matches the existing ScheduleItem pattern in the codebase.
+
+### Attendance
+
+```swift
+enum AttendanceStatus: String, Codable, CaseIterable, Sendable {
+    case present, absent, late, excused
+}
+
+@Model final class Attendance {
+    var id: UUID
+    var date: Date
+    var status: AttendanceStatus
+    var createdAt: Date
+    var scheduleItem: ScheduleItem?  // optional relationship
+    var course: Course?              // optional relationship
+}
+```
+
+> **Note**: Attendance links to both Course and optionally ScheduleItem.
+> Multiple Attendance records can exist per course (one per date).
+> The attendance rate counts `present` + `late` as "attended".
+
 ---
 
 ## CRUD Patterns
@@ -110,6 +150,7 @@ struct Curriculum_akiApp: App {
     init() {
         container = try! ModelContainer(
             for: Course.self, ScheduleItem.self, Semester.self,
+            AIConversation.self, AIChatMessage.self, Exam.self, Attendance.self,
             migrationPlan: CurriculumMigrationPlan.self
         )
     }
@@ -122,7 +163,7 @@ struct Curriculum_akiApp: App {
 **In-memory for previews/tests:**
 
 ```swift
-let schema = Schema([Course.self, ScheduleItem.self, Semester.self])
+let schema = Schema([Course.self, ScheduleItem.self, Semester.self, AIConversation.self, AIChatMessage.self, Exam.self, Attendance.self])
 let config = ModelConfiguration(isStoredInMemoryOnly: true)
 return try! ModelContainer(for: schema, configurations: [config])
 ```
@@ -139,11 +180,42 @@ enum CurriculumSchemaV1: VersionedSchema {
     static var versionIdentifier = Schema.Version(1, 0, 0)
     static let models: [any PersistentModel.Type] = [Course.self, ScheduleItem.self, Semester.self]
 }
+enum CurriculumSchemaV2: VersionedSchema {
+    static var versionIdentifier = Schema.Version(2, 0, 0)
+    static let models: [any PersistentModel.Type] = [
+        Course.self, ScheduleItem.self, Semester.self,
+        AIConversation.self, AIChatMessage.self,
+    ]
+}
+enum CurriculumSchemaV3: VersionedSchema {
+    static var versionIdentifier = Schema.Version(3, 0, 0)
+    static let models: [any PersistentModel.Type] = [
+        Course.self, ScheduleItem.self, Semester.self,
+        AIConversation.self, AIChatMessage.self,
+        Exam.self,
+    ]
+}
+enum CurriculumSchemaV4: VersionedSchema {
+    static var versionIdentifier = Schema.Version(4, 0, 0)
+    static let models: [any PersistentModel.Type] = [
+        Course.self, ScheduleItem.self, Semester.self,
+        AIConversation.self, AIChatMessage.self,
+        Exam.self, Attendance.self,
+    ]
+}
 enum CurriculumMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] = [CurriculumSchemaV1.self]
+    static var schemas: [any VersionedSchema.Type] = [
+        CurriculumSchemaV1.self,
+        CurriculumSchemaV2.self,
+        CurriculumSchemaV3.self,
+        CurriculumSchemaV4.self,
+    ]
     static let stages: [MigrationStage] = []
 }
 ```
+
+> Adding new model types is a lightweight migration -- no manual stages needed.
+> Each new schema version must list ALL models, not just the new ones.
 
 ## Data Validation
 

@@ -36,7 +36,19 @@
 
 ## SwiftLint Configuration
 
-A `.swiftlint.yml` exists at project root with `force_unwrapping`, `empty_count`, `closure_spacing`, `first_where`, `sorted_imports` opt-in rules. Run SwiftLint before commits.
+A `.swiftlint.yml` exists at project root. Key configuration:
+
+- **Opt-in rules**: `force_unwrapping`, `empty_count`, `closure_spacing`, `first_where`, `sorted_imports`, plus 20+ additional rules (`explicit_init`, `overridden_super_call`, `unused_import`, `redundant_type_annotation`, etc.)
+- **Analyzer rules**: `explicit_self`, `unused_import`, `unused_declaration`
+- **Custom rules**:
+  - `view_body_length`: Warns if a View body exceeds 40 lines
+  - `no_print_statements`: Warns on `print()` calls (use `Logger` instead)
+  - `no_singleton_pattern`: Warns on `static let shared` (use DI)
+- **Thresholds**: `function_body_length` warning at 40, `type_body_length` warning at 200, `file_length` warning at 400
+- **Excluded**: `.trellis`, `.build`, `DerivedData`, `Pods`, `Curriculum-aki.xcodeproj`, `.agent-log`
+- **Build Phase**: SwiftLint runs automatically in Xcode Build Phase (script checks for swiftlint binary)
+
+Run SwiftLint before commits. If SwiftLint is not installed, the build phase emits a warning but does not fail the build.
 
 ---
 
@@ -162,6 +174,67 @@ Each `some ViewModifier` return is a **different opaque type** -- switching betw
 ### ViewModifier.body must be `func`, not `var`
 
 The `ViewModifier` protocol requires `func body(content: Content) -> some View`. Using `var` causes "Expected declaration" error.
+
+---
+
+## Property Wrapper Pitfalls
+
+> Lessons from Phase 4 build errors.
+
+### Never declare the same property name with two property wrappers
+
+Swift does not allow two property wrappers with the same name in the same scope. This produces "Invalid redeclaration" errors:
+
+```swift
+// BAD — duplicate property name
+@State private var selectedTab: Int = 0
+@AppStorage("selectedTab") private var selectedTab: Int = 0  // ❌ Invalid redeclaration
+
+// GOOD — use only one wrapper
+@AppStorage("selectedTab") private var selectedTab: Int = 0  // ✅ Persists across launches
+```
+
+### Don't mix `GENERATE_INFOPLIST_FILE = YES` with a custom Info.plist
+
+When `GENERATE_INFOPLIST_FILE = YES` is set AND a custom `Info.plist` exists in the target's source directory, Xcode produces "Multiple commands produce Info.plist" errors — one from auto-generation and one from the file copy.
+
+**Fix:** Remove `INFOPLIST_FILE` from build settings and move custom keys to `INFOPLIST_KEY_*` build settings, then delete the custom `Info.plist` file.
+
+```ruby
+# GOOD — let Xcode auto-generate
+GENERATE_INFOPLIST_FILE = YES;
+INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+# (no INFOPLIST_FILE setting, no Info.plist file)
+```
+
+### ActivityAttributes.ContentState must be `Hashable`
+
+`ActivityAttributes` requires its `ContentState` to conform to `Hashable` (not just `Codable`):
+
+```swift
+// BAD
+struct ContentState: Codable, Sendable { ... }  // ❌ Missing Hashable
+
+// GOOD
+struct ContentState: Codable, Hashable, Sendable { ... }  // ✅
+```
+
+### Always cancel previous streaming Task before starting a new one
+
+When a ViewModel manages streaming AI responses, starting a new stream without canceling the previous one causes concurrent writes to the same state:
+
+```swift
+// BAD — concurrent streams writing to same responseText
+func sendMessage() {
+    responseText = ""
+    streamTask = Task { ... }  // ❌ Previous stream still running
+
+// GOOD — cancel first
+func sendMessage() {
+    stopStreaming()            // ✅ Cancel any in-flight stream
+    responseText = ""
+    streamTask = Task { ... }
+```
 
 ---
 

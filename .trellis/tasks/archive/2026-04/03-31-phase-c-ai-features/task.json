@@ -1,0 +1,44 @@
+{
+  "id": "phase-c-ai-features",
+  "name": "phase-c-ai-features",
+  "title": "Phase C: AI 功能实现",
+  "description": "",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "priority": "P2",
+  "creator": "akiwayne",
+  "assignee": "akiwayne",
+  "createdAt": "2026-03-31",
+  "completedAt": "2026-04-01",
+  "branch": "feature/phase-c-ai-features",
+  "base_branch": "main",
+  "worktree_path": "/Users/akiwayne/Documents/Project2026/trellis-worktrees/feature/phase-c-ai-features",
+  "current_phase": 3,
+  "next_action": [
+    {
+      "phase": 1,
+      "action": "implement"
+    },
+    {
+      "phase": 2,
+      "action": "check"
+    },
+    {
+      "phase": 3,
+      "action": "finish"
+    },
+    {
+      "phase": 4,
+      "action": "create-pr"
+    }
+  ],
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "03-31-curriculum-import-export",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}
