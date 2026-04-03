@@ -1,0 +1,18 @@
+{"file": ".trellis/workflow.md", "reason": "Project workflow and conventions"}
+{"file": ".trellis/spec/backend/index.md", "reason": "Backend development guide"}
+{"file": ".trellis/spec/frontend/index.md", "reason": "Frontend development guide"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "File placement rules for new models, views, ViewModels"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "@Observable ViewModel, SwiftData @Model patterns"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "View decomposition, modifier chain, accessibility"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "HSR theme tokens for all new views"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "ViewModel patterns: @MainActor @Observable, configure, CRUD"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Forbidden patterns, required patterns"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "SwiftData @Model, migration plan (V3), CRUD patterns"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "AppError hierarchy, UI error display patterns"}
+{"file": "Curriculum-aki/Models/Course.swift", "reason": "Reference @Model pattern for Exam model"}
+{"file": "Curriculum-aki/Models/MigrationPlan.swift", "reason": "Must extend with V3 schema for Exam"}
+{"file": "Curriculum-aki/ViewModels/CourseViewModel.swift", "reason": "Reference ViewModel pattern for ExamViewModel"}
+{"file": "Curriculum-aki/Views/Course/CourseListView.swift", "reason": "Reference list view pattern for ExamListView"}
+{"file": "Curriculum-aki/Views/Course/CourseEditView.swift", "reason": "Reference edit view pattern for ExamEditView"}
+{"file": "Curriculum-aki/Views/Shared/EmptyStateView.swift", "reason": "Add .noExams preset"}
+{"file": "Curriculum-aki/Utilities/Logger+Categories.swift", "reason": "Use existing notification logger category"}

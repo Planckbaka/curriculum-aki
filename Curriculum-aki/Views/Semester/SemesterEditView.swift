@@ -88,6 +88,7 @@ extension SemesterEditView {
     private var toolbarContent: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
             Button("取消") {
+                HapticManager.shared.buttonTap()
                 dismiss()
             }
             Button("保存") {
@@ -108,8 +109,10 @@ extension SemesterEditView {
             } else {
                 try viewModel.saveSemester(context: modelContext)
             }
+            HapticManager.shared.success()
             dismiss()
         } catch {
+            HapticManager.shared.error()
             viewModel.errorMessage = error.localizedDescription
         }
     }

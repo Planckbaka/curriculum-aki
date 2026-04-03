@@ -15,7 +15,10 @@ struct WeekdayPicker: View {
     private func weekdayButton(_ weekday: Weekday) -> some View {
         let isSelected = selected == weekday.rawValue
         return Button {
-            selected = weekday.rawValue
+            withAnimation(AppTheme.Animation.springSnappy) {
+                selected = weekday.rawValue
+            }
+            HapticManager.shared.selectionChanged()
         } label: {
             Text(weekday.displayName)
                 .font(AppTheme.Typography.caption())

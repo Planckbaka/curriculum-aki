@@ -19,7 +19,10 @@ struct CourseBlockView: View {
     }
 
     var body: some View {
-        Button(action: onTap) {
+        Button(action: {
+            HapticManager.shared.buttonTap()
+            onTap()
+        }) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(courseName)
                     .font(AppTheme.Typography.badge())
@@ -54,7 +57,10 @@ struct CourseBlockView: View {
         }
         .buttonStyle(.plain)
         .simultaneousGesture(
-            LongPressGesture().onEnded { _ in onLongPress() }
+            LongPressGesture().onEnded { _ in
+                HapticManager.shared.cardLongPress()
+                onLongPress()
+            }
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)

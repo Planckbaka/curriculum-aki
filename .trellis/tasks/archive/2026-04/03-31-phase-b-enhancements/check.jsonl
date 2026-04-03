@@ -1,0 +1,6 @@
+{"file": ".claude/commands/trellis/finish-work.md", "reason": "Finish work checklist"}
+{"file": ".claude/commands/trellis/check-backend.md", "reason": "Backend check spec"}
+{"file": ".claude/commands/trellis/check-frontend.md", "reason": "Frontend check spec"}
+{"file": ".trellis/spec/frontend/quality-guidelines.md", "reason": "Verify no forbidden patterns"}
+{"file": ".trellis/spec/backend/database-guidelines.md", "reason": "Verify SwiftData patterns and migration"}
+{"file": ".trellis/spec/frontend/visual-design-system.md", "reason": "Verify HSR theme consistency"}
