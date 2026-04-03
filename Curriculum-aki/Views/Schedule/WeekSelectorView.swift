@@ -25,7 +25,10 @@ struct WeekSelectorView: View {
 
     private func weekButton(_ week: Int) -> some View {
         Button {
-            selectedWeek = week
+            withAnimation(AppTheme.Animation.springSnappy) {
+                selectedWeek = week
+            }
+            HapticManager.shared.selectionChanged()
         } label: {
             Text("\(week)")
                 .font(AppTheme.Typography.badge())

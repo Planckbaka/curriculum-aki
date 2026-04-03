@@ -18,7 +18,10 @@ struct ColorPickerView: View {
 
     private func colorButton(for preset: (name: String, hex: String)) -> some View {
         Button {
-            selectedHex = preset.hex
+            withAnimation(AppTheme.Animation.springSnappy) {
+                selectedHex = preset.hex
+            }
+            HapticManager.shared.selectionChanged()
         } label: {
             HexagonShape()
                 .fill(Color(hex: preset.hex))

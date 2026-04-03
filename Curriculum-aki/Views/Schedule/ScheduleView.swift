@@ -65,6 +65,7 @@ extension ScheduleView {
                     onCourseTap: handleCourseTap,
                     onCourseLongPress: handleCourseLongPress
                 )
+                .transition(AppTheme.Animation.cardTransition())
             case .day:
                 DayScheduleView(
                     items: viewModel.scheduleItems(
@@ -74,6 +75,7 @@ extension ScheduleView {
                     date: viewModel.selectedDate,
                     onCourseTap: handleCourseTap
                 )
+                .transition(AppTheme.Animation.cardTransition())
             }
         }
     }
@@ -88,6 +90,9 @@ extension ScheduleView {
         .pickerStyle(.segmented)
         .padding(.horizontal, AppTheme.Spacing.lg)
         .padding(.vertical, AppTheme.Spacing.xs)
+        .onChange(of: viewModel.displayMode) { _, _ in
+            HapticManager.shared.selectionChanged()
+        }
     }
 }
 
@@ -100,6 +105,7 @@ extension ScheduleView {
                 dateNavigationButtons
             }
             Button {
+                HapticManager.shared.buttonTap()
                 editingCourse = nil
                 showCourseEdit = true
             } label: {
@@ -112,14 +118,20 @@ extension ScheduleView {
     private var dateNavigationButtons: some View {
         Group {
             Button {
-                viewModel.selectedDate = viewModel.selectedDate.adding(days: -1)
+                HapticManager.shared.buttonTap()
+                withAnimation(AppTheme.Animation.springSnappy) {
+                    viewModel.selectedDate = viewModel.selectedDate.adding(days: -1)
+                }
             } label: {
                 Image(systemName: "chevron.left")
             }
             .accessibilityLabel("前一天")
 
             Button {
-                viewModel.selectedDate = viewModel.selectedDate.adding(days: 1)
+                HapticManager.shared.buttonTap()
+                withAnimation(AppTheme.Animation.springSnappy) {
+                    viewModel.selectedDate = viewModel.selectedDate.adding(days: 1)
+                }
             } label: {
                 Image(systemName: "chevron.right")
             }
@@ -132,11 +144,15 @@ extension ScheduleView {
 
 extension ScheduleView {
     private func handleCourseTap(_ item: ScheduleItem) {
-        selectedCourse = item.course
+        withAnimation(AppTheme.Animation.spring) {
+            selectedCourse = item.course
+        }
     }
 
     private func handleCourseLongPress(_ item: ScheduleItem) {
-        editingCourse = item.course
+        withAnimation(AppTheme.Animation.spring) {
+            editingCourse = item.course
+        }
     }
 }
 

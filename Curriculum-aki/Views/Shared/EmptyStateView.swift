@@ -123,6 +123,7 @@ struct EmptyStateView: View {
 
     private var actionButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             action?()
         } label: {
             Text(actionTitle)

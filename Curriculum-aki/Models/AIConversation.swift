@@ -31,11 +31,13 @@ final class AIConversation {
 enum AIConversationType: String, Codable, Sendable, CaseIterable {
     case courseGenerator
     case courseSummary
+    case scheduleAnalysis
 
     var displayName: String {
         switch self {
         case .courseGenerator: "AI 排课助手"
         case .courseSummary: "课程摘要"
+        case .scheduleAnalysis: "课表分析"
         }
     }
 }

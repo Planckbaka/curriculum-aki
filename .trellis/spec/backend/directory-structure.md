@@ -11,18 +11,19 @@ Curriculum-aki/Curriculum-aki/
 ├── App/
 │   └── Curriculum_akiApp.swift         # App entry, ModelContainer, service injection
 ├── Models/                             # SwiftData @Model classes
-│   ├── Course.swift, ScheduleItem.swift, Semester.swift
+│   ├── Course.swift, ScheduleItem.swift, Semester.swift, Exam.swift
 │   └── MigrationPlan.swift             # Schema versioning and migration stages
 ├── Services/                           # External communication layer (AI, SSE, notifications, keychain)
+│   └── NotificationService.swift       # Local notification scheduling (actor-based)
 ├── ViewModels/                         # @Observable classes bridging Services <-> Views
-│   └── CourseViewModel, ScheduleViewModel, SemesterViewModel
+│   └── CourseViewModel, ScheduleViewModel, SemesterViewModel, ExamViewModel, StatisticsViewModel
 ├── Utilities/                          # Pure helpers, no side effects
 │   ├── AppError.swift, AppTheme.swift, ConflictDetector.swift, Constants.swift
 │   ├── Logger+Categories.swift, PreviewData.swift
 │   ├── Extensions/                     # Color+, Date+, View+
 │   └── Shapes/                         # ChamferedCorner, Diamond, Hexagon
 ├── Views/                              # SwiftUI views (see frontend spec)
-│   ├── AI/, Course/, Schedule/, Semester/, Settings/, Shared/
+│   ├── AI/, Course/, Exam/, Schedule/, Semester/, Settings/, Shared/
 └── Assets.xcassets/
 ```
 

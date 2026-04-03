@@ -91,7 +91,7 @@ struct HSRNeonSeparatorModifier: ViewModifier {
 
 // MARK: - HSR Button Style
 
-/// Amber gradient button with chamfered corner shape.
+/// Amber gradient button with chamfered corner shape and haptic feedback.
 ///
 /// Apply via `.buttonStyle(.hsrPrimary)`.
 struct HSRButtonStyle: ButtonStyle {
@@ -108,7 +108,12 @@ struct HSRButtonStyle: ButtonStyle {
             .clipShape(ChamferedCornerShape())
             .scaleEffect(configuration.isPressed ? 0.97 : 1.0)
             .opacity(configuration.isPressed ? 0.8 : 1.0)
-            .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+            .animation(AppTheme.Animation.springSnappy, value: configuration.isPressed)
+            .onChange(of: configuration.isPressed) { _, isPressed in
+                if isPressed {
+                    HapticManager.shared.buttonTap()
+                }
+            }
     }
 }
 
@@ -149,6 +154,16 @@ struct HSRTextFieldModifier: ViewModifier {
 // MARK: - View Convenience Extensions
 
 extension View {
+    /// Applies Dynamic Type scaling with a minimum scale factor of 0.7.
+    ///
+    /// Use on key text views (titles, labels, card content) to ensure they
+    /// remain readable at large Dynamic Type sizes without breaking layout.
+    /// The `.system(.xxx)` font styles already scale with Dynamic Type;
+    /// this modifier ensures text can shrink if the container is too small.
+    func dynamicTypeScaling() -> some View {
+        minimumScaleFactor(0.7)
+    }
+
     /// Wraps the view in a standard HSR card with chamfered corner, surface background,
     /// subtle shadow, shimmer overlay, and a faint accent border.
     func hsrCard() -> some View {
@@ -172,6 +187,7 @@ extension View {
     func hsrTextField() -> some View {
         modifier(HSRTextFieldModifier())
     }
+
 }
 
 // MARK: - Preview

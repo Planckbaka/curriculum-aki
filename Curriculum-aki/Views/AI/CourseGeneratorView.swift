@@ -31,6 +31,8 @@ struct CourseGeneratorView: View {
                     .onSubmit {
                         Task { await viewModel.sendMessage() }
                     }
+                    .accessibilityLabel("课程信息输入")
+                    .accessibilityHint("输入自然语言描述的课程信息，AI 将自动解析并排课")
 
                 actionButton
             }
@@ -45,6 +47,7 @@ struct CourseGeneratorView: View {
 
     private var actionButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             Task { await viewModel.sendMessage() }
         } label: {
             Image(systemName: "arrow.up.circle.fill")
@@ -59,10 +62,13 @@ struct CourseGeneratorView: View {
             viewModel.inputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 || viewModel.isStreaming
         )
+        .accessibilityLabel("发送")
+        .accessibilityHint("发送课程信息给 AI 解析")
     }
 
     private var stopButton: some View {
         Button {
+            HapticManager.shared.buttonTap()
             viewModel.stopStreaming()
         } label: {
             HStack(spacing: AppTheme.Spacing.xs) {
@@ -82,6 +88,8 @@ struct CourseGeneratorView: View {
                     .stroke(AppTheme.Colors.error.opacity(0.4), lineWidth: 1)
             )
         }
+        .accessibilityLabel("停止生成")
+        .accessibilityHint("停止 AI 的流式生成")
     }
 
     // MARK: - Response Section
@@ -130,6 +138,8 @@ struct CourseGeneratorView: View {
             }
             .padding(AppTheme.Spacing.md)
             .hsrCard()
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("已解析的课程信息: \(parsed.name), \(parsed.weekdayName) \(parsed.timeRange)")
         }
     }
 
@@ -172,7 +182,10 @@ struct CourseGeneratorView: View {
             Text(value)
                 .font(AppTheme.Typography.body())
                 .foregroundStyle(AppTheme.Colors.textPrimary)
+                .dynamicTypeScaling()
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(label): \(value)")
     }
 
     private var saveButton: some View {
@@ -188,6 +201,8 @@ struct CourseGeneratorView: View {
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.hsrPrimary)
+        .accessibilityLabel("确认并保存课程")
+        .accessibilityHint("将 AI 解析的课程信息保存到当前学期")
     }
 
     private var emptyState: some View {

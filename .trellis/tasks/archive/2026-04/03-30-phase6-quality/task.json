@@ -1,0 +1,44 @@
+{
+  "id": "phase6-quality",
+  "name": "phase6-quality",
+  "title": "Phase 6: 质量保证",
+  "description": "",
+  "status": "completed",
+  "dev_type": null,
+  "scope": "fullstack",
+  "priority": "P2",
+  "creator": "akiwayne",
+  "assignee": "akiwayne",
+  "createdAt": "2026-03-30",
+  "completedAt": "2026-04-03",
+  "branch": "feature/phase6-quality",
+  "base_branch": "main",
+  "worktree_path": "/Users/akiwayne/Documents/Project2026/trellis-worktrees/feature/phase6-quality",
+  "current_phase": 0,
+  "next_action": [
+    {
+      "phase": 1,
+      "action": "implement"
+    },
+    {
+      "phase": 2,
+      "action": "check"
+    },
+    {
+      "phase": 3,
+      "action": "finish"
+    },
+    {
+      "phase": 4,
+      "action": "create-pr"
+    }
+  ],
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "03-30-ios-curriculum-ai",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

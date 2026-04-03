@@ -181,6 +181,7 @@ extension CourseEditView {
     private var toolbarContent: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
             Button("取消") {
+                HapticManager.shared.buttonTap()
                 dismiss()
             }
             Button("保存") {
@@ -201,8 +202,10 @@ extension CourseEditView {
             } else {
                 try viewModel.saveCourse(semester: currentSemester)
             }
+            HapticManager.shared.success()
             dismiss()
         } catch {
+            HapticManager.shared.error()
             viewModel.errorMessage = error.localizedDescription
         }
     }

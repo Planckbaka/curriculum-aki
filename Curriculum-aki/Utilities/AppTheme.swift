@@ -72,31 +72,37 @@ enum AppTheme {
 
     enum Typography {
         /// Page title — largeTitle, monospaced, heavy
+        /// Automatically scales with Dynamic Type.
         static func heroTitle() -> Font {
             .system(.largeTitle, design: .monospaced).weight(.heavy)
         }
 
         /// Section heading — title3, monospaced, bold
+        /// Automatically scales with Dynamic Type.
         static func sectionTitle() -> Font {
             .system(.title3, design: .monospaced).weight(.bold)
         }
 
         /// Card title — headline, monospaced
+        /// Automatically scales with Dynamic Type.
         static func cardTitle() -> Font {
             .system(.headline, design: .monospaced)
         }
 
         /// Body text — standard body
+        /// Automatically scales with Dynamic Type.
         static func body() -> Font {
             .system(.body)
         }
 
         /// Caption text — caption, monospaced, medium weight
+        /// Automatically scales with Dynamic Type.
         static func caption() -> Font {
             .system(.caption, design: .monospaced).weight(.medium)
         }
 
         /// Badge / tag label — caption2, monospaced, bold
+        /// Automatically scales with Dynamic Type.
         static func badge() -> Font {
             .system(.caption2, design: .monospaced).weight(.bold)
         }
@@ -164,6 +170,39 @@ enum AppTheme {
         /// Quantum Violet glow (double-layer)
         static func violetGlow() -> some ViewModifier {
             GlowModifier(color: AppTheme.Colors.secondary)
+        }
+    }
+
+    // MARK: - Animation
+
+    enum Animation {
+        /// Default spring animation for UI state changes (cards, buttons, selection).
+        /// Use via `withAnimation(AppTheme.Animation.spring) { ... }`.
+        static let spring = SwiftUI.Animation.spring(duration: 0.35, bounce: 0.15)
+
+        /// Gentle spring for large layout transitions (display mode switch, tab change).
+        static let springGentle = SwiftUI.Animation.spring(duration: 0.5, bounce: 0.1)
+
+        /// Snappy spring for small interactive feedback (button press, toggle).
+        static let springSnappy = SwiftUI.Animation.spring(duration: 0.25, bounce: 0.05)
+
+        /// Standard ease-in-out for non-spring transitions (opacity, position).
+        static let standardEase = SwiftUI.Animation.easeInOut(duration: 0.3)
+
+        /// Card appear transition — fade + scale up from slightly below.
+        static func cardTransition() -> AnyTransition {
+            .asymmetric(
+                insertion: .opacity.combined(with: .scale(scale: 0.95)).combined(with: .move(edge: .bottom)),
+                removal: .opacity.combined(with: .scale(scale: 0.95))
+            )
+        }
+
+        /// Sheet / modal appear transition — fade + slide from bottom.
+        static func slideTransition() -> AnyTransition {
+            .asymmetric(
+                insertion: .opacity.combined(with: .move(edge: .bottom)),
+                removal: .opacity.combined(with: .move(edge: .bottom))
+            )
         }
     }
 

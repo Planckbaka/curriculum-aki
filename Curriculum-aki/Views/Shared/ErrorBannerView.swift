@@ -67,6 +67,11 @@ struct ErrorBannerView: View {
             .padding(.horizontal, AppTheme.Spacing.lg)
             .transition(.move(edge: .top).combined(with: .opacity))
             .onAppear {
+                switch style {
+                case .error: HapticManager.shared.error()
+                case .warning: HapticManager.shared.warning()
+                case .success: HapticManager.shared.success()
+                }
                 scheduleDismiss()
             }
         }
@@ -75,7 +80,7 @@ struct ErrorBannerView: View {
     private func scheduleDismiss() {
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(3))
-            withAnimation(.easeInOut(duration: 0.3)) {
+            withAnimation(AppTheme.Animation.standardEase) {
                 isVisible = false
             }
         }
@@ -108,7 +113,7 @@ struct ErrorBannerModifier: ViewModifier {
                     isVisible: isVisible
                 )
                 .padding(.top, AppTheme.Spacing.md)
-                .animation(.easeInOut(duration: 0.3), value: message)
+                .animation(AppTheme.Animation.standardEase, value: message)
             }
         }
     }
