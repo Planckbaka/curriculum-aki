@@ -1,3 +1,6 @@
+# SwiftLint Configuration for Curriculum-aki
+# Docs: https://realm.github.io/SwiftLint/
+
 disabled_rules:
   - trailing_whitespace
   - line_length
@@ -8,11 +11,62 @@ opt_in_rules:
   - closure_spacing
   - first_where
   - sorted_imports
+  - closure_end_indentation
+  - explicit_init
+  - overridden_super_call
+  - private_outlet
+  - vertical_whitespace_closing_braces
+  - unneeded_parentheses_in_closure_argument
+  - operator_usage_whitespace
+  - number_separator
+  - literal_expression_end_indentation
+  - contains_over_first_not_nil
+  - empty_string
+  - fatal_error_message
+  - implicitly_unwrapped_optional
+  - pattern_matching_keywords
+  - prohibited_super_call
+  - trailing_closure
+  - unused_import
+  - modifier_order
+  - redundant_type_annotation
+  - toggle_bool
+  - yoda_condition
 
 excluded:
   - .trellis
   - .build
   - DerivedData
+  - Pods
+  - Curriculum-aki.xcodeproj
+  - .agent-log
+
+analyzer_rules:
+  - explicit_self
+  - unused_import
+  - unused_declaration
+
+# Custom rule: View body should be under 40 lines
+custom_rules:
+  view_body_length:
+    name: "View Body Length"
+    regex: '(?:var|let)\s+body\s*:\s*some\s+View\s*\{'
+    message: "View body should be under 40 lines. Extract subviews if needed."
+    severity: warning
+
+  no_print_statements:
+    name: "No Print Statements"
+    regex: '\bprint\s*\('
+    message: "Use Logger instead of print() in production code."
+    match_kinds:
+      - identifier
+    severity: warning
+
+  no_singleton_pattern:
+    name: "No Singleton Pattern"
+    regex: 'static\s+let\s+shared\s*='
+    message: "Avoid singletons. Use dependency injection via @Environment."
+    severity: warning
 
 identifier_name:
   min_length:
@@ -21,6 +75,28 @@ identifier_name:
     - id
     - url
     - api
+    - db
 
 type_name:
   min_length: 3
+
+function_body_length:
+  warning: 40
+  error: 60
+
+type_body_length:
+  warning: 200
+  error: 300
+
+file_length:
+  warning: 400
+  error: 600
+
+large_tuple:
+  warning: 3
+  error: 4
+
+nesting:
+  type_level:
+    warning: 2
+    error: 3

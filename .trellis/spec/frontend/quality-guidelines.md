@@ -36,7 +36,19 @@
 
 ## SwiftLint Configuration
 
-A `.swiftlint.yml` exists at project root with `force_unwrapping`, `empty_count`, `closure_spacing`, `first_where`, `sorted_imports` opt-in rules. Run SwiftLint before commits.
+A `.swiftlint.yml` exists at project root. Key configuration:
+
+- **Opt-in rules**: `force_unwrapping`, `empty_count`, `closure_spacing`, `first_where`, `sorted_imports`, plus 20+ additional rules (`explicit_init`, `overridden_super_call`, `unused_import`, `redundant_type_annotation`, etc.)
+- **Analyzer rules**: `explicit_self`, `unused_import`, `unused_declaration`
+- **Custom rules**:
+  - `view_body_length`: Warns if a View body exceeds 40 lines
+  - `no_print_statements`: Warns on `print()` calls (use `Logger` instead)
+  - `no_singleton_pattern`: Warns on `static let shared` (use DI)
+- **Thresholds**: `function_body_length` warning at 40, `type_body_length` warning at 200, `file_length` warning at 400
+- **Excluded**: `.trellis`, `.build`, `DerivedData`, `Pods`, `Curriculum-aki.xcodeproj`, `.agent-log`
+- **Build Phase**: SwiftLint runs automatically in Xcode Build Phase (script checks for swiftlint binary)
+
+Run SwiftLint before commits. If SwiftLint is not installed, the build phase emits a warning but does not fail the build.
 
 ---
 

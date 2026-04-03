@@ -69,6 +69,26 @@ Curriculum-aki/
 │   │   └── Logger+Categories.swift        # Logger categories
 │   └── Resources/
 │       └── Assets.xcassets
+├── Curriculum-akiTests/               # Unit test target (Swift Testing)
+│   ├── Helpers/
+│   │   ├── MockAIService.swift            # Mock AIServiceProtocol implementation
+│   │   ├── MockURLProtocol.swift          # URLProtocol subclass for HTTP mocking
+│   │   └── TestModelContainer.swift       # In-memory ModelContainer + test data factories
+│   ├── Models/
+│   │   ├── CourseTests.swift
+│   │   ├── ScheduleItemTests.swift
+│   │   ├── SemesterTests.swift
+│   │   └── ExamTests.swift
+│   ├── Services/
+│   │   ├── SSEParserTests.swift
+│   │   └── MockAIServiceTests.swift
+│   └── Utilities/
+│       ├── ConflictDetectorTests.swift
+│       ├── AppErrorTests.swift
+│       └── DateExtensionTests.swift
+├── Curriculum-aki-Widget/             # Widget extension target
+├── .swiftlint.yml                     # SwiftLint configuration
+└── Curriculum-aki.xcodeproj/          # Xcode project
 ```
 
 ## Module Organization Rules
